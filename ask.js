@@ -1,10 +1,11 @@
 (() => {
   const el = key => document.getElementById('ask-' + key);
   const main = document.querySelector('main');
+  let selectedNode=null;
   let image = null;
   let section = 'Research portal', source = '';
   function select(text, node, figureImage = null) {
-    image = figureImage;
+    selectedNode=node; image = figureImage;
     el('preview').hidden = true;
     el('status').textContent = '';
     el('source').hidden = false;
@@ -46,58 +47,52 @@
     el('toggle').textContent = open ? 'Close' : 'Ask AI';
     el('toggle').setAttribute('aria-expanded',String(open));
     el('bubble').hidden = true;
-    if (open && matchMedia('(pointer:fine)').matches) el('question').focus({preventScroll:true});
+    
   }
   el('toggle').onclick = () => {stopPicking();openPanel(el('panel').hidden);};
   el('bubble').onpointerdown = e => e.preventDefault();
   el('bubble').onclick = () => openPanel(true);
   addEventListener('scroll',()=>{el('bubble').hidden=true;},{passive:true});
-  let picking=false, drag=null;
-  function stopPicking(){
-    picking=false;drag=null;document.body.classList.remove('pick-figure');
-    el('box').hidden=true;el('region').textContent='Select figure area';
-  }
+  let picking=false, points=[], closeTimer;
+  const bar=el('bar'), box=el('box');
+  const hover=matchMedia('(hover:hover) and (pointer:fine)');
+  bar.onpointerenter=()=>{clearTimeout(closeTimer);if(hover.matches&&!picking)openPanel(true);};
+  bar.onpointerleave=()=>{if(hover.matches&&!picking)closeTimer=setTimeout(()=>openPanel(false),550);};
+  function stopPicking(){picking=false;points=[];box.hidden=true;document.body.classList.remove('pick-figure');}
   el('region').onclick=()=>{
-    if(picking){stopPicking();return;}
-    picking=true;document.body.classList.add('pick-figure');openPanel(false);
-    el('location').textContent='Drag on a figure · Esc to cancel';
+    clearTimeout(closeTimer);openPanel(false);picking=true;box.hidden=false;
+    box.width=innerWidth;box.height=innerHeight;document.body.classList.add('pick-figure');
     el('toggle').textContent='Cancel selection';
-    el('toggle').focus();
   };
-  addEventListener('keydown',e=>{
-    if(e.key==='Escape'){stopPicking();openPanel(false);el('location').textContent=section;el('toggle').focus();}
-  });
-  main.addEventListener('pointerdown',e=>{
-    if(!picking || e.button!==0 || !e.target.matches('img') || !e.target.naturalWidth)return;
-    e.preventDefault();const img=e.target;img.setPointerCapture(e.pointerId);
-    drag={img,x:e.clientX,y:e.clientY,id:e.pointerId};
-  });
-  function bounds(e){
-    const r=drag.img.getBoundingClientRect();
-    const x=Math.max(r.left,Math.min(r.right,e.clientX)),y=Math.max(r.top,Math.min(r.bottom,e.clientY));
-    return {r,left:Math.min(x,drag.x),top:Math.min(y,drag.y),w:Math.abs(x-drag.x),h:Math.abs(y-drag.y)};
+  addEventListener('keydown',e=>{if(e.key==='Escape'){stopPicking();openPanel(false);el('spot').hidden=true;}});
+  box.onpointerdown=e=>{box.setPointerCapture(e.pointerId);points=[[e.clientX,e.clientY]];};
+  function trace(ctx,vertices){ctx.beginPath();vertices.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();}
+  box.onpointermove=e=>{if(!points.length)return;points.push([e.clientX,e.clientY]);const ctx=box.getContext('2d');ctx.clearRect(0,0,box.width,box.height);trace(ctx,points);ctx.strokeStyle='#1269ed';ctx.lineWidth=3;ctx.stroke();};
+  box.onpointercancel=()=>{stopPicking();openPanel(true);};
+  box.onpointerup=async()=>{
+    const vertices=points.slice();stopPicking();
+    const xs=vertices.map(p=>p[0]),ys=vertices.map(p=>p[1]),x=Math.floor(Math.min(...xs)),y=Math.floor(Math.min(...ys));
+    const w=Math.ceil(Math.max(...xs)-x),h=Math.ceil(Math.max(...ys)-y);
+    if(vertices.length<3||w<8||h<8){openPanel(true);el('status').textContent='Draw a larger circle.';return;}
+    const node=document.elementFromPoint(x+w/2,y+h/2)||main;
+    try{
+      const capture=await html2canvas(document.body,{x:x+scrollX,y:y+scrollY,width:w,height:h,scale:1,logging:false,useCORS:true,ignoreElements:n=>['ask-bar','ask-box','ask-spot','ask-bubble'].includes(n.id)});
+      const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
+      const ctx=canvas.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,w,h);
+      trace(ctx,vertices.map(([px,py])=>[px-x,py-y]));ctx.clip();ctx.drawImage(capture,0,0);
+      select('Circled page area',node);el('preview').src=canvas.toDataURL('image/jpeg',.76);el('preview').hidden=false;el('source').open=true;
+    }catch{el('status').textContent='Could not capture this area. Select text or try again.';}
+    openPanel(true);
+  };
+  function spotlight(node){
+    node=node.matches('section,main,.alg-block')?(node.querySelector('.bigstats,table,p')||node):node;
+    node.scrollIntoView({block:'center',behavior:'instant'});
+    const r=node.getBoundingClientRect(),spot=el('spot');
+    Object.assign(spot.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
+    spot.hidden=false;
   }
-  main.addEventListener('pointermove',e=>{
-    if(!drag||e.pointerId!==drag.id)return;
-    const b=bounds(e);Object.assign(el('box').style,{left:b.left+'px',top:b.top+'px',width:b.w+'px',height:b.h+'px'});el('box').hidden=false;
-  });
-  main.addEventListener('pointercancel',()=>{if(drag){stopPicking();openPanel(true);}});
-  let suppressClick=false;
-  main.addEventListener('click',e=>{if(suppressClick){suppressClick=false;e.stopImmediatePropagation();e.preventDefault();}},true);
-  main.addEventListener('pointerup',e=>{
-    if(!drag||e.pointerId!==drag.id)return;
-    const {img}=drag,b=bounds(e);
-    suppressClick=true;setTimeout(()=>{suppressClick=false;},250);
-    stopPicking();openPanel(true);
-    if(b.w<6||b.h<6){el('status').textContent='Drag across a larger area of the figure.';return;}
-    const canvas=document.createElement('canvas'),sx=img.naturalWidth/b.r.width,sy=img.naturalHeight/b.r.height;
-    const scale=Math.min(1,1100/Math.max(b.w*sx,b.h*sy));
-    canvas.width=Math.max(1,Math.round(b.w*sx*scale));canvas.height=Math.max(1,Math.round(b.h*sy*scale));
-    canvas.getContext('2d').drawImage(img,(b.left-b.r.left)*sx,(b.top-b.r.top)*sy,b.w*sx,b.h*sy,0,0,canvas.width,canvas.height);
-    const caption = img.closest('figure')?.querySelector('figcaption') || (img.nextElementSibling?.matches('p') ? img.nextElementSibling : null);
-    select(['Selected detail from '+(img.alt || 'this figure'), caption?.innerText].filter(Boolean).join('\n'),img);
-    el('source').open=true;el('preview').src=canvas.toDataURL('image/jpeg',.78);el('preview').hidden=false;
-  });
+  document.addEventListener('pointerdown',e=>{if(!bar.contains(e.target))el('spot').hidden=true;});
+  
   const history = [];
   const thread = el('thread');
   function appendTurn(kind, text) {
@@ -128,7 +123,8 @@
     const thinking=setTimeout(()=>{el('panel').dataset.phase='thinking';},Math.min(850,words.length*70));
     el('status').textContent='Thinking…';
     try {
-      const payload={prompt:[section, evidence(), 'Previous exchange:',history.slice(-2).join('\n').slice(-2000),'Question:',question].join('\n').slice(0,13950)};
+      const relevant=selectedNode || (/phone b|wall|墙/i.test(question)?(/tie|side wall|侧墙/i.test(question)?document.getElementById('side-wall-gate'):document.getElementById('held-out')):document.getElementById('progress')) || main;
+      const payload={prompt:['Answer in the question language. Give one short finding followed by at most three separate bullet lines: evidence, meaning, limitation. Use at most 100 words unless details are explicitly requested.',relevant.innerText?.slice(0,1400),section, evidence(), 'Previous exchange:',history.slice(-2).join('\n').slice(-2000),'Question:',question].join('\n').slice(0,13950)};
       if (!el('preview').hidden) payload.image=el('preview').src;
       else if (image?.naturalWidth) {
         const canvas=document.createElement('canvas');
@@ -140,7 +136,9 @@
       const response=await fetch(document.querySelector('meta[name="portal-ask-endpoint"]').content,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(60000)});
       const data=await response.json();
       if(!response.ok || !data.answer)throw Error(data.error || 'Request failed.');
-      const row=appendTurn('assistant',data.answer);
+      const row=appendTurn('assistant','');
+      for(const line of data.answer.split(/\n+/).filter(Boolean)){const part=document.createElement('p');part.textContent=line.replace(/\*\*/g,'').replace(/^[-*] /,'• ');row.append(part);}
+      const show=document.createElement('button');show.textContent='Highlight evidence';show.onclick=()=>spotlight(relevant);row.append(show);
       history.push(question,data.answer);
       const copy=document.createElement('button');copy.type='button';copy.textContent='Copy answer';
       copy.onclick=async()=>{try{await navigator.clipboard.writeText(data.answer);copy.textContent='Copied';}catch{el('status').textContent='Select the answer to copy it.';}};
