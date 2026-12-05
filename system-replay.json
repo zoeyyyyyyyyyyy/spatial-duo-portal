@@ -1,0 +1,78 @@
+{
+  "60/75": {
+    "primary": {
+      "frames": 28,
+      "hallHits": 0,
+      "medianM": 60.2,
+      "firstThreeUpdatesS": null
+    },
+    "oldDual": {
+      "frames": 28,
+      "hallHits": 0,
+      "medianM": 26.7,
+      "firstThreeUpdatesS": null
+    },
+    "calibration": {
+      "frames": 28,
+      "hallHits": 0,
+      "medianM": 60.2,
+      "firstThreeUpdatesS": null
+    },
+    "calibrationFree": {
+      "frames": 28,
+      "hallHits": 0,
+      "medianM": 52.8,
+      "firstThreeUpdatesS": null
+    },
+    "depthFusion": {
+      "frames": 28,
+      "hallHits": 0,
+      "medianM": 28.4,
+      "firstThreeUpdatesS": null
+    },
+    "full": {
+      "frames": 28,
+      "hallHits": 0,
+      "medianM": 37.5,
+      "firstThreeUpdatesS": null
+    }
+  },
+  "30/130": {
+    "primary": {
+      "frames": 15,
+      "hallHits": 0,
+      "medianM": 24.1,
+      "firstThreeUpdatesS": null
+    },
+    "oldDual": {
+      "frames": 15,
+      "hallHits": 0,
+      "medianM": 24.2,
+      "firstThreeUpdatesS": null
+    },
+    "calibration": {
+      "frames": 15,
+      "hallHits": 0,
+      "medianM": 50.3,
+      "firstThreeUpdatesS": null
+    },
+    "calibrationFree": {
+      "frames": 15,
+      "hallHits": 0,
+      "medianM": 79.6,
+      "firstThreeUpdatesS": null
+    },
+    "depthFusion": {
+      "frames": 15,
+      "hallHits": 0,
+      "medianM": 43.6,
+      "firstThreeUpdatesS": null
+    },
+    "full": {
+      "frames": 15,
+      "hallHits": 0,
+      "medianM": 53.3,
+      "firstThreeUpdatesS": null
+    }
+  }
+}
