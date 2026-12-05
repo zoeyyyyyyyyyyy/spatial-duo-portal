@@ -7,9 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap">
-  <link rel="stylesheet" href="tokens.css?v=20261205d">
-  <link rel="stylesheet" href="site.css?v=20261205d">
-  <link rel="stylesheet" href="viewer.css?v=20261205d">
+  <link rel="stylesheet" href="tokens.css?v=20261205e">
+  <link rel="stylesheet" href="site.css?v=20261205e">
+  <link rel="stylesheet" href="viewer.css?v=20261205e">
   <style>
     /* page-only layout; every component below uses the production classes */
     .ds-wrap { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 56px; }
@@ -198,7 +198,7 @@
   <footer><strong>Spatial Duo design system</strong><div><a href="./">Back to the Portal</a><a href="https://github.com/zoeyyyyyyyyyyy/spatial-duo-portal/blob/main/DESIGN.md">DESIGN.md ↗</a></div></footer>
 </main>
 <script type="module">
-  import { compare, delta, bars, stats, timeline, chip } from './viz.js?v=20261205d';
+  import { compare, delta, bars, stats, timeline, chip } from './viz.js?v=20261205e';
   const css = n => getComputedStyle(document.documentElement).getPropertyValue('--' + n).trim();
   document.querySelectorAll('[data-swatches]').forEach(g => {
     g.innerHTML = g.dataset.swatches.split('|').map(x => {

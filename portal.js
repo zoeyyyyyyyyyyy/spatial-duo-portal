@@ -1,5 +1,5 @@
-import {mountReplay} from './replay.js?v=20261205d';
-import {compare,delta,bars,stats,timeline,chip} from './viz.js?v=20261205d';
+import {mountReplay} from './replay.js?v=20261205e';
+import {compare,delta,bars,stats,timeline,chip} from './viz.js?v=20261205e';
 const $=s=>document.querySelector(s);
 const base='ll2-assets/';
 const get=async path=>{const r=await fetch(base+path);if(!r.ok)throw Error(path);return r.json()};
@@ -118,10 +118,10 @@ async function change(){
  const id=++revision,k=picker.value,out=k.startsWith('outdoor');
  const uri=new URL(location.href);uri.searchParams.set('run',k);history.replaceState(null,'',uri);
  const a=archive[k];frame.hidden=Boolean(a&&!a.model);frame.style.height=a?.model?'780px':'550px';
- if(a){replay.replaceChildren();if(a.model){frame.src='archive/viewer.html?v=20261205d&model='+encodeURIComponent(a.model);const r=a.archive;
+ if(a){replay.replaceChildren();if(a.model){frame.src='archive/viewer.html?v=20261205e&model='+encodeURIComponent(a.model);const r=a.archive;
  $('#metrics').innerHTML=table(['Visual mismatch','Supported frames','Matched features'],[[r.error_cm?r.error_cm+' cm':'Unverified',r.supported_frames+' / '+r.tested_frames,r.matches]])+table(['Voxel width','Added occupied cells in displayed model'],Object.entries(a.coverage).map(([w,g])=>[Math.round(Number(w)*100)+' cm','+'+g+'%']))+(a.measured?table(['Phone','Observed yaw','Observed pitch','Moving frames'],Object.entries(a.measured).map(([device,m])=>[device,m.yaw+'°',m.pitch+'°',m.frames]))+'<p>Median camera orientation on moving keyframes, relative to local travel. Yaw gap compares the two phone medians.</p>':'')+'<p>Recomputed on the exhibited point samples. Grid size and registration affect apparent gain. Visual validation uses the archived held-out correspondences.</p>';
  }else{frame.removeAttribute('src');$('#metrics').innerHTML=table(['Depth keyframes','With usable rays','Accepted rays','Median rays per frame'],[[a.frames,a.usable,a.rays,a.median]])+'<p>Replayed the December pose-compensated depth filter on original keyframes. These counts measure available geometry. Floor-plan accuracy requires a separate location reference.</p>'}return}
- frame.src=base+'studies/cloud.html?v=20261205d&run='+encodeURIComponent(key(k))+'&cloud='+encodeURIComponent(params.get('cloud')||'');
+ frame.src=base+'studies/cloud.html?v=20261205e&run='+encodeURIComponent(key(k))+'&cloud='+encodeURIComponent(params.get('cloud')||'');
  const url=new URL(location.href);url.searchParams.set('run',k);history.replaceState(null,'',url);
  replay.replaceChildren();$('#metrics').textContent='Loading measurements…';
  try{
@@ -132,7 +132,7 @@ async function change(){
  const audit=(await get('studies/field-dec04/review.json'))[k==='outdoor'?'11/27':'11/29'];if(id!==revision)return;
  $('#metrics').innerHTML=table(['Phone','Walking speed','Yaw','Pitch','Tracked walking time'],audit.phones.map(d=>[d.name,d.speed+' m/s',d.yaw+'°',d.pitch+'°',d.validSeconds+' s']));
  }else if(row.pose){
- $('#metrics').insertAdjacentHTML('beforeend',study('Sensor traces and registration evidence','<label>Signal <select id="signal"><option value="4">Walking speed (m/s)</option><option value="1">Pitch (degrees)</option><option value="2">Roll (degrees)</option><option value="3">Heading (degrees)</option></select></label><div id="trace"></div><p><i class="dev zoe"></i>Zoe <i class="dev lisa"></i>Lisa · Horizontal axis: recording time in seconds. Gaps indicate unavailable measurements.</p>'+(row.audit?'<p>Held-out visual mismatch: '+(row.audit.before??'—')+' → '+(row.audit.after??'—')+' cm. Matched test frames: '+(row.audit.test??0)+'.</p>':'')));
+ $('#metrics').insertAdjacentHTML('beforeend',study('Sensor traces and registration evidence','','<label>Signal <select id="signal"><option value="4">Walking speed (m/s)</option><option value="1">Pitch (degrees)</option><option value="2">Roll (degrees)</option><option value="3">Heading (degrees)</option></select></label><div id="trace"></div><p><i class="dev zoe"></i>Zoe <i class="dev lisa"></i>Lisa · Horizontal axis: recording time in seconds. Gaps indicate unavailable measurements.</p>'+(row.audit?'<p>Held-out visual mismatch: '+(row.audit.before??'—')+' → '+(row.audit.after??'—')+' cm. Matched test frames: '+(row.audit.test??0)+'.</p>':'')));
  const chart=()=>{const ch=Number($('#signal').value),points=row.pose.flat().filter(p=>Number.isFinite(p[ch]));if(!points.length){$('#trace').textContent='No samples.';return}
  const lo=Math.min(...points.map(p=>p[ch])),hi=Math.max(...points.map(p=>p[ch])),end=Math.max(...points.map(p=>p[0]));
  const paths=row.pose.map((series,i)=>{let path='',move=true;for(const p of series){if(!Number.isFinite(p[ch])){move=true;continue}path+=(move?'M':'L')+(45+620*p[0]/end).toFixed(1)+' '+(135-115*(p[ch]-lo)/(hi-lo||1)).toFixed(1);move=false}return '<path d="'+path+'" fill="none" style="stroke:'+['var(--zoe)','var(--lisa)'][i]+'" stroke-width="2"/>'});
