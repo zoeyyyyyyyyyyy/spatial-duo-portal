@@ -312,7 +312,7 @@
     }
   },
   "nov11-down30": {
-    "label": "Nov 11 \u00b7 Pitch down 30\u00b0",
+    "label": "Nov 11 \u00b7 Scene 01 \u00b7 Pitch down 30\u00b0",
     "model": "run-down30",
     "coverage": {
       "0.1": 44.3,
@@ -331,10 +331,10 @@
       "depth_samples": "68038"
     },
     "spacingMm": 165,
-    "scene": null
+    "scene": "01"
   },
   "nov11-up15": {
-    "label": "Nov 11 \u00b7 Pitch up 15\u00b0",
+    "label": "Nov 11 \u00b7 Scene 01 \u00b7 Pitch up 15\u00b0",
     "model": "run-up15",
     "coverage": {
       "0.1": 85.7,
@@ -353,10 +353,10 @@
       "depth_samples": "73788"
     },
     "spacingMm": 165,
-    "scene": null
+    "scene": "01"
   },
   "nov11-up30": {
-    "label": "Nov 11 \u00b7 Pitch up 30\u00b0",
+    "label": "Nov 11 \u00b7 Scene 01 \u00b7 Pitch up 30\u00b0",
     "model": "run-up30",
     "coverage": {
       "0.1": 41.3,
@@ -375,7 +375,7 @@
       "depth_samples": "48489"
     },
     "spacingMm": 165,
-    "scene": null
+    "scene": "01"
   },
   "10-27": {
     "label": "Oct 27 \u00b7 Zoe walk",
