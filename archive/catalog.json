@@ -19,7 +19,19 @@
       "depth_samples": "108005"
     },
     "spacingMm": 165,
-    "scene": "01"
+    "scene": "01",
+    "measured": {
+      "Zoe": {
+        "yaw": 4.4,
+        "pitch": -1.2,
+        "frames": 28
+      },
+      "Lisa": {
+        "yaw": 1.0,
+        "pitch": -3.4,
+        "frames": 28
+      }
+    }
   },
   "nov11--30_01": {
     "label": "Nov 11 \u00b7 Scene 01 \u00b7 30\u00b0 inward",
@@ -85,7 +97,19 @@
       "depth_samples": "4696"
     },
     "spacingMm": 165,
-    "scene": "01"
+    "scene": "01",
+    "measured": {
+      "Zoe": {
+        "yaw": -36.0,
+        "pitch": -6.4,
+        "frames": 25
+      },
+      "Lisa": {
+        "yaw": 16.6,
+        "pitch": -0.6,
+        "frames": 25
+      }
+    }
   },
   "nov11-0_02": {
     "label": "Nov 11 \u00b7 Scene 02 \u00b7 Parallel",
@@ -173,7 +197,19 @@
       "depth_samples": "1845"
     },
     "spacingMm": 165,
-    "scene": "02"
+    "scene": "02",
+    "measured": {
+      "Zoe": {
+        "yaw": -34.8,
+        "pitch": -5.8,
+        "frames": 21
+      },
+      "Lisa": {
+        "yaw": 18.5,
+        "pitch": -8.3,
+        "frames": 22
+      }
+    }
   },
   "nov11-0_03": {
     "label": "Nov 11 \u00b7 Scene 03 \u00b7 Parallel",
@@ -261,7 +297,19 @@
       "depth_samples": "0"
     },
     "spacingMm": 165,
-    "scene": "03"
+    "scene": "03",
+    "measured": {
+      "Zoe": {
+        "yaw": -27.6,
+        "pitch": 1.9,
+        "frames": 22
+      },
+      "Lisa": {
+        "yaw": 18.5,
+        "pitch": -6.3,
+        "frames": 22
+      }
+    }
   },
   "nov11-down30": {
     "label": "Nov 11 \u00b7 Pitch down 30\u00b0",

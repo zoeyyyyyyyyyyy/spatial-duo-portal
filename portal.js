@@ -35,7 +35,7 @@ function sceneResults() {
     if(!archived && !rig) continue;
     const angle=measuredAngles.find(a=>a[0]===id);
     const error=archived?archived.error_cm:rig.audit?.after;
-    rows.push([recordingLabel(id),angle?angle[5]+'°':'—','+'+(archived?archived.gain_pct:rig.gain)+'%',
+    rows.push([recordingLabel(id),angle?angle[5]+'°':archive[id]?.measured?Math.abs(archive[id].measured.Zoe.yaw-archive[id].measured.Lisa.yaw).toFixed(1)+'°':'—','+'+(archived?archived.gain_pct:rig.gain)+'%',
       error!=null && error!==''?error+' cm':'Unverified',
       archived?archived.supported_frames+' / '+archived.tested_frames:(rig.audit?.test??'—')]);
   }
@@ -78,7 +78,7 @@ async function change(){
  const uri=new URL(location.href);uri.searchParams.set('run',k);history.replaceState(null,'',uri);
  const a=archive[k];frame.hidden=Boolean(a&&!a.model);frame.style.height=a?.model?'780px':'550px';
  if(a){replay.replaceChildren();if(a.model){frame.src='archive/viewer.html?model='+encodeURIComponent(a.model);const r=a.archive;
- $('#metrics').innerHTML=table(['Visual mismatch','Supported frames','Matched features'],[[r.error_cm?r.error_cm+' cm':'Unverified',r.supported_frames+' / '+r.tested_frames,r.matches]])+table(['Voxel width','Added occupied cells in displayed model'],Object.entries(a.coverage).map(([w,g])=>[Math.round(Number(w)*100)+' cm','+'+g+'%']))+'<p>Recomputed on the exhibited point samples. Grid size and registration affect apparent gain. Visual validation uses the archived held-out correspondences.</p>';
+ $('#metrics').innerHTML=table(['Visual mismatch','Supported frames','Matched features'],[[r.error_cm?r.error_cm+' cm':'Unverified',r.supported_frames+' / '+r.tested_frames,r.matches]])+table(['Voxel width','Added occupied cells in displayed model'],Object.entries(a.coverage).map(([w,g])=>[Math.round(Number(w)*100)+' cm','+'+g+'%']))+(a.measured?table(['Phone','Observed yaw','Observed pitch','Moving frames'],Object.entries(a.measured).map(([device,m])=>[device,m.yaw+'°',m.pitch+'°',m.frames]))+'<p>Median camera orientation on moving keyframes, relative to local travel. Yaw gap compares the two phone medians.</p>':'')+'<p>Recomputed on the exhibited point samples. Grid size and registration affect apparent gain. Visual validation uses the archived held-out correspondences.</p>';
  }else{frame.removeAttribute('src');$('#metrics').innerHTML=table(['Depth keyframes','With usable rays','Accepted rays','Median rays per frame'],[[a.frames,a.usable,a.rays,a.median]])+'<p>Replayed the December pose-compensated depth filter on original keyframes. These counts measure available geometry. Floor-plan accuracy requires a separate location reference.</p>'}return}
  frame.src=base+'studies/cloud.html?run='+encodeURIComponent(key(k))+'&cloud='+encodeURIComponent(params.get('cloud')||'');
  const url=new URL(location.href);url.searchParams.set('run',k);history.replaceState(null,'',url);
