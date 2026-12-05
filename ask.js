@@ -46,7 +46,7 @@
     el('toggle').textContent = open ? 'Close' : 'Ask AI';
     el('toggle').setAttribute('aria-expanded',String(open));
     el('bubble').hidden = true;
-    if (open) el('question').focus({preventScroll:true});
+    if (open && matchMedia('(pointer:fine)').matches) el('question').focus({preventScroll:true});
   }
   el('toggle').onclick = () => {stopPicking();openPanel(el('panel').hidden);};
   el('bubble').onpointerdown = e => e.preventDefault();
@@ -154,5 +154,10 @@
     }
   }
   el('form').onsubmit=e=>{e.preventDefault();submit(el('question').value.trim() || (el('context').value?'Explain the selected evidence.':'Summarize the current findings.'));};
-  el('prompts').onclick=e=>{if(e.target.matches('button'))submit(e.target.textContent);};
+  const starterQuestions = {
+    'What did Phone B reveal?': 'Explain the held-out Phone B local lock test on the same two walks. Give the Phone A and Phone B counts out of 96 for straight walls and for walls plus free space. Each mounting configuration includes BOTH phones.',
+    'Why skip door matching?': 'Why did the door-anchor experiment on the LL2 floor plan fail? Explain the plan resolution and nearest candidate distances.',
+    'Why two phones?': 'What can two differently oriented phones observe, and what has the experiment actually verified about floor-plan localization?'
+  };
+  el('prompts').onclick=e=>{if(e.target.matches('button'))submit(starterQuestions[e.target.textContent] || e.target.textContent);};
 })();
