@@ -7,11 +7,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap">
-  <link rel="stylesheet" href="tokens.css?v=20261205f">
-  <link rel="stylesheet" href="site.css?v=20261205f">
-  <script defer src="site.js?v=20261205f"></script>
-  <script type="module" src="benchmark.js?v=20261205f"></script>
-<script defer src="device-labels.js"></script>
+  <link rel="stylesheet" href="tokens.css?v=20261205g">
+  <link rel="stylesheet" href="site.css?v=20261205g">
+  <script defer src="site.js?v=20261205g"></script>
+  <script type="module" src="benchmark.js?v=20261205g"></script>
+  <script defer src="device-labels.js?v=20261205g"></script>
 </head>
 <body>
 <div class="scrollbar" aria-hidden="true"><i></i></div>
@@ -204,12 +204,12 @@
   <section id="algorithm" class="section">
 <div class="eyebrow"><span>Algorithm</span></div>
 <h2>How a walk becomes a direction</h2>
-<p class="lede alg-lede">Six stages turn phone sensors into a turn cue. Five hold up in field replays. Placing the walk on the floor plan keeps failing, and the rest of this section shows why and what we are changing.</p>
+<p class="lede alg-lede">Six stages turn phone sensors into a turn cue. Five hold up in field replays. Placing the walk on the floor plan failed with every earlier matcher; a rebuilt matcher that starts at the entrance now locks on in both test walks. The rest of this section shows why and what changed.</p>
 <ol class="pipeline" aria-label="Localization pipeline">
   <li class="ok"><b>Find the entrance</b><span>GPS ranks mapped doors; the camera confirms the crossing.</span><em>Works · Nov 29</em></li>
   <li class="ok"><b>Track motion</b><span>Phone visual-inertial odometry between frames.</span><em>Works</em></li>
   <li class="ok"><b>Build a local shape</b><span>Depth becomes walls, openings and free space.</span><em>Works</em></li>
-  <li class="bad"><a href="#why-plan-fails"><b>Place it on the floor plan</b><span>Find where that shape sits on LL2.</span><em>Failing · 24–60 m off</em></a></li>
+  <li class="warn"><a href="#plan-tracking"><b>Place it on the floor plan</b><span>Find where that shape sits on LL2.</span><em>Prototype · under 1 m from the entrance</em></a></li>
   <li class="ok"><b>Decide what to show</b><span>Withhold the cue while candidates disagree.</span><em>Works</em></li>
   <li class="warn"><b>Recognize a return visit</b><span>Reuse places verified in earlier scans.</span><em>Partial · 6 of 7 walks</em></li>
 </ol>
@@ -244,6 +244,16 @@
     <li><b>Free space from depth</b><span>Where the sensor saw through, the plan cannot have a wall. The walked path must stay indoors.</span><span class="was">Was: 2 samples per ray</span></li>
     <li><b>Search near the entrance</b><span>Every 1° and 16 cm within the entrance estimate's uncertainty, then sub-pixel refinement.</span><span class="was">Was: 24 headings × 1.25 m, whole site</span></li>
   </ol>
+  <div class="bigstats">
+    <div class="ok"><strong>96 / 96</strong><span>Trials that lock on using straight walls only, from starts up to 6 m and 30° off, on both walks.</span></div>
+    <div class="ok"><strong>0.65–0.85 m</strong><span>Median distance from the reference after lock-on. The reference is itself a fitted alignment.</span></div>
+    <div class="bad"><strong>19–78 m</strong><span>Error of the best whole-floor pick without the entrance. The entrance is required.</span></div>
+  </div>
+  <div class="verdicts">
+    <div class="verdict ok"><b>Fewer, cleaner walls win</b><span>64–94 points on long straight walls beat 2,500–3,300 points from every ARKit wall face, which include clutter the plan never draws.</span></div>
+    <div class="verdict warn"><b>Free space did not help yet</b><span>It broke the 60° / 75 mm walk and lost half the 6 m starts on 30° / 130 mm. Likely cause: the plan still draws glass, railings and seat rows where depth sees through.</span></div>
+    <div class="verdict warn"><b>Not yet a held-out result</b><span>Both walks were used to build the method. The next test is a new walk past doors, with tape-measured points.</span></div>
+  </div>
   <div id="tracking-results"><p class="viz-cap">Loading results…</p></div>
   <a class="textlink" href="https://github.com/zoeyyyyyyyyyyy/spatial-duo-last-100-meters/tree/main/scanning-lab/evaluation/plan-registration">Code and per-trial results ↗</a>
 </div>
@@ -347,8 +357,8 @@
     <div><a href="https://www.figma.com/slides/DVPxwJLMneLTkhCsvrKq0H">Project presentation ↗</a><a href="https://github.com/zoeyyyyyyyyyyy/spatial-duo-last-100-meters">Team repository ↗</a><a href="design-system.html">Design system</a></div>
   </footer>
 </main>
-<script type="module" src="portal.js?v=20261205f"></script>
-<script type="module" src="depth-benchmark.js?v=20261205f"></script>
-<script type="module" src="algorithm.js?v=20261205f"></script>
+<script type="module" src="portal.js?v=20261205g"></script>
+<script type="module" src="depth-benchmark.js?v=20261205g"></script>
+<script type="module" src="algorithm.js?v=20261205g"></script>
 </body>
 </html>

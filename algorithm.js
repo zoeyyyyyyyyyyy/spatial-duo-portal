@@ -26,7 +26,7 @@ $('#scoreboard').innerHTML = compare([
 const pct = (k, n) => ({ v: k / n, text: `${k} / ${n}`, tone: k / n >= 0.75 ? 'ok' : k / n >= 0.4 ? 'warn' : 'bad' });
 
 try {
-  const data = await (await fetch('ll2-assets/algorithm/tracking.json?v=20261205f')).json();
+  const data = await (await fetch('ll2-assets/algorithm/tracking.json?v=20261205g')).json();
   const runs = Object.keys(data);
   const variants = Object.keys(data[runs[0]]);
   const radii = Object.keys(data[runs[0]][variants[0]].prior);
@@ -34,18 +34,18 @@ try {
     const rows = variants.map(name => {
       const r = data[run][name];
       return [name, m(r.staysAtReferenceM), ...radii.map(k => pct(r.prior[k].locked, r.prior[k].of)),
-        r.globalTopErrorsM ? m(r.globalTopErrorsM[0]) : null];
+        r.globalTopErrorsM ? { ...m(r.globalTopErrorsM[0]), tone: 'bad' } : null];
     });
     const before = radii.map(k => data[run][variants[0]].prior[k].before);
-    return `<h4>${run} walk</h4>` + compare([
-      { label: 'Evidence' },
-      { label: 'Drift from reference', better: 'low' },
+    return `<h4>${run.replace('/', '° / ')} mm walk</h4>` + compare([
+      { label: 'Evidence the matcher uses' },
+      { label: 'Drift when started at the reference' },
       ...radii.map((k, i) => ({ label: `Locks on · start ${k} off (median ${before[i].toFixed(1)} m)`, better: 'high', bar: false })),
-      { label: 'Whole-floor top pick', better: 'low' },
+      { label: 'Whole-floor top pick · no entrance' },
     ], rows, { naText: 'Not run' });
   };
   $('#tracking-results').innerHTML = runs.map(table).join('') +
-    `<p class="viz-cap">Each start is the reference pose moved 50–100% of the stated distance in a random direction and turned up to ±30°. "Locks on" means the median error over the walk ends below 1 m (16 trials per cell). "Drift" starts at the reference itself and shows how far the matcher pulls away from it. Both walks were used to develop the method; a held-out walk with surveyed points is the next test.</p>`;
+    `<p class="viz-cap">Each start is the reference pose moved 50–100% of the stated distance in a random direction and turned up to ±30°. "Locks on" means the median error over the walk is below 1 m (16 trials per cell). "Drift" starts at the reference itself and shows how far the matcher pulls away from it. Errors are measured against a fitted reference, not surveyed points, and both walks were used to develop the method.</p>`;
 } catch (e) {
-  $('#tracking-results').innerHTML = `<p class="viz-cap">${chip('Running', 'warn')} The lock-on comparison is still running. First result: with every ARKit wall face, the matcher stays within 0.2 m when started at the reference, but does not lock on from 2–6 m away, and a whole-floor search lands 26 m off.</p>`;
+  $('#tracking-results').innerHTML = `<p class="viz-cap">${chip('Unavailable', 'warn')} The per-walk results did not load. They are in tracking.json in the code folder linked below.</p>`;
 }

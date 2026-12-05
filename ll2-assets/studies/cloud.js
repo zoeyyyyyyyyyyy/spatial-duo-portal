@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import {OrbitControls} from '../../vendor/OrbitControls.js';
 import {prepareSamples,drawCount} from './samples.js';
-import {stage,addGround} from '../../viewer-kit.js?v=20261205f';
+import {stage,addGround} from '../../viewer-kit.js?v=20261205g';
 const mode = document.querySelector('#mode'), panels = document.querySelector('#panels');
 const status = document.querySelector('#status'), trail = document.querySelector('#trail'), tint = document.querySelector('#tint');
 const key = new URLSearchParams(location.search).get('run');
