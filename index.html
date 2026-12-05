@@ -273,9 +273,13 @@
   <div class="verdicts">
     <div class="verdict bad"><b>Tuned to one phone</b><span>Straight walls fall from 96 / 96 to 38 / 96. On the 30° / 130 mm walk, Phone B settles 1.5 m from the reference from every start.</span></div>
     <div class="verdict warn"><b>Free space flips</b><span>It helps Phone B and hurts Phone A. Which walls a phone happened to face decides which evidence works.</span></div>
-    <div class="verdict ok"><b>Next: use both phones</b><span>The rig sees two directions at once. Align the two phones by their paths (no plan needed), merge their walls into one frame, and match once.</span></div>
+    <div class="verdict ok"><b>Tested: use both phones</b><span>The rig sees two directions at once. Align the two phones by their paths (no plan needed), merge their walls into one frame, and match once.</span></div>
   </div>
-  <div id="heldout-results"><p class="viz-cap">Loading results…</p></div>
+  <section id="paired-wall-results"><h3>Do two wall scans locate the rig more reliably?</h3>
+<figure><img src="ll2-assets/algorithm/paired-walls.png" loading="lazy" alt="Measured wall samples from both phones in the local frame of Phone A, for each LL2 walk"><figcaption>Each dot is a sampled wall position. The two local trajectories determine the alignment before the floor plan is introduced. Each panel fits its walk.</figcaption></figure>
+<table><thead><tr><th>Mount</th><th>Phone A</th><th>Phone B</th><th>Pooled walls</th><th>Pooled whole-floor error</th></tr></thead><tbody><tr><th>60° / 75 mm</th><td>48 / 48</td><td>38 / 48</td><td>41 / 48</td><td>76.9 m</td></tr><tr><th>30° / 130 mm</th><td>48 / 48</td><td>0 / 48</td><td>40 / 48</td><td>19.1 m</td></tr></tbody></table>
+<p>Local lock means median distance to the offline reference below 1 m. Each walk contributes 16 perturbed starts at each of three offset ranges (up to 2, 4 and 6 m). The whole-floor search receives no starting pose. These full-walk replays cannot measure time to first guidance.</p><p><b>60/75</b> · 109 of 175 Phone B samples landed more than 35 cm from the nearest Phone A wall sample. Median disagreement after aligning the walking paths was 0.18 m. This measures separation between samples, not verified new wall length.</p><p><b>30/130</b> · 50 of 95 Phone B samples landed more than 35 cm from the nearest Phone A wall sample. Median disagreement after aligning the walking paths was 0.16 m. This measures separation between samples, not verified new wall length.</p><p>Phone A alone retained the strongest local lock count. Additional walls can support a different placement on a repetitive plan. The whole-walk trajectory fit also absorbs the rig’s offset and cannot serve as an independent mount calibration.</p></section>
+<div id="heldout-results"><p class="viz-cap">Loading results…</p></div>
 </div>
 
 <div class="alg-block" id="door-check">

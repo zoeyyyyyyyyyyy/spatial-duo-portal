@@ -6,5 +6,8 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "voice-glow": "^0.5.0"
+  },
+  "scripts": {
+    "build": "esbuild beam.jsx --bundle --minify --outfile=../vendor/listen-beam.js"
   }
 }
