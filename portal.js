@@ -142,7 +142,7 @@ async function change(){
  $('#trace').innerHTML='<svg viewBox="0 0 690 166" style="width:100%;max-height:240px" role="img" aria-label="Signal versus elapsed time"><text x="2" y="24">'+hi.toFixed(1)+'</text><text x="2" y="136">'+lo.toFixed(1)+'</text><text x="44" y="160">0 s</text><text x="628" y="160">'+end.toFixed(1)+' s</text>'+paths.join('')+'</svg>'};chart();$('#signal').onchange=chart;
  }
  if(row){
- const url=URL.createObjectURL(new Blob([JSON.stringify({recording:k,devices:['Zoe','Lisa'],nominalSpacingMm:Number(k.split('/')[1]),observedYawPitchAndGap:angle.slice(1),poseColumns:['seconds','pitchDegrees','rollDegrees','headingDegrees','speedMps'],pose:row.pose,speed:row.speed,depthFrames:row.frames,occupiedCellGainPercent:row.gain},null,2)],{type:'application/json'}));
+ const url=URL.createObjectURL(new Blob([JSON.stringify({recording:k,devices:['Phone A','Phone B'],nominalSpacingMm:Number(k.split('/')[1]),observedYawPitchAndGap:angle.slice(1),poseColumns:['seconds','pitchDegrees','rollDegrees','headingDegrees','speedMps'],pose:row.pose,speed:row.speed,depthFrames:row.frames,occupiedCellGainPercent:row.gain},null,2)],{type:'application/json'}));
  const a=document.createElement('a');a.href=url;a.download='spatial-duo-'+key(k)+'.json';a.textContent='Download sensor measurements';$('#metrics').append(a);
  }
  if(!out&&!['60/75','30/130'].includes(k))return;
