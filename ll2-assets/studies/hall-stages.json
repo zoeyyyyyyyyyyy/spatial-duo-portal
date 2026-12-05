@@ -1,0 +1,1468 @@
+{
+  "60/75": [
+    {
+      "t": 0,
+      "reportedMatchesOld": true,
+      "stages": {
+        "gridLocations": {
+          "n": 5269,
+          "rank": 6,
+          "strictRank": 1,
+          "scoreMargin": 0
+        },
+        "refined": {
+          "n": 30,
+          "rank": 16,
+          "strictRank": 1,
+          "scoreMargin": 0
+        },
+        "refineSeeds": {
+          "n": 30,
+          "rank": 16,
+          "strictRank": 1,
+          "scoreMargin": 0
+        },
+        "perAngleSix": {
+          "n": 216,
+          "rank": 16,
+          "strictRank": 1,
+          "scoreMargin": 0
+        },
+        "reported": {
+          "n": 3,
+          "rank": null
+        }
+      }
+    },
+    {
+      "t": 1.9196240901947021,
+      "reportedMatchesOld": true,
+      "stages": {
+        "gridLocations": {
+          "n": 5269,
+          "rank": 8,
+          "strictRank": 8,
+          "scoreMargin": 0.6363636363636365
+        },
+        "perAngleSix": {
+          "n": 216,
+          "rank": 8,
+          "strictRank": 8,
+          "scoreMargin": 0.6363636363636365
+        },
+        "refineSeeds": {
+          "n": 30,
+          "rank": 8,
+          "strictRank": 8,
+          "scoreMargin": 0.6363636363636365
+        },
+        "refined": {
+          "n": 30,
+          "rank": 2,
+          "strictRank": 1,
+          "scoreMargin": 0.0
+        },
+        "reported": {
+          "n": 3,
+          "rank": 2,
+          "strictRank": 1,
+          "scoreMargin": 0.0
+        }
+      }
+    },
+    {
+      "t": 3.9195749759674072,
+      "reportedMatchesOld": true,
+      "stages": {
+        "perAngleSix": {
+          "n": 216,
+          "rank": 4,
+          "strictRank": 4,
+          "scoreMargin": 0.5454545454545454
+        },
+        "gridLocations": {
+          "n": 5269,
+          "rank": 4,
+          "strictRank": 4,
+          "scoreMargin": 0.5454545454545454
+        },
+        "refineSeeds": {
+          "n": 30,
+          "rank": 4,
+          "strictRank": 4,
+          "scoreMargin": 0.5454545454545454
+        },
+        "refined": {
+          "n": 30,
+          "rank": 7,
+          "strictRank": 6,
+          "scoreMargin": 0.18181818181818182
+        },
+        "reported": {
+          "n": 3,
+          "rank": 3,
+          "strictRank": 3,
+          "scoreMargin": 0.18181818181818182
+        }
+      }
+    },
+    {
+      "t": 5.919634103775024,
+      "reportedMatchesOld": true,
+      "stages": {
+        "gridLocations": {
+          "n": 5269,
+          "rank": 5,
+          "strictRank": 3,
+          "scoreMargin": 0.5454545454545454
+        },
+        "refineSeeds": {
+          "n": 30,
+          "rank": 3,
+          "strictRank": 3,
+          "scoreMargin": 0.5454545454545454
+        },
+        "refined": {
+          "n": 30,
+          "rank": 8,
+          "strictRank": 8,
+          "scoreMargin": 0.2727272727272727
+        },
+        "perAngleSix": {
+          "n": 216,
+          "rank": 3,
+          "strictRank": 3,
+          "scoreMargin": 0.5454545454545454
+        },
+        "reported": {
+          "n": 3,
+          "rank": 3,
+          "strictRank": 3,
+          "scoreMargin": 0.2727272727272727
+        }
+      }
+    },
+    {
+      "t": 7.919668912887573,
+      "reportedMatchesOld": true,
+      "stages": {
+        "refined": {
+          "n": 30,
+          "rank": 8,
+          "strictRank": 7,
+          "scoreMargin": 0.2727272727272727
+        },
+        "perAngleSix": {
+          "n": 216,
+          "rank": 4,
+          "strictRank": 4,
+          "scoreMargin": 0.45454545454545453
+        },
+        "gridLocations": {
+          "n": 5269,
+          "rank": 4,
+          "strictRank": 4,
+          "scoreMargin": 0.45454545454545453
+        },
+        "refineSeeds": {
+          "n": 30,
+          "rank": 4,
+          "strictRank": 4,
+          "scoreMargin": 0.45454545454545453
+        },
+        "reported": {
+          "n": 3,
+          "rank": 3,
+          "strictRank": 3,
+          "scoreMargin": 0.2727272727272727
+        }
+      }
+    },
+    {
+      "t": 9.919610023498535,
+      "reportedMatchesOld": true,
+      "stages": {
+        "refineSeeds": {
+          "n": 30,
+          "rank": 3,
+          "strictRank": 3,
+          "scoreMargin": 0.2727272727272727
+        },
+        "gridLocations": {
+          "n": 5269,
+          "rank": 3,
+          "strictRank": 3,
+          "scoreMargin": 0.2727272727272727
+        },
+        "refined": {
+          "n": 30,
+          "rank": 2,
+          "strictRank": 1,
+          "scoreMargin": 0.0
+        },
+        "perAngleSix": {
+          "n": 216,
+          "rank": 3,
+          "strictRank": 3,
+          "scoreMargin": 0.2727272727272727
+        },
+        "reported": {
+          "n": 3,
+          "rank": 2,
+          "strictRank": 1,
+          "scoreMargin": 0.0
+        }
+      }
+    },
+    {
+      "t": 11.92391300201416,
+      "reportedMatchesOld": true,
+      "stages": {
+        "perAngleSix": {
+          "n": 216,
+          "rank": 5,
+          "strictRank": 5,
+          "scoreMargin": 0.4166666666666667
+        },
+        "refineSeeds": {
+          "n": 30,
+          "rank": 5,
+          "strictRank": 5,
+          "scoreMargin": 0.4166666666666667
+        },
+        "refined": {
+          "n": 30,
+          "rank": 7,
+          "strictRank": 7,
+          "scoreMargin": 0.25
+        },
+        "gridLocations": {
+          "n": 5269,
+          "rank": 5,
+          "strictRank": 5,
+          "scoreMargin": 0.4166666666666667
+        },
+        "reported": {
+          "n": 3,
+          "rank": 3,
+          "strictRank": 3,
+          "scoreMargin": 0.25
+        }
+      }
+    },
+    {
+      "t": 13.919504880905151,
+      "reportedMatchesOld": true,
+      "stages": {
+        "refined": {
+          "n": 30,
+          "rank": 3,
+          "strictRank": 3,
+          "scoreMargin": 0.07142857142857145
+        },
+        "perAngleSix": {
+          "n": 216,
+          "rank": 2,
+          "strictRank": 2,
+          "scoreMargin": 0.0714285714285714
+        },
+        "gridLocations": {
+          "n": 5269,
+          "rank": 4,
+          "strictRank": 2,
+          "scoreMargin": 0.0714285714285714
+        },
+        "refineSeeds": {
+          "n": 30,
+          "rank": 2,
+          "strictRank": 2,
+          "scoreMargin": 0.0714285714285714
+        },
+        "reported": {
+          "n": 3,
+          "rank": 2,
+          "strictRank": 2,
+          "scoreMargin": 0.07142857142857145
+        }
+      }
+    },
+    {
+      "t": 15.919819116592407,
+      "reportedMatchesOld": true,
+      "stages": {
+        "perAngleSix": {
+          "n": 216,
+          "rank": 2,
+          "strictRank": 2,
+          "scoreMargin": 0.1875
+        },
+        "gridLocations": {
+          "n": 5269,
+          "rank": 2,
+          "strictRank": 2,
+          "scoreMargin": 0.1875
+        },
+        "refined": {
+          "n": 30,
+          "rank": 3,
+          "strictRank": 2,
+          "scoreMargin": 0.125
+        },
+        "refineSeeds": {
+          "n": 30,
+          "rank": 2,
+          "strictRank": 2,
+          "scoreMargin": 0.1875
+        },
+        "reported": {
+          "n": 3,
+          "rank": null
+        }
+      }
+    },
+    {
+      "t": 17.92024302482605,
+      "reportedMatchesOld": true,
+      "stages": {
+        "refineSeeds": {
+          "n": 30,
+          "rank": 3,
+          "strictRank": 3,
+          "scoreMargin": 0.4117647058823529
+        },
+        "refined": {
+          "n": 30,
+          "rank": 1,
+          "strictRank": 1,
+          "scoreMargin": 0.0
+        },
+        "perAngleSix": {
+          "n": 216,
+          "rank": 3,
+          "strictRank": 3,
+          "scoreMargin": 0.4117647058823529
+        },
+        "gridLocations": {
+          "n": 5269,
+          "rank": 3,
+          "strictRank": 3,
+          "scoreMargin": 0.4117647058823529
+        },
+        "reported": {
+          "n": 3,
+          "rank": 1,
+          "strictRank": 1,
+          "scoreMargin": 0.0
+        }
+      }
+    },
+    {
+      "t": 19.920326948165894,
+      "reportedMatchesOld": true,
+      "stages": {
+        "refined": {
+          "n": 30,
+          "rank": 1,
+          "strictRank": 1,
+          "scoreMargin": 0.0
+        },
+        "gridLocations": {
+          "n": 5269,
+          "rank": 3,
+          "strictRank": 3,
+          "scoreMargin": 0.44999999999999996
+        },
+        "refineSeeds": {
+          "n": 30,
+          "rank": 4,
+          "strictRank": 4,
+          "scoreMargin": 0.44999999999999996
+        },
+        "perAngleSix": {
+          "n": 216,
+          "rank": 4,
+          "strictRank": 4,
+          "scoreMargin": 0.44999999999999996
+        },
+        "reported": {
+          "n": 3,
+          "rank": 1,
+          "strictRank": 1,
+          "scoreMargin": 0.0
+        }
+      }
+    },
+    {
+      "t": 21.9195499420166,
+      "reportedMatchesOld": true,
+      "stages": {
+        "gridLocations": {
+          "n": 5269,
+          "rank": 12,
+          "strictRank": 11,
+          "scoreMargin": 0.3846153846153846
+        },
+        "refineSeeds": {
+          "n": 30,
+          "rank": 16,
+          "strictRank": 16,
+          "scoreMargin": 0.3846153846153846
+        },
+        "perAngleSix": {
+          "n": 216,
+          "rank": 16,
+          "strictRank": 16,
+          "scoreMargin": 0.3846153846153846
+        },
+        "refined": {
+          "n": 30,
+          "rank": 2,
+          "strictRank": 1,
+          "scoreMargin": 0.0
+        },
+        "reported": {
+          "n": 3,
+          "rank": null
+        }
+      }
+    },
+    {
+      "t": 23.927727937698364,
+      "reportedMatchesOld": true,
+      "stages": {
+        "refineSeeds": {
+          "n": 30,
+          "rank": null
+        },
+        "refined": {
+          "n": 30,
+          "rank": 11,
+          "strictRank": 11,
+          "scoreMargin": 0.59375
+        },
+        "gridLocations": {
+          "n": 5269,
+          "rank": 25,
+          "strictRank": 24,
+          "scoreMargin": 1.15625
+        },
+        "perAngleSix": {
+          "n": 216,
+          "rank": 78,
+          "strictRank": 78,
+          "scoreMargin": 1.15625
+        },
+        "reported": {
+          "n": 3,
+          "rank": null
+        }
+      }
+    },
+    {
+      "t": 25.919514894485474,
+      "reportedMatchesOld": true,
+      "stages": {
+        "refineSeeds": {
+          "n": 30,
+          "rank": 18,
+          "strictRank": 18,
+          "scoreMargin": 0.6388888888888891
+        },
+        "perAngleSix": {
+          "n": 216,
+          "rank": 18,
+          "strictRank": 18,
+          "scoreMargin": 0.6388888888888891
+        },
+        "refined": {
+          "n": 30,
+          "rank": 4,
+          "strictRank": 3,
+          "scoreMargin": 0.04878048780487809
+        },
+        "gridLocations": {
+          "n": 5269,
+          "rank": 11,
+          "strictRank": 11,
+          "scoreMargin": 0.6388888888888891
+        },
+        "reported": {
+          "n": 3,
+          "rank": null
+        }
+      }
+    },
+    {
+      "t": 27.919480085372925,
+      "reportedMatchesOld": true,
+      "stages": {
+        "gridLocations": {
+          "n": 5269,
+          "rank": 1,
+          "strictRank": 1,
+          "scoreMargin": 0
+        },
+        "perAngleSix": {
+          "n": 216,
+          "rank": 1,
+          "strictRank": 1,
+          "scoreMargin": 0
+        },
+        "refineSeeds": {
+          "n": 30,
+          "rank": 1,
+          "strictRank": 1,
+          "scoreMargin": 0
+        },
+        "refined": {
+          "n": 30,
+          "rank": 4,
+          "strictRank": 4,
+          "scoreMargin": 0.1477595014459827
+        },
+        "reported": {
+          "n": 3,
+          "rank": 2,
+          "strictRank": 2,
+          "scoreMargin": 0.1477595014459827
+        }
+      }
+    },
+    {
+      "t": 29.92621898651123,
+      "reportedMatchesOld": true,
+      "stages": {
+        "refineSeeds": {
+          "n": 30,
+          "rank": 21,
+          "strictRank": 21,
+          "scoreMargin": 0.5833333333333333
+        },
+        "gridLocations": {
+          "n": 5269,
+          "rank": 16,
+          "strictRank": 15,
+          "scoreMargin": 0.5833333333333333
+        },
+        "perAngleSix": {
+          "n": 216,
+          "rank": 21,
+          "strictRank": 21,
+          "scoreMargin": 0.5833333333333333
+        },
+        "refined": {
+          "n": 30,
+          "rank": 26,
+          "strictRank": 25,
+          "scoreMargin": 0.8829431438127089
+        },
+        "reported": {
+          "n": 3,
+          "rank": null
+        }
+      }
+    },
+    {
+      "t": 31.919531106948853,
+      "reportedMatchesOld": true,
+      "stages": {
+        "perAngleSix": {
+          "n": 216,
+          "rank": 126,
+          "strictRank": 126,
+          "scoreMargin": 4.83933933933934
+        },
+        "refined": {
+          "n": 30,
+          "rank": null
+        },
+        "refineSeeds": {
+          "n": 30,
+          "rank": null
+        },
+        "gridLocations": {
+          "n": 5269,
+          "rank": 101,
+          "strictRank": 101,
+          "scoreMargin": 4.83933933933934
+        },
+        "reported": {
+          "n": 3,
+          "rank": null
+        }
+      }
+    },
+    {
+      "t": 33.919387102127075,
+      "reportedMatchesOld": true,
+      "stages": {
+        "perAngleSix": {
+          "n": 216,
+          "rank": 115,
+          "strictRank": 115,
+          "scoreMargin": 5.274617017522395
+        },
+        "gridLocations": {
+          "n": 5269,
+          "rank": 105,
+          "strictRank": 105,
+          "scoreMargin": 5.274617017522395
+        },
+        "refined": {
+          "n": 30,
+          "rank": null
+        },
+        "refineSeeds": {
+          "n": 30,
+          "rank": null
+        },
+        "reported": {
+          "n": 2,
+          "rank": null
+        }
+      }
+    },
+    {
+      "t": 35.936131954193115,
+      "reportedMatchesOld": true,
+      "stages": {
+        "gridLocations": {
+          "n": 5269,
+          "rank": 137,
+          "strictRank": 137,
+          "scoreMargin": 5.91157059314954
+        },
+        "refineSeeds": {
+          "n": 30,
+          "rank": null
+        },
+        "perAngleSix": {
+          "n": 216,
+          "rank": 199,
+          "strictRank": 199,
+          "scoreMargin": 6.304783026830964
+        },
+        "refined": {
+          "n": 30,
+          "rank": null
+        },
+        "reported": {
+          "n": 2,
+          "rank": null
+        }
+      }
+    },
+    {
+      "t": 37.93606901168823,
+      "reportedMatchesOld": true,
+      "stages": {
+        "perAngleSix": {
+          "n": 216,
+          "rank": 89,
+          "strictRank": 89,
+          "scoreMargin": 4.522289399435711
+        },
+        "gridLocations": {
+          "n": 5269,
+          "rank": 91,
+          "strictRank": 91,
+          "scoreMargin": 4.522289399435711
+        },
+        "refineSeeds": {
+          "n": 30,
+          "rank": null
+        },
+        "refined": {
+          "n": 30,
+          "rank": null
+        },
+        "reported": {
+          "n": 3,
+          "rank": null
+        }
+      }
+    },
+    {
+      "t": 39.93605589866638,
+      "reportedMatchesOld": true,
+      "stages": {
+        "refined": {
+          "n": 30,
+          "rank": null
+        },
+        "gridLocations": {
+          "n": 5269,
+          "rank": 84,
+          "strictRank": 84,
+          "scoreMargin": 4.778915442211975
+        },
+        "perAngleSix": {
+          "n": 216,
+          "rank": 168,
+          "strictRank": 168,
+          "scoreMargin": 5.334941515334917
+        },
+        "refineSeeds": {
+          "n": 30,
+          "rank": null
+        },
+        "reported": {
+          "n": 3,
+          "rank": null
+        }
+      }
+    },
+    {
+      "t": 41.93598699569702,
+      "reportedMatchesOld": true,
+      "stages": {
+        "refineSeeds": {
+          "n": 30,
+          "rank": null
+        },
+        "refined": {
+          "n": 30,
+          "rank": null
+        },
+        "perAngleSix": {
+          "n": 216,
+          "rank": 95,
+          "strictRank": 95,
+          "scoreMargin": 4.99772815114528
+        },
+        "gridLocations": {
+          "n": 5269,
+          "rank": 86,
+          "strictRank": 86,
+          "scoreMargin": 4.99772815114528
+        },
+        "reported": {
+          "n": 3,
+          "rank": null
+        }
+      }
+    },
+    {
+      "t": 43.936038970947266,
+      "reportedMatchesOld": true,
+      "stages": {
+        "refineSeeds": {
+          "n": 30,
+          "rank": null
+        },
+        "gridLocations": {
+          "n": 5269,
+          "rank": 90,
+          "strictRank": 90,
+          "scoreMargin": 5.0449583616232925
+        },
+        "refined": {
+          "n": 30,
+          "rank": null
+        },
+        "perAngleSix": {
+          "n": 216,
+          "rank": 123,
+          "strictRank": 123,
+          "scoreMargin": 5.252668170444531
+        },
+        "reported": {
+          "n": 2,
+          "rank": null
+        }
+      }
+    },
+    {
+      "t": 45.93603014945984,
+      "reportedMatchesOld": true,
+      "stages": {
+        "gridLocations": {
+          "n": 5269,
+          "rank": 64,
+          "strictRank": 64,
+          "scoreMargin": 4.1317336467277705
+        },
+        "refineSeeds": {
+          "n": 30,
+          "rank": null
+        },
+        "refined": {
+          "n": 30,
+          "rank": null
+        },
+        "perAngleSix": {
+          "n": 216,
+          "rank": 68,
+          "strictRank": 68,
+          "scoreMargin": 4.633887338680923
+        },
+        "reported": {
+          "n": 2,
+          "rank": null
+        }
+      }
+    },
+    {
+      "t": 47.94523000717163,
+      "reportedMatchesOld": true,
+      "stages": {
+        "gridLocations": {
+          "n": 5269,
+          "rank": 51,
+          "strictRank": 51,
+          "scoreMargin": 3.291551296687171
+        },
+        "perAngleSix": {
+          "n": 216,
+          "rank": 83,
+          "strictRank": 83,
+          "scoreMargin": 4.504224297430442
+        },
+        "refineSeeds": {
+          "n": 30,
+          "rank": null
+        },
+        "refined": {
+          "n": 30,
+          "rank": null
+        },
+        "reported": {
+          "n": 2,
+          "rank": null
+        }
+      }
+    },
+    {
+      "t": 49.935970067977905,
+      "reportedMatchesOld": true,
+      "stages": {
+        "refineSeeds": {
+          "n": 30,
+          "rank": null
+        },
+        "refined": {
+          "n": 30,
+          "rank": null
+        },
+        "gridLocations": {
+          "n": 5269,
+          "rank": 26,
+          "strictRank": 26,
+          "scoreMargin": 1.7431149524175895
+        },
+        "perAngleSix": {
+          "n": 216,
+          "rank": 45,
+          "strictRank": 45,
+          "scoreMargin": 3.117092522917037
+        },
+        "reported": {
+          "n": 3,
+          "rank": null
+        }
+      }
+    },
+    {
+      "t": 51.93602800369263,
+      "reportedMatchesOld": true,
+      "stages": {
+        "refined": {
+          "n": 30,
+          "rank": null
+        },
+        "gridLocations": {
+          "n": 5269,
+          "rank": 19,
+          "strictRank": 19,
+          "scoreMargin": 1.8669466324766084
+        },
+        "refineSeeds": {
+          "n": 30,
+          "rank": null
+        },
+        "perAngleSix": {
+          "n": 216,
+          "rank": 45,
+          "strictRank": 45,
+          "scoreMargin": 3.025844117131957
+        },
+        "reported": {
+          "n": 2,
+          "rank": null
+        }
+      }
+    },
+    {
+      "t": 53.93594813346863,
+      "reportedMatchesOld": true,
+      "stages": {
+        "refined": {
+          "n": 30,
+          "rank": 17,
+          "strictRank": 17,
+          "scoreMargin": 0.80440422921698
+        },
+        "gridLocations": {
+          "n": 5269,
+          "rank": 15,
+          "strictRank": 15,
+          "scoreMargin": 1.808883698874486
+        },
+        "refineSeeds": {
+          "n": 30,
+          "rank": 30,
+          "strictRank": 30,
+          "scoreMargin": 2.2976778810382186
+        },
+        "perAngleSix": {
+          "n": 216,
+          "rank": 30,
+          "strictRank": 30,
+          "scoreMargin": 2.2976778810382186
+        },
+        "reported": {
+          "n": 3,
+          "rank": 3,
+          "strictRank": 3,
+          "scoreMargin": 2.675712289852046
+        }
+      }
+    },
+    {
+      "t": 55.9359610080719,
+      "reportedMatchesOld": true,
+      "stages": {
+        "perAngleSix": {
+          "n": 216,
+          "rank": 39,
+          "strictRank": 39,
+          "scoreMargin": 3.249577203812285
+        },
+        "gridLocations": {
+          "n": 5269,
+          "rank": 16,
+          "strictRank": 16,
+          "scoreMargin": 2.3728955182284763
+        },
+        "refined": {
+          "n": 30,
+          "rank": null
+        },
+        "refineSeeds": {
+          "n": 30,
+          "rank": null
+        },
+        "reported": {
+          "n": 2,
+          "rank": null
+        }
+      }
+    }
+  ],
+  "30/130": [
+    {
+      "t": 0,
+      "reportedMatchesOld": true,
+      "stages": {
+        "reported": {
+          "n": 0,
+          "rank": null
+        }
+      }
+    },
+    {
+      "t": 1.9944820404052734,
+      "reportedMatchesOld": true,
+      "stages": {
+        "perAngleSix": {
+          "n": 216,
+          "rank": 4,
+          "strictRank": 3,
+          "scoreMargin": 0.25
+        },
+        "gridLocations": {
+          "n": 5269,
+          "rank": 6,
+          "strictRank": 3,
+          "scoreMargin": 0.25
+        },
+        "refineSeeds": {
+          "n": 30,
+          "rank": 4,
+          "strictRank": 3,
+          "scoreMargin": 0.25
+        },
+        "refined": {
+          "n": 30,
+          "rank": 1,
+          "strictRank": 1,
+          "scoreMargin": 0
+        },
+        "reported": {
+          "n": 3,
+          "rank": 1,
+          "strictRank": 1,
+          "scoreMargin": 0
+        }
+      }
+    },
+    {
+      "t": 4.043437957763672,
+      "reportedMatchesOld": true,
+      "stages": {
+        "perAngleSix": {
+          "n": 216,
+          "rank": 13,
+          "strictRank": 13,
+          "scoreMargin": 0.41176470588235303
+        },
+        "refined": {
+          "n": 30,
+          "rank": 1,
+          "strictRank": 1,
+          "scoreMargin": 0.0
+        },
+        "refineSeeds": {
+          "n": 30,
+          "rank": 13,
+          "strictRank": 13,
+          "scoreMargin": 0.41176470588235303
+        },
+        "gridLocations": {
+          "n": 5269,
+          "rank": 9,
+          "strictRank": 8,
+          "scoreMargin": 0.41176470588235303
+        },
+        "reported": {
+          "n": 3,
+          "rank": 1,
+          "strictRank": 1,
+          "scoreMargin": 0.0
+        }
+      }
+    },
+    {
+      "t": 6.07677698135376,
+      "reportedMatchesOld": true,
+      "stages": {
+        "refined": {
+          "n": 30,
+          "rank": 16,
+          "strictRank": 16,
+          "scoreMargin": 1.0
+        },
+        "perAngleSix": {
+          "n": 216,
+          "rank": 16,
+          "strictRank": 16,
+          "scoreMargin": 0.8181818181818182
+        },
+        "refineSeeds": {
+          "n": 30,
+          "rank": 16,
+          "strictRank": 16,
+          "scoreMargin": 0.8181818181818182
+        },
+        "gridLocations": {
+          "n": 5269,
+          "rank": 12,
+          "strictRank": 11,
+          "scoreMargin": 0.8181818181818182
+        },
+        "reported": {
+          "n": 3,
+          "rank": null
+        }
+      }
+    },
+    {
+      "t": 8.09329605102539,
+      "reportedMatchesOld": true,
+      "stages": {
+        "refineSeeds": {
+          "n": 30,
+          "rank": 12,
+          "strictRank": 12,
+          "scoreMargin": 0.8695652173913042
+        },
+        "perAngleSix": {
+          "n": 216,
+          "rank": 12,
+          "strictRank": 12,
+          "scoreMargin": 0.8695652173913042
+        },
+        "gridLocations": {
+          "n": 5269,
+          "rank": 9,
+          "strictRank": 7,
+          "scoreMargin": 0.8695652173913042
+        },
+        "refined": {
+          "n": 30,
+          "rank": 1,
+          "strictRank": 1,
+          "scoreMargin": 0.0
+        },
+        "reported": {
+          "n": 3,
+          "rank": 1,
+          "strictRank": 1,
+          "scoreMargin": 0.0
+        }
+      }
+    },
+    {
+      "t": 10.128325939178467,
+      "reportedMatchesOld": true,
+      "stages": {
+        "gridLocations": {
+          "n": 5269,
+          "rank": 15,
+          "strictRank": 14,
+          "scoreMargin": 0.5054945054945053
+        },
+        "refined": {
+          "n": 30,
+          "rank": 13,
+          "strictRank": 11,
+          "scoreMargin": 0.4615384615384617
+        },
+        "refineSeeds": {
+          "n": 30,
+          "rank": 15,
+          "strictRank": 15,
+          "scoreMargin": 0.5054945054945053
+        },
+        "perAngleSix": {
+          "n": 216,
+          "rank": 15,
+          "strictRank": 15,
+          "scoreMargin": 0.5054945054945053
+        },
+        "reported": {
+          "n": 3,
+          "rank": null
+        }
+      }
+    },
+    {
+      "t": 12.1768798828125,
+      "reportedMatchesOld": true,
+      "stages": {
+        "perAngleSix": {
+          "n": 216,
+          "rank": 141,
+          "strictRank": 141,
+          "scoreMargin": 4.167083090272479
+        },
+        "refined": {
+          "n": 30,
+          "rank": null
+        },
+        "gridLocations": {
+          "n": 5269,
+          "rank": 80,
+          "strictRank": 80,
+          "scoreMargin": 4.167083090272479
+        },
+        "refineSeeds": {
+          "n": 30,
+          "rank": null
+        },
+        "reported": {
+          "n": 3,
+          "rank": null
+        }
+      }
+    },
+    {
+      "t": 14.195409059524536,
+      "reportedMatchesOld": true,
+      "stages": {
+        "refined": {
+          "n": 30,
+          "rank": null
+        },
+        "refineSeeds": {
+          "n": 30,
+          "rank": null
+        },
+        "perAngleSix": {
+          "n": 216,
+          "rank": 104,
+          "strictRank": 104,
+          "scoreMargin": 3.9784975298148075
+        },
+        "gridLocations": {
+          "n": 5269,
+          "rank": 67,
+          "strictRank": 67,
+          "scoreMargin": 3.9784975298148075
+        },
+        "reported": {
+          "n": 3,
+          "rank": null
+        }
+      }
+    },
+    {
+      "t": 16.226752042770386,
+      "reportedMatchesOld": true,
+      "stages": {
+        "refined": {
+          "n": 30,
+          "rank": null
+        },
+        "gridLocations": {
+          "n": 5269,
+          "rank": 70,
+          "strictRank": 70,
+          "scoreMargin": 3.416089606847418
+        },
+        "refineSeeds": {
+          "n": 30,
+          "rank": null
+        },
+        "perAngleSix": {
+          "n": 216,
+          "rank": 194,
+          "strictRank": 194,
+          "scoreMargin": 3.743561883719983
+        },
+        "reported": {
+          "n": 3,
+          "rank": null
+        }
+      }
+    },
+    {
+      "t": 18.276818990707397,
+      "reportedMatchesOld": true,
+      "stages": {
+        "gridLocations": {
+          "n": 5269,
+          "rank": 55,
+          "strictRank": 55,
+          "scoreMargin": 3.0552773608974837
+        },
+        "refined": {
+          "n": 30,
+          "rank": null
+        },
+        "perAngleSix": {
+          "n": 216,
+          "rank": 83,
+          "strictRank": 83,
+          "scoreMargin": 3.0552773608974837
+        },
+        "refineSeeds": {
+          "n": 30,
+          "rank": null
+        },
+        "reported": {
+          "n": 3,
+          "rank": null
+        }
+      }
+    },
+    {
+      "t": 20.295517921447754,
+      "reportedMatchesOld": true,
+      "stages": {
+        "perAngleSix": {
+          "n": 216,
+          "rank": 113,
+          "strictRank": 111,
+          "scoreMargin": 3.078506526774399
+        },
+        "gridLocations": {
+          "n": 5269,
+          "rank": 69,
+          "strictRank": 69,
+          "scoreMargin": 3.078506526774399
+        },
+        "refined": {
+          "n": 30,
+          "rank": null
+        },
+        "refineSeeds": {
+          "n": 30,
+          "rank": null
+        },
+        "reported": {
+          "n": 3,
+          "rank": null
+        }
+      }
+    },
+    {
+      "t": 22.348044872283936,
+      "reportedMatchesOld": true,
+      "stages": {
+        "perAngleSix": {
+          "n": 216,
+          "rank": 155,
+          "strictRank": 155,
+          "scoreMargin": 3.650774441118078
+        },
+        "refineSeeds": {
+          "n": 30,
+          "rank": null
+        },
+        "refined": {
+          "n": 30,
+          "rank": null
+        },
+        "gridLocations": {
+          "n": 5269,
+          "rank": 103,
+          "strictRank": 103,
+          "scoreMargin": 3.650774441118078
+        },
+        "reported": {
+          "n": 3,
+          "rank": null
+        }
+      }
+    },
+    {
+      "t": 24.366441011428833,
+      "reportedMatchesOld": true,
+      "stages": {
+        "gridLocations": {
+          "n": 5269,
+          "rank": 12,
+          "strictRank": 12,
+          "scoreMargin": 1.489060831469608
+        },
+        "perAngleSix": {
+          "n": 216,
+          "rank": 20,
+          "strictRank": 20,
+          "scoreMargin": 1.489060831469608
+        },
+        "refineSeeds": {
+          "n": 30,
+          "rank": 20,
+          "strictRank": 20,
+          "scoreMargin": 1.489060831469608
+        },
+        "refined": {
+          "n": 30,
+          "rank": 2,
+          "strictRank": 2,
+          "scoreMargin": 0.10937510097356995
+        },
+        "reported": {
+          "n": 3,
+          "rank": 2,
+          "strictRank": 2,
+          "scoreMargin": 0.10937510097356995
+        }
+      }
+    },
+    {
+      "t": 26.397307872772217,
+      "reportedMatchesOld": true,
+      "stages": {
+        "refined": {
+          "n": 30,
+          "rank": 1,
+          "strictRank": 1,
+          "scoreMargin": 0.0
+        },
+        "refineSeeds": {
+          "n": 30,
+          "rank": 1,
+          "strictRank": 1,
+          "scoreMargin": 0.0
+        },
+        "gridLocations": {
+          "n": 5269,
+          "rank": 1,
+          "strictRank": 1,
+          "scoreMargin": 0.0
+        },
+        "perAngleSix": {
+          "n": 216,
+          "rank": 1,
+          "strictRank": 1,
+          "scoreMargin": 0.0
+        },
+        "reported": {
+          "n": 3,
+          "rank": 1,
+          "strictRank": 1,
+          "scoreMargin": 0.0
+        }
+      }
+    },
+    {
+      "t": 28.443860054016113,
+      "reportedMatchesOld": true,
+      "stages": {
+        "refined": {
+          "n": 30,
+          "rank": 30,
+          "strictRank": 30,
+          "scoreMargin": 2.093085463586835
+        },
+        "gridLocations": {
+          "n": 5269,
+          "rank": 15,
+          "strictRank": 15,
+          "scoreMargin": 1.5314784016062175
+        },
+        "refineSeeds": {
+          "n": 30,
+          "rank": 27,
+          "strictRank": 27,
+          "scoreMargin": 1.5314784016062175
+        },
+        "perAngleSix": {
+          "n": 216,
+          "rank": 27,
+          "strictRank": 27,
+          "scoreMargin": 1.5314784016062175
+        },
+        "reported": {
+          "n": 3,
+          "rank": null
+        }
+      }
+    },
+    {
+      "t": 30.493074893951416,
+      "reportedMatchesOld": true,
+      "stages": {
+        "gridLocations": {
+          "n": 5269,
+          "rank": 26,
+          "strictRank": 26,
+          "scoreMargin": 2.4187444451047155
+        },
+        "refineSeeds": {
+          "n": 30,
+          "rank": null
+        },
+        "perAngleSix": {
+          "n": 216,
+          "rank": 36,
+          "strictRank": 36,
+          "scoreMargin": 2.48711800913259
+        },
+        "refined": {
+          "n": 30,
+          "rank": 30,
+          "strictRank": 30,
+          "scoreMargin": 2.500073626538949
+        },
+        "reported": {
+          "n": 2,
+          "rank": null
+        }
+      }
+    }
+  ]
+}

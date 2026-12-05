@@ -1,0 +1,1541 @@
+{
+  "reference": "60/75 Lisa",
+  "queryDevice": "Lisa",
+  "mode": "visual-seeded next-depth verification; no independent ground truth",
+  "score": "Fraction of valid high-confidence target depth with a projected reference point within 20 cm; rasterized full prior walk; controls are six synthetic local offsets, not all alternative halls",
+  "results": {
+    "30/130": {
+      "status": "tested",
+      "seedSeconds": 2.0007704170420766,
+      "firstTwoSuccessAt": 6.002310417010449,
+      "laterLossAt": [
+        10.003848667023703,
+        12.004617292026524,
+        14.005385791999288,
+        16.006154000002425,
+        18.006922291999217,
+        20.007688917045016,
+        24.009219792031217,
+        32.01228441699641
+      ],
+      "originalSupportingFrames": [
+        0.0,
+        2.0007704170420766
+      ],
+      "rows": [
+        {
+          "querySeconds": 4.001540583034512,
+          "rankAmongSeven": 1,
+          "projections": {
+            "estimate": {
+              "valid": 43463,
+              "overlap": 11236,
+              "compatible": 10092,
+              "fraction": 0.23219750132296435
+            },
+            "x+1": {
+              "valid": 43463,
+              "overlap": 11082,
+              "compatible": 248,
+              "fraction": 0.005706002806985252
+            },
+            "x-1": {
+              "valid": 43463,
+              "overlap": 3795,
+              "compatible": 904,
+              "fraction": 0.020799300554494627
+            },
+            "z+1": {
+              "valid": 43463,
+              "overlap": 11629,
+              "compatible": 2622,
+              "fraction": 0.06032717483836827
+            },
+            "z-1": {
+              "valid": 43463,
+              "overlap": 11813,
+              "compatible": 2259,
+              "fraction": 0.05197524331040195
+            },
+            "yaw+15": {
+              "valid": 43463,
+              "overlap": 6208,
+              "compatible": 2457,
+              "fraction": 0.056530842325656305
+            },
+            "yaw-15": {
+              "valid": 43463,
+              "overlap": 10402,
+              "compatible": 889,
+              "fraction": 0.02045417941697536
+            }
+          },
+          "marginToStrongestOffset": 0.17187032648459608,
+          "originalLeadsByOnePoint": true
+        },
+        {
+          "querySeconds": 6.002310417010449,
+          "rankAmongSeven": 1,
+          "projections": {
+            "estimate": {
+              "valid": 35113,
+              "overlap": 9889,
+              "compatible": 9845,
+              "fraction": 0.2803804858599379
+            },
+            "x+1": {
+              "valid": 35113,
+              "overlap": 7999,
+              "compatible": 382,
+              "fraction": 0.010879161564093071
+            },
+            "x-1": {
+              "valid": 35113,
+              "overlap": 1983,
+              "compatible": 1372,
+              "fraction": 0.03907384729302538
+            },
+            "z+1": {
+              "valid": 35113,
+              "overlap": 9812,
+              "compatible": 2239,
+              "fraction": 0.06376555691624185
+            },
+            "z-1": {
+              "valid": 35113,
+              "overlap": 10322,
+              "compatible": 1940,
+              "fraction": 0.055250192236493606
+            },
+            "yaw+15": {
+              "valid": 35113,
+              "overlap": 6217,
+              "compatible": 2231,
+              "fraction": 0.06353772107196765
+            },
+            "yaw-15": {
+              "valid": 35113,
+              "overlap": 8637,
+              "compatible": 726,
+              "fraction": 0.02067610286788369
+            }
+          },
+          "marginToStrongestOffset": 0.21661492894369605,
+          "originalLeadsByOnePoint": true
+        },
+        {
+          "querySeconds": 8.003079667047132,
+          "rankAmongSeven": 1,
+          "projections": {
+            "estimate": {
+              "valid": 27975,
+              "overlap": 6080,
+              "compatible": 5967,
+              "fraction": 0.2132975871313673
+            },
+            "x+1": {
+              "valid": 27975,
+              "overlap": 3106,
+              "compatible": 899,
+              "fraction": 0.032135835567470954
+            },
+            "x-1": {
+              "valid": 27975,
+              "overlap": 2948,
+              "compatible": 1618,
+              "fraction": 0.05783735478105451
+            },
+            "z+1": {
+              "valid": 27975,
+              "overlap": 5622,
+              "compatible": 3647,
+              "fraction": 0.13036639857015192
+            },
+            "z-1": {
+              "valid": 27975,
+              "overlap": 8093,
+              "compatible": 2455,
+              "fraction": 0.08775692582663092
+            },
+            "yaw+15": {
+              "valid": 27975,
+              "overlap": 5162,
+              "compatible": 2704,
+              "fraction": 0.09665773011617515
+            },
+            "yaw-15": {
+              "valid": 27975,
+              "overlap": 4094,
+              "compatible": 1167,
+              "fraction": 0.041715817694369974
+            }
+          },
+          "marginToStrongestOffset": 0.08293118856121537,
+          "originalLeadsByOnePoint": true
+        },
+        {
+          "querySeconds": 10.003848667023703,
+          "rankAmongSeven": 1,
+          "projections": {
+            "estimate": {
+              "valid": 11712,
+              "overlap": 3414,
+              "compatible": 3414,
+              "fraction": 0.29149590163934425
+            },
+            "x+1": {
+              "valid": 11712,
+              "overlap": 999,
+              "compatible": 999,
+              "fraction": 0.08529713114754098
+            },
+            "x-1": {
+              "valid": 11712,
+              "overlap": 2499,
+              "compatible": 2416,
+              "fraction": 0.2062841530054645
+            },
+            "z+1": {
+              "valid": 11712,
+              "overlap": 4117,
+              "compatible": 3363,
+              "fraction": 0.28714139344262296
+            },
+            "z-1": {
+              "valid": 11712,
+              "overlap": 2817,
+              "compatible": 2817,
+              "fraction": 0.24052254098360656
+            },
+            "yaw+15": {
+              "valid": 11712,
+              "overlap": 2968,
+              "compatible": 2907,
+              "fraction": 0.24820696721311475
+            },
+            "yaw-15": {
+              "valid": 11712,
+              "overlap": 1520,
+              "compatible": 1520,
+              "fraction": 0.12978142076502733
+            }
+          },
+          "marginToStrongestOffset": 0.004354508196721285,
+          "originalLeadsByOnePoint": false
+        },
+        {
+          "querySeconds": 12.004617292026524,
+          "rankAmongSeven": 3,
+          "projections": {
+            "estimate": {
+              "valid": 16917,
+              "overlap": 3468,
+              "compatible": 2974,
+              "fraction": 0.1757994916356328
+            },
+            "x+1": {
+              "valid": 16917,
+              "overlap": 1607,
+              "compatible": 1198,
+              "fraction": 0.07081633859431341
+            },
+            "x-1": {
+              "valid": 16917,
+              "overlap": 3810,
+              "compatible": 2817,
+              "fraction": 0.166518886327363
+            },
+            "z+1": {
+              "valid": 16917,
+              "overlap": 4634,
+              "compatible": 4075,
+              "fraction": 0.24088195306496424
+            },
+            "z-1": {
+              "valid": 16917,
+              "overlap": 3980,
+              "compatible": 2922,
+              "fraction": 0.1727256605781167
+            },
+            "yaw+15": {
+              "valid": 16917,
+              "overlap": 4344,
+              "compatible": 3432,
+              "fraction": 0.20287284979606313
+            },
+            "yaw-15": {
+              "valid": 16917,
+              "overlap": 1999,
+              "compatible": 1551,
+              "fraction": 0.09168292250399007
+            }
+          },
+          "marginToStrongestOffset": -0.06508246142933144,
+          "originalLeadsByOnePoint": false
+        },
+        {
+          "querySeconds": 14.005385791999288,
+          "rankAmongSeven": 4,
+          "projections": {
+            "estimate": {
+              "valid": 17667,
+              "overlap": 1868,
+              "compatible": 1193,
+              "fraction": 0.06752702779192846
+            },
+            "x+1": {
+              "valid": 17667,
+              "overlap": 1098,
+              "compatible": 631,
+              "fraction": 0.035716307239486045
+            },
+            "x-1": {
+              "valid": 17667,
+              "overlap": 3806,
+              "compatible": 3204,
+              "fraction": 0.18135506877228733
+            },
+            "z+1": {
+              "valid": 17667,
+              "overlap": 4003,
+              "compatible": 2660,
+              "fraction": 0.15056319692081283
+            },
+            "z-1": {
+              "valid": 17667,
+              "overlap": 378,
+              "compatible": 296,
+              "fraction": 0.016754400860361125
+            },
+            "yaw+15": {
+              "valid": 17667,
+              "overlap": 3722,
+              "compatible": 2954,
+              "fraction": 0.1672043923699553
+            },
+            "yaw-15": {
+              "valid": 17667,
+              "overlap": 392,
+              "compatible": 322,
+              "fraction": 0.018226071206203658
+            }
+          },
+          "marginToStrongestOffset": -0.11382804098035887,
+          "originalLeadsByOnePoint": false
+        },
+        {
+          "querySeconds": 16.006154000002425,
+          "rankAmongSeven": 4,
+          "projections": {
+            "estimate": {
+              "valid": 17900,
+              "overlap": 1544,
+              "compatible": 141,
+              "fraction": 0.007877094972067039
+            },
+            "x+1": {
+              "valid": 17900,
+              "overlap": 3632,
+              "compatible": 31,
+              "fraction": 0.0017318435754189944
+            },
+            "x-1": {
+              "valid": 17900,
+              "overlap": 493,
+              "compatible": 317,
+              "fraction": 0.017709497206703912
+            },
+            "z+1": {
+              "valid": 17900,
+              "overlap": 3030,
+              "compatible": 1523,
+              "fraction": 0.08508379888268157
+            },
+            "z-1": {
+              "valid": 17900,
+              "overlap": 1790,
+              "compatible": 98,
+              "fraction": 0.005474860335195531
+            },
+            "yaw+15": {
+              "valid": 17900,
+              "overlap": 2603,
+              "compatible": 1114,
+              "fraction": 0.06223463687150838
+            },
+            "yaw-15": {
+              "valid": 17900,
+              "overlap": 2117,
+              "compatible": 31,
+              "fraction": 0.0017318435754189944
+            }
+          },
+          "marginToStrongestOffset": -0.07720670391061453,
+          "originalLeadsByOnePoint": false
+        },
+        {
+          "querySeconds": 18.006922291999217,
+          "rankAmongSeven": 4,
+          "projections": {
+            "estimate": {
+              "valid": 13703,
+              "overlap": 1957,
+              "compatible": 591,
+              "fraction": 0.04312924177187477
+            },
+            "x+1": {
+              "valid": 13703,
+              "overlap": 1381,
+              "compatible": 632,
+              "fraction": 0.046121287309348315
+            },
+            "x-1": {
+              "valid": 13703,
+              "overlap": 921,
+              "compatible": 42,
+              "fraction": 0.00306502225789973
+            },
+            "z+1": {
+              "valid": 13703,
+              "overlap": 1671,
+              "compatible": 85,
+              "fraction": 0.006203021236225644
+            },
+            "z-1": {
+              "valid": 13703,
+              "overlap": 1925,
+              "compatible": 698,
+              "fraction": 0.05093775085747646
+            },
+            "yaw+15": {
+              "valid": 13703,
+              "overlap": 1841,
+              "compatible": 666,
+              "fraction": 0.048602495803838575
+            },
+            "yaw-15": {
+              "valid": 13703,
+              "overlap": 1199,
+              "compatible": 319,
+              "fraction": 0.02327957381595271
+            }
+          },
+          "marginToStrongestOffset": -0.007808509085601691,
+          "originalLeadsByOnePoint": false
+        },
+        {
+          "querySeconds": 20.007688917045016,
+          "rankAmongSeven": 4,
+          "projections": {
+            "estimate": {
+              "valid": 11028,
+              "overlap": 252,
+              "compatible": 139,
+              "fraction": 0.012604280014508524
+            },
+            "x+1": {
+              "valid": 11028,
+              "overlap": 602,
+              "compatible": 253,
+              "fraction": 0.022941603191875225
+            },
+            "x-1": {
+              "valid": 11028,
+              "overlap": 15,
+              "compatible": 15,
+              "fraction": 0.0013601741022850925
+            },
+            "z+1": {
+              "valid": 11028,
+              "overlap": 797,
+              "compatible": 18,
+              "fraction": 0.001632208922742111
+            },
+            "z-1": {
+              "valid": 11028,
+              "overlap": 703,
+              "compatible": 564,
+              "fraction": 0.051142546245919476
+            },
+            "yaw+15": {
+              "valid": 11028,
+              "overlap": 809,
+              "compatible": 335,
+              "fraction": 0.0303772216177004
+            },
+            "yaw-15": {
+              "valid": 11028,
+              "overlap": 119,
+              "compatible": 100,
+              "fraction": 0.009067827348567283
+            }
+          },
+          "marginToStrongestOffset": -0.038538266231410954,
+          "originalLeadsByOnePoint": false
+        },
+        {
+          "querySeconds": 22.00845374999335,
+          "rankAmongSeven": 1,
+          "projections": {
+            "estimate": {
+              "valid": 18553,
+              "overlap": 2187,
+              "compatible": 1225,
+              "fraction": 0.06602705761871396
+            },
+            "x+1": {
+              "valid": 18553,
+              "overlap": 1432,
+              "compatible": 300,
+              "fraction": 0.016169891661725867
+            },
+            "x-1": {
+              "valid": 18553,
+              "overlap": 351,
+              "compatible": 1,
+              "fraction": 5.389963887241955e-05
+            },
+            "z+1": {
+              "valid": 18553,
+              "overlap": 2753,
+              "compatible": 182,
+              "fraction": 0.009809734274780359
+            },
+            "z-1": {
+              "valid": 18553,
+              "overlap": 1514,
+              "compatible": 353,
+              "fraction": 0.019026572521964102
+            },
+            "yaw+15": {
+              "valid": 18553,
+              "overlap": 1593,
+              "compatible": 345,
+              "fraction": 0.018595375410984747
+            },
+            "yaw-15": {
+              "valid": 18553,
+              "overlap": 469,
+              "compatible": 17,
+              "fraction": 0.0009162938608311324
+            }
+          },
+          "marginToStrongestOffset": 0.04700048509674985,
+          "originalLeadsByOnePoint": true
+        },
+        {
+          "querySeconds": 24.009219792031217,
+          "rankAmongSeven": 5,
+          "projections": {
+            "estimate": {
+              "valid": 15672,
+              "overlap": 880,
+              "compatible": 125,
+              "fraction": 0.007976008167432363
+            },
+            "x+1": {
+              "valid": 15672,
+              "overlap": 1683,
+              "compatible": 727,
+              "fraction": 0.046388463501786624
+            },
+            "x-1": {
+              "valid": 15672,
+              "overlap": 455,
+              "compatible": 66,
+              "fraction": 0.004211332312404288
+            },
+            "z+1": {
+              "valid": 15672,
+              "overlap": 1064,
+              "compatible": 95,
+              "fraction": 0.0060617662072485964
+            },
+            "z-1": {
+              "valid": 15672,
+              "overlap": 1689,
+              "compatible": 924,
+              "fraction": 0.058958652373660034
+            },
+            "yaw+15": {
+              "valid": 15672,
+              "overlap": 1790,
+              "compatible": 548,
+              "fraction": 0.03496681980602348
+            },
+            "yaw-15": {
+              "valid": 15672,
+              "overlap": 559,
+              "compatible": 172,
+              "fraction": 0.010974987238386932
+            }
+          },
+          "marginToStrongestOffset": -0.05098264420622767,
+          "originalLeadsByOnePoint": false
+        },
+        {
+          "querySeconds": 26.00998625002103,
+          "rankAmongSeven": 1,
+          "projections": {
+            "estimate": {
+              "valid": 35604,
+              "overlap": 12199,
+              "compatible": 8693,
+              "fraction": 0.2441579597798
+            },
+            "x+1": {
+              "valid": 35604,
+              "overlap": 12505,
+              "compatible": 1615,
+              "fraction": 0.04536007190203348
+            },
+            "x-1": {
+              "valid": 35604,
+              "overlap": 8305,
+              "compatible": 1559,
+              "fraction": 0.04378721491967195
+            },
+            "z+1": {
+              "valid": 35604,
+              "overlap": 6531,
+              "compatible": 819,
+              "fraction": 0.02300303336703741
+            },
+            "z-1": {
+              "valid": 35604,
+              "overlap": 11163,
+              "compatible": 1210,
+              "fraction": 0.03398494551174026
+            },
+            "yaw+15": {
+              "valid": 35604,
+              "overlap": 12221,
+              "compatible": 5200,
+              "fraction": 0.14605100550499944
+            },
+            "yaw-15": {
+              "valid": 35604,
+              "overlap": 6962,
+              "compatible": 2544,
+              "fraction": 0.07145264577013818
+            }
+          },
+          "marginToStrongestOffset": 0.09810695427480057,
+          "originalLeadsByOnePoint": true
+        },
+        {
+          "querySeconds": 28.010752417030744,
+          "rankAmongSeven": 1,
+          "projections": {
+            "estimate": {
+              "valid": 38710,
+              "overlap": 7055,
+              "compatible": 4665,
+              "fraction": 0.12051149573753552
+            },
+            "x+1": {
+              "valid": 38710,
+              "overlap": 7945,
+              "compatible": 3769,
+              "fraction": 0.09736502195815035
+            },
+            "x-1": {
+              "valid": 38710,
+              "overlap": 11246,
+              "compatible": 2529,
+              "fraction": 0.06533195556703694
+            },
+            "z+1": {
+              "valid": 38710,
+              "overlap": 10724,
+              "compatible": 1118,
+              "fraction": 0.028881425988116764
+            },
+            "z-1": {
+              "valid": 38710,
+              "overlap": 2872,
+              "compatible": 237,
+              "fraction": 0.006122448979591836
+            },
+            "yaw+15": {
+              "valid": 38710,
+              "overlap": 8268,
+              "compatible": 3568,
+              "fraction": 0.09217256522862309
+            },
+            "yaw-15": {
+              "valid": 38710,
+              "overlap": 10627,
+              "compatible": 1366,
+              "fraction": 0.035288039266339444
+            }
+          },
+          "marginToStrongestOffset": 0.023146473779385168,
+          "originalLeadsByOnePoint": true
+        },
+        {
+          "querySeconds": 30.011518500046805,
+          "rankAmongSeven": 1,
+          "projections": {
+            "estimate": {
+              "valid": 33794,
+              "overlap": 18466,
+              "compatible": 14297,
+              "fraction": 0.42306326566846186
+            },
+            "x+1": {
+              "valid": 33794,
+              "overlap": 19330,
+              "compatible": 13488,
+              "fraction": 0.3991241048706871
+            },
+            "x-1": {
+              "valid": 33794,
+              "overlap": 11905,
+              "compatible": 6780,
+              "fraction": 0.2006273302953187
+            },
+            "z+1": {
+              "valid": 33794,
+              "overlap": 14063,
+              "compatible": 7807,
+              "fraction": 0.23101734035627627
+            },
+            "z-1": {
+              "valid": 33794,
+              "overlap": 13060,
+              "compatible": 4604,
+              "fraction": 0.13623720187015448
+            },
+            "yaw+15": {
+              "valid": 33794,
+              "overlap": 18099,
+              "compatible": 9254,
+              "fraction": 0.27383559211694386
+            },
+            "yaw-15": {
+              "valid": 33794,
+              "overlap": 14273,
+              "compatible": 10833,
+              "fraction": 0.3205598626975203
+            }
+          },
+          "marginToStrongestOffset": 0.02393916079777475,
+          "originalLeadsByOnePoint": true
+        },
+        {
+          "querySeconds": 32.01228441699641,
+          "rankAmongSeven": 4,
+          "projections": {
+            "estimate": {
+              "valid": 38284,
+              "overlap": 20107,
+              "compatible": 7972,
+              "fraction": 0.20823320447184201
+            },
+            "x+1": {
+              "valid": 38284,
+              "overlap": 20517,
+              "compatible": 8857,
+              "fraction": 0.2313499111900533
+            },
+            "x-1": {
+              "valid": 38284,
+              "overlap": 14572,
+              "compatible": 4641,
+              "fraction": 0.12122557726465365
+            },
+            "z+1": {
+              "valid": 38284,
+              "overlap": 20548,
+              "compatible": 11338,
+              "fraction": 0.2961550517187337
+            },
+            "z-1": {
+              "valid": 38284,
+              "overlap": 12802,
+              "compatible": 5366,
+              "fraction": 0.1401629923727928
+            },
+            "yaw+15": {
+              "valid": 38284,
+              "overlap": 14050,
+              "compatible": 6806,
+              "fraction": 0.17777661686344165
+            },
+            "yaw-15": {
+              "valid": 38284,
+              "overlap": 20777,
+              "compatible": 11729,
+              "fraction": 0.3063681955908473
+            }
+          },
+          "marginToStrongestOffset": -0.09813499111900531,
+          "originalLeadsByOnePoint": false
+        }
+      ]
+    },
+    "30/170": {
+      "status": "tested",
+      "seedSeconds": 2.000776458007749,
+      "firstTwoSuccessAt": null,
+      "laterLossAt": [],
+      "originalSupportingFrames": [
+        0.0,
+        2.000776458007749
+      ],
+      "rows": [
+        {
+          "querySeconds": 4.001552291971166,
+          "rankAmongSeven": 3,
+          "projections": {
+            "estimate": {
+              "valid": 47580,
+              "overlap": 6539,
+              "compatible": 1722,
+              "fraction": 0.03619167717528373
+            },
+            "x+1": {
+              "valid": 47580,
+              "overlap": 12454,
+              "compatible": 1030,
+              "fraction": 0.021647751155947876
+            },
+            "x-1": {
+              "valid": 47580,
+              "overlap": 1819,
+              "compatible": 0,
+              "fraction": 0.0
+            },
+            "z+1": {
+              "valid": 47580,
+              "overlap": 5291,
+              "compatible": 638,
+              "fraction": 0.013408995376208491
+            },
+            "z-1": {
+              "valid": 47580,
+              "overlap": 12448,
+              "compatible": 8518,
+              "fraction": 0.17902480033627574
+            },
+            "yaw+15": {
+              "valid": 47580,
+              "overlap": 5204,
+              "compatible": 877,
+              "fraction": 0.018432114333753677
+            },
+            "yaw-15": {
+              "valid": 47580,
+              "overlap": 11309,
+              "compatible": 4558,
+              "fraction": 0.09579655317360235
+            }
+          },
+          "marginToStrongestOffset": -0.142833123160992,
+          "originalLeadsByOnePoint": false
+        },
+        {
+          "querySeconds": 6.002327875001356,
+          "rankAmongSeven": 4,
+          "projections": {
+            "estimate": {
+              "valid": 38318,
+              "overlap": 5405,
+              "compatible": 1354,
+              "fraction": 0.03533587347982671
+            },
+            "x+1": {
+              "valid": 38318,
+              "overlap": 11101,
+              "compatible": 1563,
+              "fraction": 0.04079022913513231
+            },
+            "x-1": {
+              "valid": 38318,
+              "overlap": 0,
+              "compatible": 0,
+              "fraction": 0.0
+            },
+            "z+1": {
+              "valid": 38318,
+              "overlap": 3427,
+              "compatible": 814,
+              "fraction": 0.021243279920663917
+            },
+            "z-1": {
+              "valid": 38318,
+              "overlap": 7557,
+              "compatible": 2087,
+              "fraction": 0.05446526436661621
+            },
+            "yaw+15": {
+              "valid": 38318,
+              "overlap": 2103,
+              "compatible": 120,
+              "fraction": 0.0031316874575917325
+            },
+            "yaw-15": {
+              "valid": 38318,
+              "overlap": 9139,
+              "compatible": 5539,
+              "fraction": 0.1445534735633384
+            }
+          },
+          "marginToStrongestOffset": -0.10921760008351168,
+          "originalLeadsByOnePoint": false
+        },
+        {
+          "querySeconds": 8.003102832997683,
+          "rankAmongSeven": 4,
+          "projections": {
+            "estimate": {
+              "valid": 26710,
+              "overlap": 4078,
+              "compatible": 2289,
+              "fraction": 0.08569824035941595
+            },
+            "x+1": {
+              "valid": 26710,
+              "overlap": 4672,
+              "compatible": 2397,
+              "fraction": 0.08974166978659678
+            },
+            "x-1": {
+              "valid": 26710,
+              "overlap": 319,
+              "compatible": 201,
+              "fraction": 0.00752527143391988
+            },
+            "z+1": {
+              "valid": 26710,
+              "overlap": 2946,
+              "compatible": 1582,
+              "fraction": 0.05922875327592662
+            },
+            "z-1": {
+              "valid": 26710,
+              "overlap": 5562,
+              "compatible": 2361,
+              "fraction": 0.0883938599775365
+            },
+            "yaw+15": {
+              "valid": 26710,
+              "overlap": 1673,
+              "compatible": 475,
+              "fraction": 0.0177836016473231
+            },
+            "yaw-15": {
+              "valid": 26710,
+              "overlap": 5057,
+              "compatible": 2475,
+              "fraction": 0.09266192437289404
+            }
+          },
+          "marginToStrongestOffset": -0.006963684013478091,
+          "originalLeadsByOnePoint": false
+        },
+        {
+          "querySeconds": 10.003877332957927,
+          "rankAmongSeven": 4,
+          "projections": {
+            "estimate": {
+              "valid": 9443,
+              "overlap": 2036,
+              "compatible": 2017,
+              "fraction": 0.2135973737159801
+            },
+            "x+1": {
+              "valid": 9443,
+              "overlap": 3128,
+              "compatible": 3102,
+              "fraction": 0.32849729958699564
+            },
+            "x-1": {
+              "valid": 9443,
+              "overlap": 51,
+              "compatible": 51,
+              "fraction": 0.0054008260086836814
+            },
+            "z+1": {
+              "valid": 9443,
+              "overlap": 1702,
+              "compatible": 1330,
+              "fraction": 0.14084507042253522
+            },
+            "z-1": {
+              "valid": 9443,
+              "overlap": 2947,
+              "compatible": 2408,
+              "fraction": 0.25500370644922166
+            },
+            "yaw+15": {
+              "valid": 9443,
+              "overlap": 215,
+              "compatible": 215,
+              "fraction": 0.02276818807582336
+            },
+            "yaw-15": {
+              "valid": 9443,
+              "overlap": 3102,
+              "compatible": 3102,
+              "fraction": 0.32849729958699564
+            }
+          },
+          "marginToStrongestOffset": -0.11489992587101555,
+          "originalLeadsByOnePoint": false
+        },
+        {
+          "querySeconds": 12.004651625000406,
+          "rankAmongSeven": 4,
+          "projections": {
+            "estimate": {
+              "valid": 17211,
+              "overlap": 2642,
+              "compatible": 2176,
+              "fraction": 0.12643077101853467
+            },
+            "x+1": {
+              "valid": 17211,
+              "overlap": 4170,
+              "compatible": 4170,
+              "fraction": 0.24228690953459997
+            },
+            "x-1": {
+              "valid": 17211,
+              "overlap": 388,
+              "compatible": 359,
+              "fraction": 0.02085875312300273
+            },
+            "z+1": {
+              "valid": 17211,
+              "overlap": 2074,
+              "compatible": 1954,
+              "fraction": 0.11353204346057753
+            },
+            "z-1": {
+              "valid": 17211,
+              "overlap": 3236,
+              "compatible": 3011,
+              "fraction": 0.17494625530184185
+            },
+            "yaw+15": {
+              "valid": 17211,
+              "overlap": 864,
+              "compatible": 473,
+              "fraction": 0.027482424031142875
+            },
+            "yaw-15": {
+              "valid": 17211,
+              "overlap": 3808,
+              "compatible": 3357,
+              "fraction": 0.19504967753181104
+            }
+          },
+          "marginToStrongestOffset": -0.1158561385160653,
+          "originalLeadsByOnePoint": false
+        },
+        {
+          "querySeconds": 14.005425332987215,
+          "rankAmongSeven": 1,
+          "projections": {
+            "estimate": {
+              "valid": 16588,
+              "overlap": 4981,
+              "compatible": 4981,
+              "fraction": 0.30027730889799853
+            },
+            "x+1": {
+              "valid": 16588,
+              "overlap": 4601,
+              "compatible": 4601,
+              "fraction": 0.2773691825415963
+            },
+            "x-1": {
+              "valid": 16588,
+              "overlap": 3711,
+              "compatible": 3711,
+              "fraction": 0.22371593923318062
+            },
+            "z+1": {
+              "valid": 16588,
+              "overlap": 4391,
+              "compatible": 4391,
+              "fraction": 0.26470942850253193
+            },
+            "z-1": {
+              "valid": 16588,
+              "overlap": 4506,
+              "compatible": 4506,
+              "fraction": 0.2716421509524958
+            },
+            "yaw+15": {
+              "valid": 16588,
+              "overlap": 3642,
+              "compatible": 3642,
+              "fraction": 0.21955630576320231
+            },
+            "yaw-15": {
+              "valid": 16588,
+              "overlap": 4696,
+              "compatible": 4696,
+              "fraction": 0.2830962141306969
+            }
+          },
+          "marginToStrongestOffset": 0.01718109476730162,
+          "originalLeadsByOnePoint": true
+        },
+        {
+          "querySeconds": 16.006198749993928,
+          "rankAmongSeven": 4,
+          "projections": {
+            "estimate": {
+              "valid": 19135,
+              "overlap": 2812,
+              "compatible": 2622,
+              "fraction": 0.137026391429318
+            },
+            "x+1": {
+              "valid": 19135,
+              "overlap": 2801,
+              "compatible": 2332,
+              "fraction": 0.12187091716749412
+            },
+            "x-1": {
+              "valid": 19135,
+              "overlap": 3355,
+              "compatible": 3090,
+              "fraction": 0.16148419127253724
+            },
+            "z+1": {
+              "valid": 19135,
+              "overlap": 4842,
+              "compatible": 4622,
+              "fraction": 0.24154690357982755
+            },
+            "z-1": {
+              "valid": 19135,
+              "overlap": 606,
+              "compatible": 536,
+              "fraction": 0.028011497256336556
+            },
+            "yaw+15": {
+              "valid": 19135,
+              "overlap": 4708,
+              "compatible": 4253,
+              "fraction": 0.22226286908805853
+            },
+            "yaw-15": {
+              "valid": 19135,
+              "overlap": 1015,
+              "compatible": 934,
+              "fraction": 0.04881107917428795
+            }
+          },
+          "marginToStrongestOffset": -0.10452051215050956,
+          "originalLeadsByOnePoint": false
+        },
+        {
+          "querySeconds": 18.006972083006985,
+          "rankAmongSeven": 5,
+          "projections": {
+            "estimate": {
+              "valid": 12914,
+              "overlap": 351,
+              "compatible": 76,
+              "fraction": 0.005885085953229054
+            },
+            "x+1": {
+              "valid": 12914,
+              "overlap": 1680,
+              "compatible": 1258,
+              "fraction": 0.09741365959423881
+            },
+            "x-1": {
+              "valid": 12914,
+              "overlap": 18,
+              "compatible": 0,
+              "fraction": 0.0
+            },
+            "z+1": {
+              "valid": 12914,
+              "overlap": 294,
+              "compatible": 211,
+              "fraction": 0.01633885705435961
+            },
+            "z-1": {
+              "valid": 12914,
+              "overlap": 399,
+              "compatible": 245,
+              "fraction": 0.018971658665014712
+            },
+            "yaw+15": {
+              "valid": 12914,
+              "overlap": 566,
+              "compatible": 332,
+              "fraction": 0.02570853337463218
+            },
+            "yaw-15": {
+              "valid": 12914,
+              "overlap": 41,
+              "compatible": 12,
+              "fraction": 0.0009292240978782717
+            }
+          },
+          "marginToStrongestOffset": -0.09152857364100976,
+          "originalLeadsByOnePoint": false
+        },
+        {
+          "querySeconds": 20.00774425000418,
+          "rankAmongSeven": 4,
+          "projections": {
+            "estimate": {
+              "valid": 11092,
+              "overlap": 442,
+              "compatible": 46,
+              "fraction": 0.004147133068878471
+            },
+            "x+1": {
+              "valid": 11092,
+              "overlap": 1087,
+              "compatible": 326,
+              "fraction": 0.029390551749008294
+            },
+            "x-1": {
+              "valid": 11092,
+              "overlap": 15,
+              "compatible": 0,
+              "fraction": 0.0
+            },
+            "z+1": {
+              "valid": 11092,
+              "overlap": 294,
+              "compatible": 0,
+              "fraction": 0.0
+            },
+            "z-1": {
+              "valid": 11092,
+              "overlap": 411,
+              "compatible": 410,
+              "fraction": 0.03696357735304724
+            },
+            "yaw+15": {
+              "valid": 11092,
+              "overlap": 855,
+              "compatible": 271,
+              "fraction": 0.02443202307969708
+            },
+            "yaw-15": {
+              "valid": 11092,
+              "overlap": 53,
+              "compatible": 0,
+              "fraction": 0.0
+            }
+          },
+          "marginToStrongestOffset": -0.03281644428416877,
+          "originalLeadsByOnePoint": false
+        },
+        {
+          "querySeconds": 22.008514249988366,
+          "rankAmongSeven": 4,
+          "projections": {
+            "estimate": {
+              "valid": 22311,
+              "overlap": 1997,
+              "compatible": 165,
+              "fraction": 0.007395455156649186
+            },
+            "x+1": {
+              "valid": 22311,
+              "overlap": 1448,
+              "compatible": 960,
+              "fraction": 0.043028102729595265
+            },
+            "x-1": {
+              "valid": 22311,
+              "overlap": 5,
+              "compatible": 0,
+              "fraction": 0.0
+            },
+            "z+1": {
+              "valid": 22311,
+              "overlap": 530,
+              "compatible": 0,
+              "fraction": 0.0
+            },
+            "z-1": {
+              "valid": 22311,
+              "overlap": 988,
+              "compatible": 741,
+              "fraction": 0.033212316794406345
+            },
+            "yaw+15": {
+              "valid": 22311,
+              "overlap": 1418,
+              "compatible": 600,
+              "fraction": 0.026892564205997043
+            },
+            "yaw-15": {
+              "valid": 22311,
+              "overlap": 33,
+              "compatible": 20,
+              "fraction": 0.0008964188068665681
+            }
+          },
+          "marginToStrongestOffset": -0.035632647572946076,
+          "originalLeadsByOnePoint": false
+        },
+        {
+          "querySeconds": 24.00928308296716,
+          "rankAmongSeven": 3,
+          "projections": {
+            "estimate": {
+              "valid": 19318,
+              "overlap": 402,
+              "compatible": 354,
+              "fraction": 0.01832487835179625
+            },
+            "x+1": {
+              "valid": 19318,
+              "overlap": 973,
+              "compatible": 402,
+              "fraction": 0.020809607619836423
+            },
+            "x-1": {
+              "valid": 19318,
+              "overlap": 67,
+              "compatible": 7,
+              "fraction": 0.00036235635158919145
+            },
+            "z+1": {
+              "valid": 19318,
+              "overlap": 52,
+              "compatible": 2,
+              "fraction": 0.00010353038616834041
+            },
+            "z-1": {
+              "valid": 19318,
+              "overlap": 458,
+              "compatible": 272,
+              "fraction": 0.014080132518894296
+            },
+            "yaw+15": {
+              "valid": 19318,
+              "overlap": 935,
+              "compatible": 587,
+              "fraction": 0.03038616834040791
+            },
+            "yaw-15": {
+              "valid": 19318,
+              "overlap": 99,
+              "compatible": 29,
+              "fraction": 0.0015011905994409358
+            }
+          },
+          "marginToStrongestOffset": -0.012061289988611657,
+          "originalLeadsByOnePoint": false
+        },
+        {
+          "querySeconds": 26.010053457983304,
+          "rankAmongSeven": 4,
+          "projections": {
+            "estimate": {
+              "valid": 19829,
+              "overlap": 1135,
+              "compatible": 694,
+              "fraction": 0.03499924353220031
+            },
+            "x+1": {
+              "valid": 19829,
+              "overlap": 1591,
+              "compatible": 1090,
+              "fraction": 0.054969993443945736
+            },
+            "x-1": {
+              "valid": 19829,
+              "overlap": 347,
+              "compatible": 26,
+              "fraction": 0.001311210852791366
+            },
+            "z+1": {
+              "valid": 19829,
+              "overlap": 595,
+              "compatible": 362,
+              "fraction": 0.018256089565787482
+            },
+            "z-1": {
+              "valid": 19829,
+              "overlap": 6539,
+              "compatible": 5323,
+              "fraction": 0.2684452065157093
+            },
+            "yaw+15": {
+              "valid": 19829,
+              "overlap": 1231,
+              "compatible": 1193,
+              "fraction": 0.06016440566846538
+            },
+            "yaw-15": {
+              "valid": 19829,
+              "overlap": 1394,
+              "compatible": 6,
+              "fraction": 0.00030258711987493067
+            }
+          },
+          "marginToStrongestOffset": -0.233445962983509,
+          "originalLeadsByOnePoint": false
+        },
+        {
+          "querySeconds": 28.01082379196305,
+          "rankAmongSeven": 4,
+          "projections": {
+            "estimate": {
+              "valid": 40278,
+              "overlap": 14011,
+              "compatible": 3290,
+              "fraction": 0.08168230795968022
+            },
+            "x+1": {
+              "valid": 40278,
+              "overlap": 10352,
+              "compatible": 4995,
+              "fraction": 0.12401310889319231
+            },
+            "x-1": {
+              "valid": 40278,
+              "overlap": 13661,
+              "compatible": 1287,
+              "fraction": 0.031952927156263966
+            },
+            "z+1": {
+              "valid": 40278,
+              "overlap": 10840,
+              "compatible": 2531,
+              "fraction": 0.06283827399572968
+            },
+            "z-1": {
+              "valid": 40278,
+              "overlap": 12654,
+              "compatible": 11470,
+              "fraction": 0.2847708426436268
+            },
+            "yaw+15": {
+              "valid": 40278,
+              "overlap": 10336,
+              "compatible": 5137,
+              "fraction": 0.12753860668354933
+            },
+            "yaw-15": {
+              "valid": 40278,
+              "overlap": 13923,
+              "compatible": 1870,
+              "fraction": 0.046427330056110036
+            }
+          },
+          "marginToStrongestOffset": -0.20308853468394655,
+          "originalLeadsByOnePoint": false
+        },
+        {
+          "querySeconds": 30.011594375013374,
+          "rankAmongSeven": 1,
+          "projections": {
+            "estimate": {
+              "valid": 34580,
+              "overlap": 20692,
+              "compatible": 11884,
+              "fraction": 0.34366685945633313
+            },
+            "x+1": {
+              "valid": 34580,
+              "overlap": 16454,
+              "compatible": 5450,
+              "fraction": 0.15760555234239446
+            },
+            "x-1": {
+              "valid": 34580,
+              "overlap": 17553,
+              "compatible": 11539,
+              "fraction": 0.33368999421631
+            },
+            "z+1": {
+              "valid": 34580,
+              "overlap": 14445,
+              "compatible": 3711,
+              "fraction": 0.10731636784268363
+            },
+            "z-1": {
+              "valid": 34580,
+              "overlap": 18159,
+              "compatible": 7787,
+              "fraction": 0.22518796992481202
+            },
+            "yaw+15": {
+              "valid": 34580,
+              "overlap": 19447,
+              "compatible": 11864,
+              "fraction": 0.34308849045691153
+            },
+            "yaw-15": {
+              "valid": 34580,
+              "overlap": 14904,
+              "compatible": 8127,
+              "fraction": 0.23502024291497975
+            }
+          },
+          "marginToStrongestOffset": 0.0005783689994215968,
+          "originalLeadsByOnePoint": false
+        },
+        {
+          "querySeconds": 32.012364832975436,
+          "rankAmongSeven": 3,
+          "projections": {
+            "estimate": {
+              "valid": 32830,
+              "overlap": 18751,
+              "compatible": 11082,
+              "fraction": 0.3375571123971977
+            },
+            "x+1": {
+              "valid": 32830,
+              "overlap": 12341,
+              "compatible": 9072,
+              "fraction": 0.27633262260127933
+            },
+            "x-1": {
+              "valid": 32830,
+              "overlap": 15985,
+              "compatible": 6260,
+              "fraction": 0.1906792567773378
+            },
+            "z+1": {
+              "valid": 32830,
+              "overlap": 19048,
+              "compatible": 13647,
+              "fraction": 0.41568687176363084
+            },
+            "z-1": {
+              "valid": 32830,
+              "overlap": 14585,
+              "compatible": 7063,
+              "fraction": 0.21513859275053304
+            },
+            "yaw+15": {
+              "valid": 32830,
+              "overlap": 15769,
+              "compatible": 10716,
+              "fraction": 0.3264087724642096
+            },
+            "yaw-15": {
+              "valid": 32830,
+              "overlap": 20097,
+              "compatible": 13090,
+              "fraction": 0.39872068230277186
+            }
+          },
+          "marginToStrongestOffset": -0.07812975936643313,
+          "originalLeadsByOnePoint": false
+        }
+      ]
+    }
+  }
+}

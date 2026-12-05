@@ -1,0 +1,174 @@
+{
+  "11/27": {
+    "phones": [
+      {
+        "name": "Zoe",
+        "yaw": -31.4,
+        "pitch": -3.4,
+        "speed": 0.836,
+        "validSeconds": 107.04
+      },
+      {
+        "name": "Lisa",
+        "yaw": 19.0,
+        "pitch": -6.8,
+        "speed": 0.848,
+        "validSeconds": 108.04
+      }
+    ],
+    "gap": 50.5,
+    "hardwareFinding": "两机配对 55 次，以单台至少 20% 的深度像素达到高置信度为门槛。Zoe 单机有 54 次达标，加入 Lisa 后至少一侧达标 55 次。其中 1 次由 Lisa 单独补上。",
+    "hardwareLimit": "这场仅凭两机深度质量统计配对时刻，未求两侧不重复的空间面积。",
+    "imu": {
+      "outdoorCutS": 34.583,
+      "fullWalkGps": 63,
+      "fullWalkCompass": 647,
+      "videoPoseCount": 6511,
+      "recordedStepEvents": 0,
+      "rawIMUStreamPresent": false,
+      "allWindows": {
+        "windows": 16,
+        "holdMedianM": 4.26,
+        "motionMedianM": 5.94,
+        "motionWins": 8,
+        "medianFixReportedAccuracyM": 4.53
+      },
+      "nonoverlapping": {
+        "windows": 2,
+        "holdMedianM": 3.19,
+        "motionMedianM": 5.45,
+        "motionWins": 0,
+        "medianFixReportedAccuracyM": 4.7
+      },
+      "previousFiveSecondGpsVelocity": {
+        "windows": 11,
+        "holdMedianM": 4.17,
+        "motionMedianM": 6.47,
+        "motionWins": 4,
+        "medianFixReportedAccuracyM": 4.65,
+        "gpsVelocityMedianM": 13.61,
+        "motionBeatsVelocity": 9
+      }
+    },
+    "imuFinding": "这段室外接近很短，保持上一次 GPS 的中位差距最小。按不重叠的 10 秒窗口统计，整段只有 2 个可比较窗口。",
+    "routeTitle": "报门早了，黄墙旁的路口提示却提前消失了",
+    "photo": "outdoor/grade-pair-102.5.jpg",
+    "caption": "102.5 秒 · 两台相机拍到黄墙旁的楼梯和平层走廊。",
+    "events": [
+      [
+        "视频里的外门",
+        "33.25–35.25 s"
+      ],
+      [
+        "同一规则判定",
+        "NE · 录像 39.63 s，晚 4.4–6.4 s"
+      ],
+      [
+        "黄墙路口提示",
+        "旧 98–102 s，新 90–94 s，实际到达 101–104 s"
+      ]
+    ],
+    "routeFinding": "两处有录像可评分的岔口中，旧版有 1 处在抵达时仍显示正确范围，新版 0 处。将两版都固定在第 43 秒启动，旧版图上起点与新版推算起点仍差 5.31 m。输入相同的后续运动与深度数据，换回旧起点，黄墙预告恢复到 98–102 秒。",
+    "extraRoute": "5.31 m 是两种初始位置之间的距离。录像可以核对经过门和路口的时刻，未独立测量门口坐标。两版均未发出转向指令。",
+    "samplingText": "GPS 仅保留四分之一时，4/4 种偏移仍报同一扇门；入口场景观测仅保留四分之一时，有 0/4 种能确认。"
+  },
+  "11/29": {
+    "phones": [
+      {
+        "name": "Zoe",
+        "yaw": -27.2,
+        "pitch": -10.4,
+        "speed": 1.13,
+        "validSeconds": 552.87
+      },
+      {
+        "name": "Lisa",
+        "yaw": 21.3,
+        "pitch": -5.0,
+        "speed": 1.112,
+        "validSeconds": 522.19
+      }
+    ],
+    "gap": 48.4,
+    "hardwareFinding": "放宽到两台采样时间相差最多 0.5 秒，可配对 280 次，覆盖室外、门厅和室内。进入大厅后，Lisa 在 32 个直行样本中的 18 个补到了 Zoe 漏看的方向。若只问是否有一台达到 20% 高置信深度，Zoe 单机已经覆盖 279/280 次，双机 280/280 次。",
+    "hardwareLimit": "深度方位按 5° 分箱，只计 0.35–5 m 的高置信测距。新增方向可能看到同一面墙。",
+    "imu": {
+      "outdoorCutS": 442.87,
+      "fullWalkGps": 487,
+      "fullWalkCompass": 2499,
+      "videoPoseCount": 33134,
+      "recordedStepEvents": 0,
+      "rawIMUStreamPresent": false,
+      "allWindows": {
+        "windows": 299,
+        "holdMedianM": 12.31,
+        "motionMedianM": 3.34,
+        "motionWins": 299,
+        "medianFixReportedAccuracyM": 3.1
+      },
+      "nonoverlapping": {
+        "windows": 34,
+        "holdMedianM": 12.06,
+        "motionMedianM": 3.46,
+        "motionWins": 34,
+        "medianFixReportedAccuracyM": 3.07
+      },
+      "previousFiveSecondGpsVelocity": {
+        "windows": 295,
+        "holdMedianM": 12.29,
+        "motionMedianM": 3.31,
+        "motionWins": 295,
+        "medianFixReportedAccuracyM": 3.09,
+        "gpsVelocityMedianM": 3.37,
+        "motionBeatsVelocity": 135
+      }
+    },
+    "imuFinding": "在长距离室外行走中，更新位移比停在旧 GPS 点更符合下一次读数。与 GPS 匀速外推比较，两种方法的距离中位数仅相差 0.06 m。",
+    "routeTitle": "经过多个门后，在外侧玻璃门内才宣布进楼",
+    "photo": "outdoor-20261129/evidence/outer-door.jpg",
+    "caption": "Zoe 的外门画面 · 随后还经过一道内门才进入大厅。",
+    "events": [
+      [
+        "只看距离",
+        "188.96 s 选 NW，录像仍在室外"
+      ],
+      [
+        "视频里的外门",
+        "448.25–449.75 s"
+      ],
+      [
+        "同一规则判定",
+        "S · 录像 450.94 s，晚 1.2–2.7 s"
+      ],
+      [
+        "室内输出",
+        "约 464.6 s 和 476.6 s 给出路口范围，转向 0 条"
+      ]
+    ],
+    "routeFinding": "483.5 秒，留作评分的录像能辨认出一段走廊。入口锚定的视觉惯性位置、有 LiDAR 和去掉 LiDAR 的地图估计都落在这个宽区；原 GPS 距区域边缘 14.44 m。此时系统保留了两个候选，并未给转向提示。",
+    "extraRoute": "这场自由绕行，未指定交接点。录像能核对进入门厅，地图上的 S 门编号和精确终点尚缺独立实测。",
+    "samplingText": "GPS 仅保留四分之一时，4/4 种偏移仍报同一扇门；入口场景观测仅保留四分之一时，有 0/4 种能确认。",
+    "phaseRows": [
+      [
+        "室外",
+        191,
+        "1.1°",
+        "5.4°"
+      ],
+      [
+        "门厅附近",
+        3,
+        "35.0°",
+        "53.3°"
+      ],
+      [
+        "进楼后",
+        32,
+        "32.0°",
+        "43.8°"
+      ]
+    ],
+    "byDoor": "配对时差收紧到 0.4 秒时，可评的直行片段全部落在室外。门厅附近仅 3 对，需更多经过门口的数据。Lisa 的气压高度中位数在接近外门、门厅和大厅分别为 0.76、0.77、0.71 m，本次平层进楼没有清晰的高度台阶。",
+    "transfer": "从头回放这场的 283 张 RGB-D 关键帧，与 11/27 的 55 张逐一比较，第 478.64 秒首次连续认出同一地点。两个时刻分别有 38、31 个特征通过深度核验，可以用上次记录的黄墙楼梯宽区评分。11/29 的范围提示比录像中最早可判定抵达的时刻早 8.9 秒，进入抵达时间窗后只维持了 1.1 秒。现场并没有提前认出楼梯或报出转向。"
+  }
+}

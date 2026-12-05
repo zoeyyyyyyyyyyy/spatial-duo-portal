@@ -1,0 +1,842 @@
+{
+  "schema": 1,
+  "sameRule": "Zoe only: available GPS + ARKit visual-inertial motion + on-device door/interior cues, then FL1 motion/map/depth tracker; no destination",
+  "controlledDelayS": 3.371570110321045,
+  "controls": {
+    "delayedPropagated": "Delay indoor filter start, advancing map seed by observed VIO during delay. Same door and heading, later filter history.",
+    "delayedSnapToDoor": "Same later start, heading and subsequent measurements; seed at registered door center instead of propagated offset."
+  },
+  "route": {
+    "11/27": {
+      "atRelease": {
+        "windows": [
+          {
+            "id": "FL1-991-302",
+            "startS": 49.99936103820801,
+            "endS": 57.99927806854248,
+            "xy": [
+              991,
+              302
+            ]
+          },
+          {
+            "id": "FL1-856-312",
+            "startS": 73.9991340637207,
+            "endS": 84.00019407272339,
+            "xy": [
+              856.3506493506493,
+              312.012987012987
+            ]
+          },
+          {
+            "id": "FL1-764-299",
+            "startS": 90.01807880401611,
+            "endS": 94.01566886901855,
+            "xy": [
+              764,
+              299
+            ]
+          }
+        ],
+        "turnCount": 0,
+        "startS": 39.62778282165527,
+        "startPx": [
+          1051.8290742823565,
+          211.5855458314744
+        ],
+        "checks": {
+          "ramp": {
+            "arrival": [
+              47,
+              49
+            ],
+            "sameZoneWindows": [],
+            "activeAtArrival": false,
+            "leadRange": null
+          },
+          "yellow-wall": {
+            "arrival": [
+              101,
+              104
+            ],
+            "sameZoneWindows": [
+              [
+                90.01807880401611,
+                94.01566886901855
+              ]
+            ],
+            "activeAtArrival": false,
+            "leadRange": null
+          }
+        }
+      },
+      "delayedPropagated": {
+        "windows": [
+          {
+            "id": "FL1-991-302",
+            "startS": 51.99943494796753,
+            "endS": 61.99928092956543,
+            "xy": [
+              991,
+              302
+            ]
+          },
+          {
+            "id": "FL1-856-312",
+            "startS": 75.99917507171631,
+            "endS": 79.99952507019043,
+            "xy": [
+              856.3506493506493,
+              312.012987012987
+            ]
+          },
+          {
+            "id": "FL1-764-299",
+            "startS": 92.01554489135742,
+            "endS": 96.01550483703613,
+            "xy": [
+              764,
+              299
+            ]
+          }
+        ],
+        "turnCount": 0,
+        "startS": 42.99935293197632,
+        "startPx": [
+          1045.040252674016,
+          224.23217212274125
+        ],
+        "checks": {
+          "ramp": {
+            "arrival": [
+              47,
+              49
+            ],
+            "sameZoneWindows": [],
+            "activeAtArrival": false,
+            "leadRange": null
+          },
+          "yellow-wall": {
+            "arrival": [
+              101,
+              104
+            ],
+            "sameZoneWindows": [
+              [
+                92.01554489135742,
+                96.01550483703613
+              ]
+            ],
+            "activeAtArrival": false,
+            "leadRange": null
+          }
+        }
+      },
+      "delayedSnapToDoor": {
+        "windows": [
+          {
+            "id": "FL1-991-302",
+            "startS": 53.99942994117737,
+            "endS": 55.99937105178833,
+            "xy": [
+              991,
+              302
+            ]
+          },
+          {
+            "id": "FL1-856-312",
+            "startS": 78.00526475906372,
+            "endS": 79.99952507019043,
+            "xy": [
+              856.3506493506493,
+              312.012987012987
+            ]
+          },
+          {
+            "id": "FL1-764-299",
+            "startS": 96.01550483703613,
+            "endS": 98.01550006866455,
+            "xy": [
+              764,
+              299
+            ]
+          }
+        ],
+        "turnCount": 0,
+        "startS": 42.99935293197632,
+        "startPx": [
+          1045.0392323160127,
+          196.48426328335034
+        ],
+        "checks": {
+          "ramp": {
+            "arrival": [
+              47,
+              49
+            ],
+            "sameZoneWindows": [],
+            "activeAtArrival": false,
+            "leadRange": null
+          },
+          "yellow-wall": {
+            "arrival": [
+              101,
+              104
+            ],
+            "sameZoneWindows": [
+              [
+                96.01550483703613,
+                98.01550006866455
+              ]
+            ],
+            "activeAtArrival": false,
+            "leadRange": null
+          }
+        }
+      },
+      "delayedHistoricSeedOnly": {
+        "windows": [
+          {
+            "id": "FL1-991-302",
+            "startS": 55.99937105178833,
+            "endS": 63.99923896789551,
+            "xy": [
+              991,
+              302
+            ]
+          },
+          {
+            "id": "FL1-856-312",
+            "startS": 79.99952507019043,
+            "endS": 81.99971103668213,
+            "xy": [
+              856.3506493506493,
+              312.012987012987
+            ]
+          },
+          {
+            "id": "FL1-764-299",
+            "startS": 98.01550006866455,
+            "endS": 102.01547288894653,
+            "xy": [
+              764,
+              299
+            ]
+          }
+        ],
+        "turnCount": 0,
+        "startS": 42.99935293197632,
+        "startPx": [
+          1071.9037275587898,
+          211.14151576446497
+        ],
+        "checks": {
+          "ramp": {
+            "arrival": [
+              47,
+              49
+            ],
+            "sameZoneWindows": [],
+            "activeAtArrival": false,
+            "leadRange": null
+          },
+          "yellow-wall": {
+            "arrival": [
+              101,
+              104
+            ],
+            "sameZoneWindows": [
+              [
+                98.01550006866455,
+                102.01547288894653
+              ]
+            ],
+            "activeAtArrival": true,
+            "leadRange": [
+              2.984499931335449,
+              5.984499931335449
+            ]
+          }
+        }
+      },
+      "previous43": {
+        "windows": [
+          {
+            "id": "FL1-991-302",
+            "startS": 55.99937105178833,
+            "endS": 63.99923896789551,
+            "xy": [
+              991,
+              302
+            ]
+          },
+          {
+            "id": "FL1-856-312",
+            "startS": 79.99952507019043,
+            "endS": 81.99971103668213,
+            "xy": [
+              856.3506493506493,
+              312.012987012987
+            ]
+          },
+          {
+            "id": "FL1-764-299",
+            "startS": 98.01550006866455,
+            "endS": 102.01547288894653,
+            "xy": [
+              764,
+              299
+            ]
+          }
+        ],
+        "turnCount": 0,
+        "startS": 42.99935293197632,
+        "startPx": [
+          1071.9037275587898,
+          211.14151576446497
+        ],
+        "checks": {
+          "ramp": {
+            "arrival": [
+              47,
+              49
+            ],
+            "sameZoneWindows": [],
+            "activeAtArrival": false,
+            "leadRange": null
+          },
+          "yellow-wall": {
+            "arrival": [
+              101,
+              104
+            ],
+            "sameZoneWindows": [
+              [
+                98.01550006866455,
+                102.01547288894653
+              ]
+            ],
+            "activeAtArrival": true,
+            "leadRange": [
+              2.984499931335449,
+              5.984499931335449
+            ]
+          }
+        }
+      }
+    },
+    "11/29": {
+      "atRelease": {
+        "windows": [
+          {
+            "id": "FL1-764-299",
+            "startS": 464.60196113586426,
+            "endS": 474.6041371822357,
+            "xy": [
+              764,
+              299
+            ]
+          },
+          {
+            "id": "FL1-714-292",
+            "startS": 476.6024191379547,
+            "endS": 478.60245513916016,
+            "xy": [
+              714,
+              292
+            ]
+          }
+        ],
+        "turnCount": 0,
+        "startS": 450.90920400619507,
+        "startPx": [
+          740.3443065105778,
+          410.4946182352808
+        ],
+        "visualTimingOnly": {
+          "yellow-stair": {
+            "arrivalVideoS": [
+              473.5,
+              479
+            ],
+            "overlappingRegions": [
+              {
+                "id": "FL1-764-299",
+                "startVideoS": 464.64005,
+                "endVideoS": 474.64348333333334,
+                "overlapS": 1.1434833333333358
+              },
+              {
+                "id": "FL1-714-292",
+                "startVideoS": 476.64416666666665,
+                "endVideoS": 478.64485,
+                "overlapS": 2.0006833333333702
+              }
+            ],
+            "spatiallyScored": false
+          },
+          "planter": {
+            "arrivalVideoS": [
+              505.5,
+              507.5
+            ],
+            "overlappingRegions": [],
+            "spatiallyScored": false
+          },
+          "side-corridor": {
+            "arrivalVideoS": [
+              534,
+              537
+            ],
+            "overlappingRegions": [],
+            "spatiallyScored": false
+          }
+        }
+      },
+      "delayedPropagated": {
+        "windows": [
+          {
+            "id": "FL1-764-299",
+            "startS": 464.60196113586426,
+            "endS": 474.6041371822357,
+            "xy": [
+              764,
+              299
+            ]
+          },
+          {
+            "id": "FL1-714-292",
+            "startS": 476.6024191379547,
+            "endS": 478.60245513916016,
+            "xy": [
+              714,
+              292
+            ]
+          }
+        ],
+        "turnCount": 0,
+        "startS": 454.2807741165161,
+        "startPx": [
+          745.6378241051934,
+          402.38055202315
+        ],
+        "visualTimingOnly": {
+          "yellow-stair": {
+            "arrivalVideoS": [
+              473.5,
+              479
+            ],
+            "overlappingRegions": [
+              {
+                "id": "FL1-764-299",
+                "startVideoS": 464.64005,
+                "endVideoS": 474.64348333333334,
+                "overlapS": 1.1434833333333358
+              },
+              {
+                "id": "FL1-714-292",
+                "startVideoS": 476.64416666666665,
+                "endVideoS": 478.64485,
+                "overlapS": 2.0006833333333702
+              }
+            ],
+            "spatiallyScored": false
+          },
+          "planter": {
+            "arrivalVideoS": [
+              505.5,
+              507.5
+            ],
+            "overlappingRegions": [],
+            "spatiallyScored": false
+          },
+          "side-corridor": {
+            "arrivalVideoS": [
+              534,
+              537
+            ],
+            "overlappingRegions": [],
+            "spatiallyScored": false
+          }
+        }
+      },
+      "delayedSnapToDoor": {
+        "windows": [
+          {
+            "id": "FL1-764-299",
+            "startS": 472.60330724716187,
+            "endS": 474.6041371822357,
+            "xy": [
+              764,
+              299
+            ]
+          },
+          {
+            "id": "FL1-714-292",
+            "startS": 480.60235118865967,
+            "endS": 482.60234928131104,
+            "xy": [
+              714,
+              292
+            ]
+          }
+        ],
+        "turnCount": 0,
+        "startS": 454.2807741165161,
+        "startPx": [
+          740.2981425758217,
+          423.3860342878745
+        ],
+        "visualTimingOnly": {
+          "yellow-stair": {
+            "arrivalVideoS": [
+              473.5,
+              479
+            ],
+            "overlappingRegions": [
+              {
+                "id": "FL1-764-299",
+                "startVideoS": 472.6428,
+                "endVideoS": 474.64348333333334,
+                "overlapS": 1.1434833333333358
+              }
+            ],
+            "spatiallyScored": false
+          },
+          "planter": {
+            "arrivalVideoS": [
+              505.5,
+              507.5
+            ],
+            "overlappingRegions": [],
+            "spatiallyScored": false
+          },
+          "side-corridor": {
+            "arrivalVideoS": [
+              534,
+              537
+            ],
+            "overlappingRegions": [],
+            "spatiallyScored": false
+          }
+        }
+      }
+    }
+  },
+  "days": {
+    "11/27": {
+      "door": "NE",
+      "decisionSessionS": 39.62778282165527,
+      "decisionVideoS": 39.6318,
+      "outdoorFixes": 20,
+      "firstTwoDoors": [
+        {
+          "id": "NE",
+          "distanceM": 7.89303168891737
+        },
+        {
+          "id": "N",
+          "distanceM": 64.77068628621973
+        }
+      ],
+      "inwardM": 2.806996001525154,
+      "thresholdEstimateSessionS": null,
+      "outerThresholdVideoRange": [
+        33.25,
+        35.25
+      ],
+      "decisionAfterOuterRangeS": [
+        4.381799999999998,
+        6.381799999999998
+      ],
+      "innerThresholdVideoRange": [
+        38.25,
+        40.25
+      ],
+      "thresholdGrade": "Visual camera transition interval only; no instrumented foot crossing or independently identified plan door ID.",
+      "releaseToDelayedTravelM": 2.551747534279769,
+      "centerVsPropagatedGapM": 4.9329615747824755,
+      "prefixes": [
+        9,
+        18,
+        27
+      ]
+    },
+    "11/29": {
+      "door": "S",
+      "decisionSessionS": 450.90920400619507,
+      "decisionVideoS": 450.93538333333333,
+      "outdoorFixes": 17,
+      "firstTwoDoors": [
+        {
+          "id": "S",
+          "distanceM": 6.046056229848521
+        },
+        {
+          "id": "N",
+          "distanceM": 45.32691630335551
+        }
+      ],
+      "inwardM": 8.243447794790374,
+      "thresholdEstimateSessionS": 446.6527929484341,
+      "outerThresholdVideoRange": [
+        448.25,
+        449.75
+      ],
+      "decisionAfterOuterRangeS": [
+        1.1853833333333341,
+        2.685383333333334
+      ],
+      "innerThresholdVideoRange": [
+        453.25,
+        454.75
+      ],
+      "thresholdGrade": "Visual camera transition interval only; no instrumented foot crossing or independently identified plan door ID.",
+      "releaseToDelayedTravelM": 1.722329966126248,
+      "centerVsPropagatedGapM": 3.8530743842609008,
+      "prefixes": [
+        14,
+        29,
+        43
+      ]
+    }
+  },
+  "oldVsPropagatedAnchorGapAtSameTimeM": 5.312586511649864,
+  "nov29IndependentCorridor": {
+    "event": "directory-corridor",
+    "referenceVideoS": 483.5,
+    "nearestFrame": {
+      "index": 28301,
+      "videoS": 483.4965,
+      "sessionS": 483.469038
+    },
+    "estimates": {
+      "geometry": {
+        "xyPx": [
+          709.945,
+          292.226
+        ],
+        "sampleSessionS": 483.25,
+        "sampleAgeS": 0.21904,
+        "inside": true,
+        "minimumDistanceToCorridorM": 0
+      },
+      "weightedGPS": {
+        "xyPx": [
+          711.017,
+          318.761
+        ],
+        "sampleSessionS": 483.25,
+        "sampleAgeS": 0.21904,
+        "inside": false,
+        "minimumDistanceToCorridorM": 0.74
+      },
+      "guardedGPS": {
+        "xyPx": [
+          709.945,
+          292.226
+        ],
+        "sampleSessionS": 483.25,
+        "sampleAgeS": 0.21904,
+        "inside": true,
+        "minimumDistanceToCorridorM": 0
+      },
+      "rawGPS": {
+        "xyPx": [
+          652.645,
+          204.427
+        ],
+        "sampleSessionS": 483.25,
+        "sampleAgeS": 0.21904,
+        "inside": false,
+        "minimumDistanceToCorridorM": 14.44,
+        "fixAgeAtFrameS": 13.919,
+        "reportedHorizontalAccuracyM": 36.96
+      },
+      "bestAtMapUpdate": {
+        "xyPx": [
+          713.417,
+          292.797
+        ],
+        "sampleSessionS": 482.60235,
+        "sampleAgeS": 0.86669,
+        "inside": true,
+        "minimumDistanceToCorridorM": 0
+      },
+      "alternativeAtMapUpdate": {
+        "xyPx": [
+          684.748,
+          297.05
+        ],
+        "sampleSessionS": 482.60235,
+        "sampleAgeS": 0.86669,
+        "inside": true,
+        "minimumDistanceToCorridorM": 0
+      },
+      "rawVIOAtMapUpdate": {
+        "xyPx": [
+          721.693,
+          291.206
+        ],
+        "sampleSessionS": 482.60235,
+        "sampleAgeS": 0.86669,
+        "inside": true,
+        "minimumDistanceToCorridorM": 0
+      },
+      "bestWithoutLiDARAtMapUpdate": {
+        "xyPx": [
+          713.417,
+          292.797
+        ],
+        "sampleSessionS": 482.60235,
+        "sampleAgeS": 0.86669,
+        "inside": true,
+        "minimumDistanceToCorridorM": 0
+      }
+    },
+    "guidance": {
+      "mode": "candidates",
+      "junction": null,
+      "displayedPointPx": null,
+      "displayedRegionPx": null,
+      "turn": null,
+      "votes": [
+        null,
+        null
+      ]
+    },
+    "images": [
+      "directory-check.jpg",
+      "audit-corridor.jpg"
+    ],
+    "interpretation": "Positions are internal. A zero minimum distance means the estimate lies inside a broad independently identified corridor. It is not zero position error. Both hypotheses and the no-LiDAR best fit the region at this single time. The UI withheld a point, junction and turn."
+  },
+  "nov29CrossDateJunction": {
+    "evaluationOnly": true,
+    "grade": "transferred broad map region",
+    "freshSurvey": false,
+    "historicalPlace": "黄墙旁楼梯与平层走廊",
+    "polygon": [
+      [
+        694,
+        280
+      ],
+      [
+        706,
+        264
+      ],
+      [
+        751,
+        263
+      ],
+      [
+        759,
+        278
+      ],
+      [
+        776,
+        287
+      ],
+      [
+        778,
+        317
+      ],
+      [
+        755,
+        333
+      ],
+      [
+        715,
+        333
+      ],
+      [
+        694,
+        315
+      ]
+    ],
+    "referenceFrames": 55,
+    "queryFrames": 10,
+    "frames": [
+      {
+        "q": 476.64417295891326,
+        "r": 102.03893912502099,
+        "med": 0.016306144414444026,
+        "inliers": 38
+      },
+      {
+        "q": 478.6448562919395,
+        "r": 104.03969841694925,
+        "med": 0.02169914974025503,
+        "inliers": 31
+      }
+    ],
+    "scores": {
+      "atRelease": {
+        "preArrivalLeadToEarliestS": 8.859950000000026,
+        "overlappingRegionCues": [
+          {
+            "junction": "FL1-764-299",
+            "startVideoS": 464.64005,
+            "endVideoS": 474.64348333333334,
+            "overlapS": 1.1434833333333358
+          },
+          {
+            "junction": "FL1-714-292",
+            "startVideoS": 476.64416666666665,
+            "endVideoS": 478.64485,
+            "overlapS": 2.0006833333333702
+          }
+        ]
+      },
+      "delayedPropagated": {
+        "preArrivalLeadToEarliestS": 8.859950000000026,
+        "overlappingRegionCues": [
+          {
+            "junction": "FL1-764-299",
+            "startVideoS": 464.64005,
+            "endVideoS": 474.64348333333334,
+            "overlapS": 1.1434833333333358
+          },
+          {
+            "junction": "FL1-714-292",
+            "startVideoS": 476.64416666666665,
+            "endVideoS": 478.64485,
+            "overlapS": 2.0006833333333702
+          }
+        ]
+      },
+      "delayedSnapToDoor": {
+        "preArrivalLeadToEarliestS": 0.8571999999999775,
+        "overlappingRegionCues": [
+          {
+            "junction": "FL1-764-299",
+            "startVideoS": 472.6428,
+            "endVideoS": 474.64348333333334,
+            "overlapS": 1.1434833333333358
+          }
+        ]
+      }
+    }
+  },
+  "evidence": {
+    "11/27": [
+      "outdoor/f16.jpg",
+      "outdoor/f18.jpg",
+      "outdoor/f20.jpg",
+      "outdoor/grade-pair-47.5.jpg",
+      "outdoor/grade-pair-102.5.jpg"
+    ],
+    "11/29": [
+      "outdoor-20261129/evidence/outer-door.jpg",
+      "outdoor-20261129/evidence/inner-door.jpg",
+      "outdoor-20261129/evidence/yellow-stair.jpg",
+      "outdoor-20261129/evidence/audit-corridor.jpg"
+    ]
+  },
+  "limitations": [
+    "For 11/27, a region is correct only if its center is within the independently identified decision zone and it was already active at the beginning of its video arrival interval.",
+    "11/29 time overlap is reported separately from a secondary transferred yellow-wall region if verified by historical RGB-D. Only the independent directory region is grounded directly to the map from this walk. Neither provides an exact surveyed point.",
+    "No prescribed route for either walk. No turn accuracy or delivery routing success can be computed.",
+    "New 11/27 visual threshold grade: reviewed source video independently of crossed-door classification; conservative outside → inside vestibule window is 33.25–35.25 s; inner threshold 38.25–40.25 s."
+  ]
+}

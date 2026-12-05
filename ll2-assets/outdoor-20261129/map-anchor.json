@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "scoringOnly": true,
+  "eventId": "directory-corridor",
+  "floor": "FL1",
+  "rangeS": [
+    482.5,
+    484
+  ],
+  "representativeS": 483.5,
+  "rangeBasis": "Camera passes directly alongside a fixed wall directory. At 483.5 seconds the blue you-are-here label and surrounding rooms are legible in the original Zoe video.",
+  "sourcePlan": "scanning-lab/ios-arrival/SpatialArrival/Resources/FL1.jpg",
+  "nativePlanDimensions": [
+    1700,
+    1253
+  ],
+  "metersPerPixel": 0.17777777777777778,
+  "pixelPolygon": [
+    [
+      551,
+      290
+    ],
+    [
+      622,
+      291
+    ],
+    [
+      681,
+      286
+    ],
+    [
+      687,
+      278
+    ],
+    [
+      700,
+      276
+    ],
+    [
+      716,
+      272
+    ],
+    [
+      730,
+      272
+    ],
+    [
+      730,
+      309
+    ],
+    [
+      715,
+      316
+    ],
+    [
+      702,
+      310
+    ],
+    [
+      693,
+      306
+    ],
+    [
+      551,
+      307
+    ]
+  ],
+  "zoneMeaning": "Conservative region of the main first-floor corridor at the lecture hall/cafeteria, opposite the teaching labs just west of the makerspace. The building diagram is schematic, the label spans a section of corridor and the camera is offset from the wall. A zone hit cannot verify an exact position; a miss gives only the minimum separation from this audit region.",
+  "mappingMethod": "Manual topological correspondence after the independent RGB time review. In the filmed directory the locator sits on the corridor between the cafeteria/lecture hall and the teaching labs near the makerspace junction. On FL1.jpg the numbered legend and adjacent footprints put the matching corridor along the north edge of the lecture hall toward the entrance/atrium axis. Polygon allows the width of that corridor, the full adjacent segment to the junction, camera stand-off and the schematic's imprecision. No GPS, estimated door, pose track or result was used.",
+  "firstDoorId": null,
+  "doorIdentityReason": "At 419–444 s the camera approaches one recessed glass entry from a grassy court. The FL1 plan has more than one garden-facing or near-court opening and does not encode the temporary cones, distinctive facade or wall colors. The later directory identifies a corridor, not which opening the walker previously used.",
+  "ignoreAsNavigationInput": "Blue placard text and marker, photographed schematic, these labels and polygon are independent scoring evidence; no OCR or manual-anchor input when predicting.",
+  "photo": "directory-check.jpg",
+  "mapImage": "audit-corridor.jpg"
+}

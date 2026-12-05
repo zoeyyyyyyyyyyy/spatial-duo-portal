@@ -1,0 +1,74 @@
+#results[data-run=outdoor]>:not(#experiment-picker-label):not(#field-review):not(#outdoor-run-panel):not(#algorithm-review){display:none!important}
+#outdoor-run-panel{padding:clamp(15px,3vw,32px)}
+#outdoor-run-panel h2{font-size:clamp(26px,3vw,38px);letter-spacing:-.03em;margin:0}
+#outdoor-run-panel h3{font-size:18px;margin:0 0 4px}
+#outdoor-run-panel p{margin:5px 0 11px}
+#od-scenes{display:grid;grid-template-columns:1fr 1.6fr;gap:14px}
+#od-scenes figure{margin:0;min-width:0;background:#f1f4ef;padding:10px;border-radius:8px}
+#od-scenes figcaption{font-size:14px;line-height:1.45;margin-top:5px}
+#od-scenes img,#od-map{width:100%;height:260px;object-fit:contain;display:block}
+#od-scenes select{font-size:14px;padding:1px 4px;max-width:100%}
+.od-events{display:flex;flex-wrap:wrap;gap:5px}
+.od-events button{font-size:13px;padding:4px 9px}
+.od-summary{display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;margin:16px 0}
+.od-summary strong,.od-summary small{display:block}.od-summary small,.od-note{color:#475d52;font-size:14px}
+.od-key{display:flex;flex-wrap:wrap;gap:14px;font-size:13px}
+.od-key b{margin-right:3px}
+@media(max-width:620px){#od-scenes{grid-template-columns:1fr}.od-summary{grid-template-columns:1fr}#od-scenes img,#od-map{height:220px}}
+#outdoor-run-panel [hidden]{display:none!important}
+.od-phase,.ic-jumps{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+.od-phase button[aria-pressed=true]{background:#1e4f42;color:white;border-color:#1e4f42}
+.od-phase button,.ic-jumps button,.ic-grade button{cursor:pointer;font-size:14px;padding:6px 12px}
+.ic-result{font-size:18px;color:#203f33;max-width:78ch}
+#od-compare .ic-maps{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 5px}
+#od-compare figure{margin:0;min-width:0}
+.ic-maps figure{background:#f4f5ef;border:1px solid #dbe1da;border-radius:10px;padding:12px}
+.ic-maps svg{width:100%;height:auto;display:block;background:white}
+#od-compare figcaption,.ic-small,#od-compare .ic-method p{font-size:14px;line-height:1.55;color:#425a4e}
+.ic-reference{display:flex;align-items:center;gap:6px;font-size:14px;cursor:pointer}
+.ic-reference input{width:17px;height:17px}
+.ic-evidence{display:grid;grid-template-columns:minmax(175px,0.8fr) 1.5fr;align-items:center;gap:18px;margin:17px 0;}
+.ic-evidence img{width:100%;height:205px;object-fit:contain;background:#1a2622;border-radius:5px}
+.ic-votes{display:flex;gap:8px;flex-wrap:wrap}
+.ic-votes p{border-left:2px solid #879e91;padding-left:8px;font-size:14px;max-width:35ch}
+.ic-votes small{display:block;color:#50665a}
+.ic-outcome{font-weight:650}
+#od-compare .ic-review-title{margin:24px 0 8px}
+.ic-grades{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:16px}
+.ic-grade{border-top:2px solid #a7beb1;padding:9px 0}
+.ic-grade h4{font-size:17px;margin:0 0 4px}
+.ic-grade strong{display:block;color:#245443}
+.ic-grade img{width:100%;max-height:200px;object-fit:contain;display:block;background:#f2f3ee}
+.ic-method{border-top:1px solid #d6ded7;padding:10px 0}
+.ic-method summary{cursor:pointer;font-weight:650}
+@media(max-width:700px){#od-compare .ic-maps,.ic-evidence{grid-template-columns:1fr}.ic-evidence img{height:170px}}
+.ic-context{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px}
+#ic-facility{margin:16px 0;border:1px solid #cad9d1;border-radius:10px;background:#f7faf5;padding:12px 16px}
+#ic-facility>summary{font-size:18px}
+#ic-facility details{margin-top:12px;padding-top:8px;border-top:1px solid #d8e0d9}
+#ic-facility .fc-head{font-size:18px;color:#164b40}
+.fc-choices,.fc-views{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.fc-choices button,.fc-views button{font-size:14px;padding:5px 11px;cursor:pointer}
+.fc-choices [aria-pressed=true],.fc-views [aria-pressed=true]{background:#235e4c;color:#fff;border-color:#235e4c}
+.fc-title{margin:12px 0 1px;font-size:18px}
+.fc-visual,.fc-plan{display:block;max-width:100%;width:auto;max-height:460px;object-fit:contain}
+#ic-facility .fc-meaning,#ic-facility .fc-depth{color:#26473a;font-size:16px}
+#ic-facility .fc-second{margin:12px 0}
+
+#od-scenes{grid-template-columns:minmax(0,1.65fr) minmax(0,.8fr);align-items:start}
+#od-map{height:auto;min-height:230px;max-height:480px}
+#od-scenes figure{padding:.65rem}
+#od-scenes img{height:auto;max-height:360px;object-fit:contain}
+#outdoor-run-panel .od-archive{margin-top:1.1rem;border-top:1px solid #cbd6ce;padding-top:.7rem}
+#outdoor-run-panel .od-archive>summary{font-weight:600;cursor:pointer}
+.od-layers{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem 1rem;font-size:.86rem}
+.od-layers label{cursor:pointer;display:inline-flex;align-items:center;gap:.35rem}
+.od-layers input{width:1rem;height:1rem;margin:0}
+[data-replay-timeline]{scroll-margin-top:12px}
+@media(max-width:700px){#od-scenes{grid-template-columns:1fr}#od-scenes img{max-height:240px;margin:auto}#od-map{min-height:0}}
+
+.od-transport{display:flex;align-items:center;gap:.8rem;margin:.35rem 0}
+.od-transport button,.od-transport select{font:inherit;font-size:.9rem}
+.od-transport button{border-radius:5px;background:#edf2ea;border:1px solid #bccdbd;color:#20584b;min-width:4em;padding:.3rem .6rem;cursor:pointer}
+.od-transport button[aria-pressed=true]{background:#1e5348;color:white}
+.od-transport label{font-size:.88rem}

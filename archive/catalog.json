@@ -1,0 +1,316 @@
+{
+  "nov11-0_01": {
+    "label": "Nov 11 \u00b7 Scene 01 \u00b7 Parallel",
+    "model": "parallel",
+    "coverage": {
+      "0.1": 28.2,
+      "0.2": 18.3,
+      "0.3": 13.2
+    },
+    "archive": {
+      "run": "0_01",
+      "gain_pct": "19.3",
+      "error_cm": "4.4",
+      "supported_frames": "9",
+      "tested_frames": "14",
+      "matches": "460",
+      "depth_cm": "2.6",
+      "depth_frames": "9",
+      "depth_samples": "108005"
+    }
+  },
+  "nov11--30_01": {
+    "label": "Nov 11 \u00b7 Scene 01 \u00b7 30\u00b0 inward",
+    "model": "run--30_01",
+    "coverage": {
+      "0.1": 56.7,
+      "0.2": 47.0,
+      "0.3": 40.2
+    },
+    "archive": {
+      "run": "-30_01",
+      "gain_pct": "45.1",
+      "error_cm": "16.8",
+      "supported_frames": "3",
+      "tested_frames": "12",
+      "matches": "154",
+      "depth_cm": "17.7",
+      "depth_frames": "5",
+      "depth_samples": "26240"
+    }
+  },
+  "nov11-30_01": {
+    "label": "Nov 11 \u00b7 Scene 01 \u00b7 30\u00b0 outward",
+    "model": "run-30_01",
+    "coverage": {
+      "0.1": 65.9,
+      "0.2": 44.3,
+      "0.3": 38.1
+    },
+    "archive": {
+      "run": "30_01",
+      "gain_pct": "42.8",
+      "error_cm": "6.9",
+      "supported_frames": "3",
+      "tested_frames": "12",
+      "matches": "55",
+      "depth_cm": "9.9",
+      "depth_frames": "6",
+      "depth_samples": "32328"
+    }
+  },
+  "nov11-60_01": {
+    "label": "Nov 11 \u00b7 Scene 01 \u00b7 60\u00b0 outward",
+    "model": "sixty-01",
+    "coverage": {
+      "0.1": 113.0,
+      "0.2": 104.7,
+      "0.3": 97.8
+    },
+    "archive": {
+      "run": "60_01",
+      "gain_pct": "107.1",
+      "error_cm": "",
+      "supported_frames": "0",
+      "tested_frames": "13",
+      "matches": "0",
+      "depth_cm": "5.3",
+      "depth_frames": "5",
+      "depth_samples": "4696"
+    }
+  },
+  "nov11-0_02": {
+    "label": "Nov 11 \u00b7 Scene 02 \u00b7 Parallel",
+    "model": "run-0_02",
+    "coverage": {
+      "0.1": 29.8,
+      "0.2": 12.9,
+      "0.3": 9.2
+    },
+    "archive": {
+      "run": "0_02",
+      "gain_pct": "11.5",
+      "error_cm": "10.3",
+      "supported_frames": "5",
+      "tested_frames": "11",
+      "matches": "66",
+      "depth_cm": "5.6",
+      "depth_frames": "6",
+      "depth_samples": "21538"
+    }
+  },
+  "nov11--30_02": {
+    "label": "Nov 11 \u00b7 Scene 02 \u00b7 30\u00b0 inward",
+    "model": "run--30_02",
+    "coverage": {
+      "0.1": 144.9,
+      "0.2": 111.3,
+      "0.3": 97.1
+    },
+    "archive": {
+      "run": "-30_02",
+      "gain_pct": "109.0",
+      "error_cm": "",
+      "supported_frames": "0",
+      "tested_frames": "10",
+      "matches": "0",
+      "depth_cm": "20.9",
+      "depth_frames": "2",
+      "depth_samples": "3159"
+    }
+  },
+  "nov11-30_02": {
+    "label": "Nov 11 \u00b7 Scene 02 \u00b7 30\u00b0 outward",
+    "model": "run-30_02",
+    "coverage": {
+      "0.1": 85.8,
+      "0.2": 77.1,
+      "0.3": 52.8
+    },
+    "archive": {
+      "run": "30_02",
+      "gain_pct": "74.0",
+      "error_cm": "24.2",
+      "supported_frames": "3",
+      "tested_frames": "9",
+      "matches": "62",
+      "depth_cm": "17.7",
+      "depth_frames": "5",
+      "depth_samples": "18960"
+    }
+  },
+  "nov11-60_02": {
+    "label": "Nov 11 \u00b7 Scene 02 \u00b7 60\u00b0 outward",
+    "model": "sixty-02",
+    "coverage": {
+      "0.1": 113.0,
+      "0.2": 112.6,
+      "0.3": 113.5
+    },
+    "archive": {
+      "run": "60_02",
+      "gain_pct": "114.7",
+      "error_cm": "",
+      "supported_frames": "0",
+      "tested_frames": "11",
+      "matches": "0",
+      "depth_cm": "1.8",
+      "depth_frames": "1",
+      "depth_samples": "1845"
+    }
+  },
+  "nov11-0_03": {
+    "label": "Nov 11 \u00b7 Scene 03 \u00b7 Parallel",
+    "model": "run-0_03",
+    "coverage": {
+      "0.1": 41.3,
+      "0.2": 23.7,
+      "0.3": 18.9
+    },
+    "archive": {
+      "run": "0_03",
+      "gain_pct": "22.7",
+      "error_cm": "20.1",
+      "supported_frames": "7",
+      "tested_frames": "12",
+      "matches": "203",
+      "depth_cm": "23.0",
+      "depth_frames": "7",
+      "depth_samples": "30967"
+    }
+  },
+  "nov11--30_03": {
+    "label": "Nov 11 \u00b7 Scene 03 \u00b7 30\u00b0 inward",
+    "model": "run--30_03",
+    "coverage": {
+      "0.1": 65.6,
+      "0.2": 58.2,
+      "0.3": 53.6
+    },
+    "archive": {
+      "run": "-30_03",
+      "gain_pct": "58.0",
+      "error_cm": "21.1",
+      "supported_frames": "1",
+      "tested_frames": "11",
+      "matches": "11",
+      "depth_cm": "31.7",
+      "depth_frames": "3",
+      "depth_samples": "1884"
+    }
+  },
+  "nov11-30_03": {
+    "label": "Nov 11 \u00b7 Scene 03 \u00b7 30\u00b0 outward",
+    "model": "run-30_03",
+    "coverage": {
+      "0.1": 69.8,
+      "0.2": 56.3,
+      "0.3": 49.2
+    },
+    "archive": {
+      "run": "30_03",
+      "gain_pct": "57.7",
+      "error_cm": "25.1",
+      "supported_frames": "3",
+      "tested_frames": "11",
+      "matches": "92",
+      "depth_cm": "18.1",
+      "depth_frames": "4",
+      "depth_samples": "6738"
+    }
+  },
+  "nov11-60_03": {
+    "label": "Nov 11 \u00b7 Scene 03 \u00b7 60\u00b0 outward",
+    "model": "sixty-03",
+    "coverage": {
+      "0.1": 62.4,
+      "0.2": 59.3,
+      "0.3": 59.7
+    },
+    "archive": {
+      "run": "60_03",
+      "gain_pct": "61.1",
+      "error_cm": "",
+      "supported_frames": "0",
+      "tested_frames": "11",
+      "matches": "0",
+      "depth_cm": "",
+      "depth_frames": "0",
+      "depth_samples": "0"
+    }
+  },
+  "nov11-down30": {
+    "label": "Nov 11 \u00b7 Pitch down 30\u00b0",
+    "model": "run-down30",
+    "coverage": {
+      "0.1": 44.3,
+      "0.2": 33.7,
+      "0.3": 27.6
+    },
+    "archive": {
+      "run": "down30",
+      "gain_pct": "32.9",
+      "error_cm": "7.5",
+      "supported_frames": "9",
+      "tested_frames": "10",
+      "matches": "452",
+      "depth_cm": "5.2",
+      "depth_frames": "9",
+      "depth_samples": "68038"
+    }
+  },
+  "nov11-up15": {
+    "label": "Nov 11 \u00b7 Pitch up 15\u00b0",
+    "model": "run-up15",
+    "coverage": {
+      "0.1": 85.7,
+      "0.2": 62.4,
+      "0.3": 47.4
+    },
+    "archive": {
+      "run": "up15",
+      "gain_pct": "60.7",
+      "error_cm": "12.4",
+      "supported_frames": "5",
+      "tested_frames": "11",
+      "matches": "125",
+      "depth_cm": "5.6",
+      "depth_frames": "9",
+      "depth_samples": "73788"
+    }
+  },
+  "nov11-up30": {
+    "label": "Nov 11 \u00b7 Pitch up 30\u00b0",
+    "model": "run-up30",
+    "coverage": {
+      "0.1": 41.3,
+      "0.2": 26.6,
+      "0.3": 18.9
+    },
+    "archive": {
+      "run": "up30",
+      "gain_pct": "26.5",
+      "error_cm": "5.4",
+      "supported_frames": "3",
+      "tested_frames": "10",
+      "matches": "92",
+      "depth_cm": "3.8",
+      "depth_frames": "7",
+      "depth_samples": "48489"
+    }
+  },
+  "10-27": {
+    "label": "Oct 27 \u00b7 Zoe walk",
+    "frames": 154,
+    "usable": 92,
+    "rays": 408,
+    "median": 2.0
+  },
+  "11-03": {
+    "label": "Nov 3 \u00b7 Zoe walk",
+    "frames": 176,
+    "usable": 139,
+    "rays": 746,
+    "median": 5.0
+  }
+}

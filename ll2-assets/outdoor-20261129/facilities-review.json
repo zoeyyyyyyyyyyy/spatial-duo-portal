@@ -1,0 +1,446 @@
+{
+ "schema": 1,
+ "indexedDepthEpochs": 94,
+ "recoveredDepthEpochs": 20,
+ "title": "Stairs beside a ramp",
+ "source": "Nov 27 FL1 facilities probe on post-confirmation samples from both Nov 29 original videos and depth files. Physical facilities may exist outside the field of view or be too far or poorly sampled. No facility coordinates or scoring annotations used.",
+ "stage": "offline",
+ "gateT": 450.909,
+ "clock": "Host Arrival seconds since start, not a synchronized hardware clock across devices.",
+ "depthEpochs": 114,
+ "motionResolved": 114,
+ "depthIntervals": {
+  "Zoe": [
+   452.602,
+   564.639
+  ],
+  "Lisa": [
+   452.176,
+   564.209
+  ]
+ },
+ "rgbSamplePolicy": "Same Qwen3-VL 4B prompt on every fourth eligible keyframe per device plus every positive geometry proposal, original H264 frame. Unexamined RGB may contain additional objects.",
+ "rgbTested": 36,
+ "rgbRequested": 36,
+ "rgbDecodedOK": 36,
+ "model": "Qwen3-VL-4B locally; 700 px max; verbal score >=70/100; no OCR",
+ "completeRgbSample": true,
+ "metricPairFullyDecidable": true,
+ "unexaminedPossiblePairFrames": 0,
+ "depthRGBMatchedStepsFrames": 0,
+ "depthRGBMatchedInclineFrames": 0,
+ "attempts": [
+  {
+   "t": 452.176,
+   "videoT": 452.167,
+   "device": "Lisa",
+   "rgbLabels": [
+    "stairs"
+   ],
+   "rgbBoxes1000": [
+    {
+     "label": "stairs",
+     "xyxy": [
+      882,
+      542,
+      998,
+      672
+     ],
+     "verbalScore": 75
+    }
+   ],
+   "metricSteps": 0,
+   "metricInclines": 1,
+   "inclineSlopesDeg": [
+    -3.53
+   ],
+   "metricPatches01": [
+    {
+     "label": "incline",
+     "xyxy": [
+      0.5682,
+      0.7363,
+      0.8172,
+      0.8301
+     ]
+    }
+   ],
+   "matchedSteps": 0,
+   "matchedInclines": 0,
+   "order": []
+  },
+  {
+   "t": 458.176,
+   "videoT": 458.169,
+   "device": "Lisa",
+   "rgbLabels": [],
+   "rgbBoxes1000": [],
+   "metricSteps": 0,
+   "metricInclines": 3,
+   "inclineSlopesDeg": [
+    -6.19,
+    -3.74,
+    -7.42
+   ],
+   "metricPatches01": [
+    {
+     "label": "incline",
+     "xyxy": [
+      0.5651,
+      0.6738,
+      0.7786,
+      0.752
+     ]
+    },
+    {
+     "label": "incline",
+     "xyxy": [
+      0.3993,
+      0.6504,
+      0.6693,
+      0.6973
+     ]
+    },
+    {
+     "label": "incline",
+     "xyxy": [
+      0.7073,
+      0.7402,
+      0.987,
+      0.8691
+     ]
+    }
+   ],
+   "matchedSteps": 0,
+   "matchedInclines": 0,
+   "order": []
+  },
+  {
+   "t": 460.176,
+   "videoT": 460.17,
+   "device": "Lisa",
+   "rgbLabels": [
+    "ramp"
+   ],
+   "rgbBoxes1000": [
+    {
+     "label": "ramp",
+     "xyxy": [
+      722,
+      585,
+      999,
+      722
+     ],
+     "verbalScore": 75
+    }
+   ],
+   "metricSteps": 0,
+   "metricInclines": 1,
+   "inclineSlopesDeg": [
+    -3.7
+   ],
+   "metricPatches01": [
+    {
+     "label": "incline",
+     "xyxy": [
+      0.8203,
+      0.7363,
+      0.987,
+      0.8145
+     ]
+    }
+   ],
+   "matchedSteps": 0,
+   "matchedInclines": 0,
+   "order": []
+  },
+  {
+   "t": 460.602,
+   "videoT": 460.639,
+   "device": "Zoe",
+   "rgbLabels": [
+    "stairs"
+   ],
+   "rgbBoxes1000": [
+    {
+     "label": "stairs",
+     "xyxy": [
+      382,
+      0,
+      500,
+      300
+     ],
+     "verbalScore": 80
+    }
+   ],
+   "metricSteps": 0,
+   "metricInclines": 0,
+   "inclineSlopesDeg": [],
+   "metricPatches01": [],
+   "matchedSteps": 0,
+   "matchedInclines": 0,
+   "order": []
+  },
+  {
+   "t": 476.602,
+   "videoT": 476.644,
+   "device": "Zoe",
+   "rgbLabels": [
+    "stairs"
+   ],
+   "rgbBoxes1000": [
+    {
+     "label": "stairs",
+     "xyxy": [
+      0,
+      452,
+      285,
+      750
+     ],
+     "verbalScore": 95
+    }
+   ],
+   "metricSteps": 0,
+   "metricInclines": 0,
+   "inclineSlopesDeg": [],
+   "metricPatches01": [],
+   "matchedSteps": 0,
+   "matchedInclines": 0,
+   "order": []
+  },
+  {
+   "t": 508.192,
+   "videoT": 508.187,
+   "device": "Lisa",
+   "rgbLabels": [
+    "ramp"
+   ],
+   "rgbBoxes1000": [
+    {
+     "label": "ramp",
+     "xyxy": [
+      482,
+      422,
+      582,
+      522
+     ],
+     "verbalScore": 70
+    }
+   ],
+   "metricSteps": 0,
+   "metricInclines": 0,
+   "inclineSlopesDeg": [],
+   "metricPatches01": [],
+   "matchedSteps": 0,
+   "matchedInclines": 0,
+   "order": []
+  },
+  {
+   "t": 510.193,
+   "videoT": 510.188,
+   "device": "Lisa",
+   "rgbLabels": [],
+   "rgbBoxes1000": [],
+   "metricSteps": 0,
+   "metricInclines": 1,
+   "inclineSlopesDeg": [
+    4.57
+   ],
+   "metricPatches01": [
+    {
+     "label": "incline",
+     "xyxy": [
+      0.1797,
+      0.5589,
+      0.3724,
+      0.652
+     ]
+    }
+   ],
+   "matchedSteps": 0,
+   "matchedInclines": 0,
+   "order": []
+  },
+  {
+   "t": 512.192,
+   "videoT": 512.188,
+   "device": "Lisa",
+   "rgbLabels": [],
+   "rgbBoxes1000": [],
+   "metricSteps": 0,
+   "metricInclines": 1,
+   "inclineSlopesDeg": [
+    -4.22
+   ],
+   "metricPatches01": [
+    {
+     "label": "incline",
+     "xyxy": [
+      0.1031,
+      0.6203,
+      0.4646,
+      0.6855
+     ]
+    }
+   ],
+   "matchedSteps": 0,
+   "matchedInclines": 0,
+   "order": []
+  },
+  {
+   "t": 522.193,
+   "videoT": 522.192,
+   "device": "Lisa",
+   "rgbLabels": [],
+   "rgbBoxes1000": [],
+   "metricSteps": 0,
+   "metricInclines": 1,
+   "inclineSlopesDeg": [
+    -4.68
+   ],
+   "metricPatches01": [
+    {
+     "label": "incline",
+     "xyxy": [
+      0.0703,
+      0.5488,
+      0.3057,
+      0.5918
+     ]
+    }
+   ],
+   "matchedSteps": 0,
+   "matchedInclines": 0,
+   "order": []
+  },
+  {
+   "t": 528.207,
+   "videoT": 528.194,
+   "device": "Lisa",
+   "rgbLabels": [],
+   "rgbBoxes1000": [],
+   "metricSteps": 0,
+   "metricInclines": 1,
+   "inclineSlopesDeg": [
+    -3.78
+   ],
+   "metricPatches01": [
+    {
+     "label": "incline",
+     "xyxy": [
+      0.1693,
+      0.5879,
+      0.3411,
+      0.6504
+     ]
+    }
+   ],
+   "matchedSteps": 0,
+   "matchedInclines": 0,
+   "order": []
+  },
+  {
+   "t": 528.62,
+   "videoT": 528.662,
+   "device": "Zoe",
+   "rgbLabels": [],
+   "rgbBoxes1000": [],
+   "metricSteps": 0,
+   "metricInclines": 1,
+   "inclineSlopesDeg": [
+    -4.15
+   ],
+   "metricPatches01": [
+    {
+     "label": "incline",
+     "xyxy": [
+      0.6016,
+      0.4867,
+      0.8979,
+      0.607
+     ]
+    }
+   ],
+   "matchedSteps": 0,
+   "matchedInclines": 0,
+   "order": []
+  }
+ ],
+ "byDevice": {
+  "Zoe": {
+   "depthEpochs": 57,
+   "rgbTested": 16,
+   "rgbWithStairs": 2,
+   "rgbWithRamp": 0,
+   "metricTreads": 0,
+   "metricInclines": 1,
+   "matchedTreads": 0,
+   "matchedInclines": 0
+  },
+  "Lisa": {
+   "depthEpochs": 57,
+   "rgbTested": 20,
+   "rgbWithStairs": 1,
+   "rgbWithRamp": 2,
+   "metricTreads": 0,
+   "metricInclines": 7,
+   "matchedTreads": 0,
+   "matchedInclines": 0
+  }
+ },
+ "confirmedLocalPairEvents": [],
+ "localPairResult": "no confirmed parallel stair/ramp pair",
+ "nearestCrossDeviceIncline": {
+  "receiptDeltaS": 0.413,
+  "observations": [
+   {
+    "device": "Zoe",
+    "t": 528.62,
+    "slopeDeg": -4.15
+   },
+   {
+    "device": "Lisa",
+    "t": 528.207,
+    "slopeDeg": -3.78
+   }
+  ],
+  "registration": "independent device frames; physical identity of the two patches unverified"
+ },
+ "planInventory": {
+  "floor": "FL1",
+  "confirmedDoor": "S",
+  "radiusM": 20,
+  "allPageHatches": 80,
+  "insideModeledAreaHatches": 26,
+  "nearDoorHatchesPx": [
+   [
+    715,
+    315
+   ],
+   [
+    720,
+    342
+   ],
+   [
+    834,
+    420
+   ],
+   [
+    783,
+    323
+   ]
+  ],
+  "semanticClass": "unlabelled repeated drawing marks"
+ },
+ "floorPlanPairEncoded": false,
+ "mapAnchorEvents": [],
+ "signedLeadSeconds": null,
+ "limits": "Inclined patches alone do not establish a navigable ramp. Stairs and ramp in alternate views cannot be combined without a verified inter-device transform. The registered FL1 routing graph has walls and spines but no tagged stair/ramp pairs. Results are evaluated at recorded sensor epochs, not demonstrated live latencies.",
+ "existingJunctionOutputsAffected": false,
+ "sourceSha": {
+  "protocol.json": "e4fbbe3a9720dddc03157af01b662f804f81d19e78563f2f3b1174151a56ed93",
+  "depth_facilities.py": "0db854626713350b36ba055e20feca5fa102d32f82d7cc065dfbf2db0d3b7d69",
+  "rgb_recognition.py": "b533ee1135dfed777319c915e732b5a0141e3c2ae839c0a702b83d29db89132a",
+  "fusion.py": "561b2802347788c6a0444a587cf7710a12d3d7dd484d9410cf2853cac44b8de1"
+ }
+}

@@ -1,0 +1,489 @@
+{
+  "protocol": "Only one recorded stream thinned at a time by unique sensor timestamp, in received order. All possible starting phases. Other events and ARKit poses fixed. Same blind_entry rule and door registry. A match means agreement with the original rule's door, not surveyed door accuracy. Times on Arrival receipt clock.",
+  "runs": {
+    "11/27": {
+      "baselineDoor": "NE",
+      "baselineTime": 39.628,
+      "variants": [
+        {
+          "stream": "gps",
+          "stride": 2,
+          "outcomes": [
+            {
+              "phase": 0,
+              "retainedUnique": 32,
+              "medianIntervalS": 2.0,
+              "door": "NE",
+              "t": 39.628
+            },
+            {
+              "phase": 1,
+              "retainedUnique": 31,
+              "medianIntervalS": 2.0,
+              "door": "NE",
+              "t": 39.628
+            }
+          ]
+        },
+        {
+          "stream": "gps",
+          "stride": 4,
+          "outcomes": [
+            {
+              "phase": 0,
+              "retainedUnique": 16,
+              "medianIntervalS": 4.0,
+              "door": "NE",
+              "t": 39.628
+            },
+            {
+              "phase": 1,
+              "retainedUnique": 16,
+              "medianIntervalS": 4.0,
+              "door": "NE",
+              "t": 39.628
+            },
+            {
+              "phase": 2,
+              "retainedUnique": 16,
+              "medianIntervalS": 4.0,
+              "door": "NE",
+              "t": 39.628
+            },
+            {
+              "phase": 3,
+              "retainedUnique": 15,
+              "medianIntervalS": 4.0,
+              "door": "NE",
+              "t": 39.628
+            }
+          ]
+        },
+        {
+          "stream": "gps",
+          "stride": 8,
+          "outcomes": [
+            {
+              "phase": 0,
+              "retainedUnique": 8,
+              "medianIntervalS": 8.0,
+              "door": "NE",
+              "t": 39.628
+            },
+            {
+              "phase": 1,
+              "retainedUnique": 8,
+              "medianIntervalS": 8.0,
+              "door": "NE",
+              "t": 39.628
+            },
+            {
+              "phase": 2,
+              "retainedUnique": 8,
+              "medianIntervalS": 8.0,
+              "door": "NE",
+              "t": 39.628
+            },
+            {
+              "phase": 3,
+              "retainedUnique": 8,
+              "medianIntervalS": 8.0,
+              "door": null,
+              "t": null
+            },
+            {
+              "phase": 4,
+              "retainedUnique": 8,
+              "medianIntervalS": 8.0,
+              "door": null,
+              "t": null
+            },
+            {
+              "phase": 5,
+              "retainedUnique": 8,
+              "medianIntervalS": 8.0,
+              "door": null,
+              "t": null
+            },
+            {
+              "phase": 6,
+              "retainedUnique": 8,
+              "medianIntervalS": 8.0,
+              "door": null,
+              "t": null
+            },
+            {
+              "phase": 7,
+              "retainedUnique": 7,
+              "medianIntervalS": 8.0,
+              "door": "NE",
+              "t": 39.628
+            }
+          ]
+        },
+        {
+          "stream": "entry_video",
+          "stride": 2,
+          "outcomes": [
+            {
+              "phase": 0,
+              "retainedUnique": 48,
+              "medianIntervalS": 2.0,
+              "door": "NE",
+              "t": 39.628
+            },
+            {
+              "phase": 1,
+              "retainedUnique": 48,
+              "medianIntervalS": 2.0,
+              "door": "NE",
+              "t": 44.621
+            }
+          ]
+        },
+        {
+          "stream": "entry_video",
+          "stride": 4,
+          "outcomes": [
+            {
+              "phase": 0,
+              "retainedUnique": 24,
+              "medianIntervalS": 4.0,
+              "door": null,
+              "t": null
+            },
+            {
+              "phase": 1,
+              "retainedUnique": 24,
+              "medianIntervalS": 4.0,
+              "door": null,
+              "t": null
+            },
+            {
+              "phase": 2,
+              "retainedUnique": 24,
+              "medianIntervalS": 4.0,
+              "door": null,
+              "t": null
+            },
+            {
+              "phase": 3,
+              "retainedUnique": 24,
+              "medianIntervalS": 4.0,
+              "door": null,
+              "t": null
+            }
+          ]
+        },
+        {
+          "stream": "entry_video",
+          "stride": 8,
+          "outcomes": [
+            {
+              "phase": 0,
+              "retainedUnique": 12,
+              "medianIntervalS": 8.0,
+              "door": null,
+              "t": null
+            },
+            {
+              "phase": 1,
+              "retainedUnique": 12,
+              "medianIntervalS": 8.0,
+              "door": null,
+              "t": null
+            },
+            {
+              "phase": 2,
+              "retainedUnique": 12,
+              "medianIntervalS": 8.0,
+              "door": null,
+              "t": null
+            },
+            {
+              "phase": 3,
+              "retainedUnique": 12,
+              "medianIntervalS": 8.0,
+              "door": null,
+              "t": null
+            },
+            {
+              "phase": 4,
+              "retainedUnique": 12,
+              "medianIntervalS": 8.0,
+              "door": null,
+              "t": null
+            },
+            {
+              "phase": 5,
+              "retainedUnique": 12,
+              "medianIntervalS": 8.0,
+              "door": null,
+              "t": null
+            },
+            {
+              "phase": 6,
+              "retainedUnique": 12,
+              "medianIntervalS": 8.0,
+              "door": null,
+              "t": null
+            },
+            {
+              "phase": 7,
+              "retainedUnique": 12,
+              "medianIntervalS": 8.0,
+              "door": null,
+              "t": null
+            }
+          ]
+        }
+      ],
+      "sha256": {
+        "arrival.jsonl": "e41408121c96d18e98d5b529e605b3e9da0db560eaf86d3434958352c7240289",
+        "frames.jsonl": "d06574f81fdd8505809ffd334b1dfee755c0cfc1fd56151b806dff67d7529932"
+      }
+    },
+    "11/29": {
+      "baselineDoor": "S",
+      "baselineTime": 450.909,
+      "variants": [
+        {
+          "stream": "gps",
+          "stride": 2,
+          "outcomes": [
+            {
+              "phase": 0,
+              "retainedUnique": 244,
+              "medianIntervalS": 2.0,
+              "door": "S",
+              "t": 450.909
+            },
+            {
+              "phase": 1,
+              "retainedUnique": 243,
+              "medianIntervalS": 2.0,
+              "door": "S",
+              "t": 450.909
+            }
+          ]
+        },
+        {
+          "stream": "gps",
+          "stride": 4,
+          "outcomes": [
+            {
+              "phase": 0,
+              "retainedUnique": 122,
+              "medianIntervalS": 4.0,
+              "door": "S",
+              "t": 450.909
+            },
+            {
+              "phase": 1,
+              "retainedUnique": 122,
+              "medianIntervalS": 4.0,
+              "door": "S",
+              "t": 450.909
+            },
+            {
+              "phase": 2,
+              "retainedUnique": 122,
+              "medianIntervalS": 4.0,
+              "door": "S",
+              "t": 450.909
+            },
+            {
+              "phase": 3,
+              "retainedUnique": 121,
+              "medianIntervalS": 4.0,
+              "door": "S",
+              "t": 450.909
+            }
+          ]
+        },
+        {
+          "stream": "gps",
+          "stride": 8,
+          "outcomes": [
+            {
+              "phase": 0,
+              "retainedUnique": 61,
+              "medianIntervalS": 8.0,
+              "door": null,
+              "t": null
+            },
+            {
+              "phase": 1,
+              "retainedUnique": 61,
+              "medianIntervalS": 8.0,
+              "door": null,
+              "t": null
+            },
+            {
+              "phase": 2,
+              "retainedUnique": 61,
+              "medianIntervalS": 8.0,
+              "door": null,
+              "t": null
+            },
+            {
+              "phase": 3,
+              "retainedUnique": 61,
+              "medianIntervalS": 8.0,
+              "door": "S",
+              "t": 450.909
+            },
+            {
+              "phase": 4,
+              "retainedUnique": 61,
+              "medianIntervalS": 8.0,
+              "door": null,
+              "t": null
+            },
+            {
+              "phase": 5,
+              "retainedUnique": 61,
+              "medianIntervalS": 8.0,
+              "door": null,
+              "t": null
+            },
+            {
+              "phase": 6,
+              "retainedUnique": 61,
+              "medianIntervalS": 8.0,
+              "door": null,
+              "t": null
+            },
+            {
+              "phase": 7,
+              "retainedUnique": 60,
+              "medianIntervalS": 8.0,
+              "door": null,
+              "t": null
+            }
+          ]
+        },
+        {
+          "stream": "entry_video",
+          "stride": 2,
+          "outcomes": [
+            {
+              "phase": 0,
+              "retainedUnique": 156,
+              "medianIntervalS": 2.0,
+              "door": "S",
+              "t": 453.894
+            },
+            {
+              "phase": 1,
+              "retainedUnique": 156,
+              "medianIntervalS": 2.0,
+              "door": "S",
+              "t": 452.888
+            }
+          ]
+        },
+        {
+          "stream": "entry_video",
+          "stride": 4,
+          "outcomes": [
+            {
+              "phase": 0,
+              "retainedUnique": 78,
+              "medianIntervalS": 4.0,
+              "door": null,
+              "t": null
+            },
+            {
+              "phase": 1,
+              "retainedUnique": 78,
+              "medianIntervalS": 4.0,
+              "door": null,
+              "t": null
+            },
+            {
+              "phase": 2,
+              "retainedUnique": 78,
+              "medianIntervalS": 4.0,
+              "door": null,
+              "t": null
+            },
+            {
+              "phase": 3,
+              "retainedUnique": 78,
+              "medianIntervalS": 4.0,
+              "door": null,
+              "t": null
+            }
+          ]
+        },
+        {
+          "stream": "entry_video",
+          "stride": 8,
+          "outcomes": [
+            {
+              "phase": 0,
+              "retainedUnique": 39,
+              "medianIntervalS": 8.0,
+              "door": null,
+              "t": null
+            },
+            {
+              "phase": 1,
+              "retainedUnique": 39,
+              "medianIntervalS": 8.0,
+              "door": null,
+              "t": null
+            },
+            {
+              "phase": 2,
+              "retainedUnique": 39,
+              "medianIntervalS": 8.0,
+              "door": null,
+              "t": null
+            },
+            {
+              "phase": 3,
+              "retainedUnique": 39,
+              "medianIntervalS": 8.0,
+              "door": null,
+              "t": null
+            },
+            {
+              "phase": 4,
+              "retainedUnique": 39,
+              "medianIntervalS": 8.0,
+              "door": null,
+              "t": null
+            },
+            {
+              "phase": 5,
+              "retainedUnique": 39,
+              "medianIntervalS": 8.0,
+              "door": null,
+              "t": null
+            },
+            {
+              "phase": 6,
+              "retainedUnique": 39,
+              "medianIntervalS": 8.0,
+              "door": null,
+              "t": null
+            },
+            {
+              "phase": 7,
+              "retainedUnique": 39,
+              "medianIntervalS": 8.0,
+              "door": null,
+              "t": null
+            }
+          ]
+        }
+      ],
+      "sha256": {
+        "arrival.jsonl": "b86aa0a30dabe7fa96c1fc3804442ce1d490508b22ea0bcc29b35e7e44bd2d93",
+        "frames.jsonl": "94c2db27f2c36643d4a1ebc5a186584487e4b0a234be0a468e58b856308ff24f"
+      }
+    }
+  }
+}

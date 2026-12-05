@@ -1,0 +1,272 @@
+{
+  "coverage": {
+    "all": {
+      "windowS": [
+        0,
+        566.3089590839334
+      ],
+      "videoFrames": 33134,
+      "trackedFrames": {
+        "定位稳定": 33076,
+        "定位不可用": 1,
+        "定位受限 · initializing": 57
+      },
+      "depthKeyframes": 283,
+      "depthValidWithin5mFractionPerFrame": {
+        "n": 283,
+        "p10": 0.3879,
+        "median": 0.4434,
+        "p90": 0.8846
+      },
+      "depthHighConfidenceWithin5mFractionPerFrame": {
+        "n": 283,
+        "p10": 0.3169,
+        "median": 0.3965,
+        "p90": 0.762
+      },
+      "gpsAccuracyM": {
+        "n": 483,
+        "p10": 2.4645,
+        "median": 3.2964,
+        "p90": 8.9922
+      },
+      "compassAccuracyDeg": {
+        "n": 2498,
+        "p10": 10.0,
+        "median": 10.0,
+        "p90": 11.5137
+      },
+      "gpsAgeOnArrivalS": {
+        "n": 483,
+        "p10": 0.0762,
+        "median": 0.0828,
+        "p90": 0.0879
+      },
+      "maxVideoFrameIntervalS": 1.584,
+      "reportedWalkingSpeedMpsPerKeyframe": {
+        "n": 276,
+        "p10": 0.9952,
+        "median": 1.1287,
+        "p90": 1.2382
+      },
+      "jumpsAbove3mWithinQuarterSecond": [
+        {
+          "t": 0.0333,
+          "distanceM": 3.85,
+          "gapS": 0.0167,
+          "tracking": "定位不可用"
+        },
+        {
+          "t": 18.4239,
+          "distanceM": 10.36,
+          "gapS": 0.0167,
+          "tracking": "定位稳定"
+        },
+        {
+          "t": 151.0417,
+          "distanceM": 5.045,
+          "gapS": 0.0167,
+          "tracking": "定位稳定"
+        },
+        {
+          "t": 151.0751,
+          "distanceM": 5.088,
+          "gapS": 0.0167,
+          "tracking": "定位稳定"
+        },
+        {
+          "t": 151.1251,
+          "distanceM": 4.856,
+          "gapS": 0.0167,
+          "tracking": "定位稳定"
+        },
+        {
+          "t": 151.1751,
+          "distanceM": 4.421,
+          "gapS": 0.0333,
+          "tracking": "定位稳定"
+        },
+        {
+          "t": 151.3585,
+          "distanceM": 7.636,
+          "gapS": 0.1667,
+          "tracking": "定位稳定"
+        },
+        {
+          "t": 151.5253,
+          "distanceM": 3.227,
+          "gapS": 0.1501,
+          "tracking": "定位稳定"
+        }
+      ],
+      "countJumps": 8
+    },
+    "exterior": {
+      "windowS": [
+        0,
+        448.25
+      ],
+      "videoFrames": 26226,
+      "trackedFrames": {
+        "定位稳定": 26168,
+        "定位不可用": 1,
+        "定位受限 · initializing": 57
+      },
+      "depthKeyframes": 224,
+      "depthValidWithin5mFractionPerFrame": {
+        "n": 224,
+        "p10": 0.382,
+        "median": 0.432,
+        "p90": 0.5162
+      },
+      "depthHighConfidenceWithin5mFractionPerFrame": {
+        "n": 224,
+        "p10": 0.3093,
+        "median": 0.3889,
+        "p90": 0.4378
+      },
+      "gpsAccuracyM": {
+        "n": 445,
+        "p10": 2.4596,
+        "median": 3.1845,
+        "p90": 5.504
+      },
+      "compassAccuracyDeg": {
+        "n": 1609,
+        "p10": 10.0,
+        "median": 10.0,
+        "p90": 10.0
+      },
+      "gpsAgeOnArrivalS": {
+        "n": 445,
+        "p10": 0.0775,
+        "median": 0.083,
+        "p90": 0.0879
+      },
+      "maxVideoFrameIntervalS": 0.584,
+      "reportedWalkingSpeedMpsPerKeyframe": {
+        "n": 219,
+        "p10": 1.0686,
+        "median": 1.153,
+        "p90": 1.2609
+      },
+      "jumpsAbove3mWithinQuarterSecond": [
+        {
+          "t": 0.0333,
+          "distanceM": 3.85,
+          "gapS": 0.0167,
+          "tracking": "定位不可用"
+        },
+        {
+          "t": 18.4239,
+          "distanceM": 10.36,
+          "gapS": 0.0167,
+          "tracking": "定位稳定"
+        },
+        {
+          "t": 151.0417,
+          "distanceM": 5.045,
+          "gapS": 0.0167,
+          "tracking": "定位稳定"
+        },
+        {
+          "t": 151.0751,
+          "distanceM": 5.088,
+          "gapS": 0.0167,
+          "tracking": "定位稳定"
+        },
+        {
+          "t": 151.1251,
+          "distanceM": 4.856,
+          "gapS": 0.0167,
+          "tracking": "定位稳定"
+        },
+        {
+          "t": 151.1751,
+          "distanceM": 4.421,
+          "gapS": 0.0333,
+          "tracking": "定位稳定"
+        },
+        {
+          "t": 151.3585,
+          "distanceM": 7.636,
+          "gapS": 0.1667,
+          "tracking": "定位稳定"
+        },
+        {
+          "t": 151.5253,
+          "distanceM": 3.227,
+          "gapS": 0.1501,
+          "tracking": "定位稳定"
+        }
+      ],
+      "countJumps": 8
+    },
+    "lobby": {
+      "windowS": [
+        454.75,
+        566.3089590839334
+      ],
+      "videoFrames": 6518,
+      "trackedFrames": {
+        "定位稳定": 6518
+      },
+      "depthKeyframes": 55,
+      "depthValidWithin5mFractionPerFrame": {
+        "n": 55,
+        "p10": 0.559,
+        "median": 0.8802,
+        "p90": 0.9765
+      },
+      "depthHighConfidenceWithin5mFractionPerFrame": {
+        "n": 55,
+        "p10": 0.3756,
+        "median": 0.7818,
+        "p90": 0.8902
+      },
+      "gpsAccuracyM": {
+        "n": 31,
+        "p10": 9.1236,
+        "median": 22.0541,
+        "p90": 35.1657
+      },
+      "compassAccuracyDeg": {
+        "n": 829,
+        "p10": 10.0,
+        "median": 10.0,
+        "p90": 13.7219
+      },
+      "gpsAgeOnArrivalS": {
+        "n": 31,
+        "p10": 0.0095,
+        "median": 0.0432,
+        "p90": 0.2736
+      },
+      "maxVideoFrameIntervalS": 1.584,
+      "reportedWalkingSpeedMpsPerKeyframe": {
+        "n": 53,
+        "p10": 0.9796,
+        "median": 1.0458,
+        "p90": 1.0867
+      },
+      "jumpsAbove3mWithinQuarterSecond": [],
+      "countJumps": 0
+    }
+  },
+  "durationS": 566.3079590839334,
+  "frameSize": [
+    1920,
+    1440
+  ],
+  "videoFramesWritten": 33134,
+  "videoFramesDropped": 207,
+  "gpsRecordsInFile": 487,
+  "compassRecordsInFile": 2499,
+  "walkMetersReported": 624.0396196693182,
+  "walkSecondsReported": 551.8693558751838,
+  "depthLayout": "256×192 Float32 meters, confidence UInt8",
+  "azimuthSource": "Core Location true-heading samples plus camera world transforms. No standalone high-rate accelerometer or gyroscope trace in this device export.",
+  "barometerPresent": false,
+  "timing": "Groups use available GPS update time relative to first video frame capturedAt. One initial GPS sample arrived 0.0006 s before frame zero and is omitted from windows. Totals in file include that sample.",
+  "referenceHash": "0a8393eb74026a650ed7505c6819892e914ba3ed93a6765b9f2f0b3133b87aac"
+}

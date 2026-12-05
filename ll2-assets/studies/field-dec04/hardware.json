@@ -1,0 +1,3577 @@
+{
+  "2026-11-27": {
+    "frames": [
+      55,
+      55
+    ],
+    "pairs": 55,
+    "medianPairSkewSec": 0.158,
+    "maxPairSkewSec": 0.175,
+    "depthQuality": [
+      {
+        "minHighFraction": 0.05,
+        "zoeAlone": 55,
+        "lisaAlone": 55,
+        "both": 55,
+        "zoeOnly": 0,
+        "lisaOnly": 0,
+        "either": 55
+      },
+      {
+        "minHighFraction": 0.1,
+        "zoeAlone": 55,
+        "lisaAlone": 53,
+        "both": 53,
+        "zoeOnly": 2,
+        "lisaOnly": 0,
+        "either": 55
+      },
+      {
+        "minHighFraction": 0.2,
+        "zoeAlone": 54,
+        "lisaAlone": 49,
+        "both": 48,
+        "zoeOnly": 6,
+        "lisaOnly": 1,
+        "either": 55
+      }
+    ],
+    "straightGapDeg": 50.5,
+    "straightGapSamples": 44,
+    "phone": {
+      "Zoe": {
+        "yaw": -31.4,
+        "pitch": -3.4,
+        "speed": 0.836,
+        "validSeconds": 107.04
+      },
+      "Lisa": {
+        "yaw": 19.0,
+        "pitch": -6.8,
+        "speed": 0.848,
+        "validSeconds": 108.04
+      }
+    }
+  },
+  "2026-11-29": {
+    "frames": [
+      283,
+      283
+    ],
+    "pairs": 173,
+    "medianPairSkewSec": 0.134,
+    "maxPairSkewSec": 0.154,
+    "depthQuality": [
+      {
+        "minHighFraction": 0.05,
+        "zoeAlone": 173,
+        "lisaAlone": 173,
+        "both": 173,
+        "zoeOnly": 0,
+        "lisaOnly": 0,
+        "either": 173
+      },
+      {
+        "minHighFraction": 0.1,
+        "zoeAlone": 173,
+        "lisaAlone": 173,
+        "both": 173,
+        "zoeOnly": 0,
+        "lisaOnly": 0,
+        "either": 173
+      },
+      {
+        "minHighFraction": 0.2,
+        "zoeAlone": 173,
+        "lisaAlone": 173,
+        "both": 173,
+        "zoeOnly": 0,
+        "lisaOnly": 0,
+        "either": 173
+      }
+    ],
+    "angularSupport": {
+      "straightPairs": 149,
+      "mean": {
+        "zoeDeg": 1.3,
+        "lisaDeg": 5.0,
+        "eitherDeg": 6.3,
+        "lisaAddedDeg": 5.0,
+        "zoeAddedDeg": 1.3
+      },
+      "median": {
+        "zoeDeg": 0,
+        "lisaDeg": 0,
+        "eitherDeg": 0,
+        "lisaAddedDeg": 0,
+        "zoeAddedDeg": 0
+      },
+      "withAdditionalLisaBins": 46,
+      "withAdditionalZoeBins": 18,
+      "perPair": [
+        {
+          "t": 4.0,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 6.0,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 8.0,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 10.0,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 12.0,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 14.01,
+          "zoeDeg": 10,
+          "lisaDeg": 5,
+          "eitherDeg": 15,
+          "lisaAddedDeg": 5,
+          "zoeAddedDeg": 10
+        },
+        {
+          "t": 16.01,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 20.01,
+          "zoeDeg": 10,
+          "lisaDeg": 10,
+          "eitherDeg": 20,
+          "lisaAddedDeg": 10,
+          "zoeAddedDeg": 10
+        },
+        {
+          "t": 22.01,
+          "zoeDeg": 5,
+          "lisaDeg": 0,
+          "eitherDeg": 5,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 5
+        },
+        {
+          "t": 24.01,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 26.01,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 28.01,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 30.01,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 32.01,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 34.01,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 36.01,
+          "zoeDeg": 0,
+          "lisaDeg": 5,
+          "eitherDeg": 5,
+          "lisaAddedDeg": 5,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 38.01,
+          "zoeDeg": 10,
+          "lisaDeg": 5,
+          "eitherDeg": 15,
+          "lisaAddedDeg": 5,
+          "zoeAddedDeg": 10
+        },
+        {
+          "t": 40.02,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 42.02,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 44.02,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 46.02,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 48.02,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 50.02,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 52.02,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 54.02,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 56.02,
+          "zoeDeg": 0,
+          "lisaDeg": 5,
+          "eitherDeg": 5,
+          "lisaAddedDeg": 5,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 58.02,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 60.02,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 62.02,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 64.02,
+          "zoeDeg": 0,
+          "lisaDeg": 5,
+          "eitherDeg": 5,
+          "lisaAddedDeg": 5,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 66.03,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 68.03,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 76.03,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 80.03,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 82.03,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 84.03,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 92.04,
+          "zoeDeg": 0,
+          "lisaDeg": 5,
+          "eitherDeg": 5,
+          "lisaAddedDeg": 5,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 96.04,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 98.04,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 100.04,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 102.04,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 104.04,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 106.04,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 108.04,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 110.04,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 112.04,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 114.04,
+          "zoeDeg": 0,
+          "lisaDeg": 10,
+          "eitherDeg": 10,
+          "lisaAddedDeg": 10,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 116.04,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 118.05,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 120.05,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 122.05,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 124.05,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 126.05,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 128.05,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 130.05,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 132.05,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 134.05,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 136.05,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 138.05,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 148.06,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 156.24,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 158.24,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 160.25,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 162.25,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 164.25,
+          "zoeDeg": 0,
+          "lisaDeg": 15,
+          "eitherDeg": 15,
+          "lisaAddedDeg": 15,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 166.25,
+          "zoeDeg": 0,
+          "lisaDeg": 10,
+          "eitherDeg": 10,
+          "lisaAddedDeg": 10,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 168.25,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 170.25,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 172.25,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 174.25,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 176.25,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 178.25,
+          "zoeDeg": 0,
+          "lisaDeg": 15,
+          "eitherDeg": 15,
+          "lisaAddedDeg": 15,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 180.25,
+          "zoeDeg": 5,
+          "lisaDeg": 0,
+          "eitherDeg": 5,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 5
+        },
+        {
+          "t": 182.25,
+          "zoeDeg": 10,
+          "lisaDeg": 0,
+          "eitherDeg": 10,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 10
+        },
+        {
+          "t": 184.25,
+          "zoeDeg": 0,
+          "lisaDeg": 15,
+          "eitherDeg": 15,
+          "lisaAddedDeg": 15,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 186.25,
+          "zoeDeg": 0,
+          "lisaDeg": 5,
+          "eitherDeg": 5,
+          "lisaAddedDeg": 5,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 188.26,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 190.26,
+          "zoeDeg": 0,
+          "lisaDeg": 15,
+          "eitherDeg": 15,
+          "lisaAddedDeg": 15,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 192.26,
+          "zoeDeg": 0,
+          "lisaDeg": 10,
+          "eitherDeg": 10,
+          "lisaAddedDeg": 10,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 194.26,
+          "zoeDeg": 0,
+          "lisaDeg": 25,
+          "eitherDeg": 25,
+          "lisaAddedDeg": 25,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 196.26,
+          "zoeDeg": 0,
+          "lisaDeg": 25,
+          "eitherDeg": 25,
+          "lisaAddedDeg": 25,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 198.26,
+          "zoeDeg": 0,
+          "lisaDeg": 30,
+          "eitherDeg": 30,
+          "lisaAddedDeg": 30,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 200.26,
+          "zoeDeg": 0,
+          "lisaDeg": 25,
+          "eitherDeg": 25,
+          "lisaAddedDeg": 25,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 202.26,
+          "zoeDeg": 0,
+          "lisaDeg": 30,
+          "eitherDeg": 30,
+          "lisaAddedDeg": 30,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 204.26,
+          "zoeDeg": 0,
+          "lisaDeg": 25,
+          "eitherDeg": 25,
+          "lisaAddedDeg": 25,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 206.26,
+          "zoeDeg": 0,
+          "lisaDeg": 25,
+          "eitherDeg": 25,
+          "lisaAddedDeg": 25,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 208.26,
+          "zoeDeg": 0,
+          "lisaDeg": 30,
+          "eitherDeg": 30,
+          "lisaAddedDeg": 30,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 210.26,
+          "zoeDeg": 0,
+          "lisaDeg": 25,
+          "eitherDeg": 25,
+          "lisaAddedDeg": 25,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 212.26,
+          "zoeDeg": 0,
+          "lisaDeg": 25,
+          "eitherDeg": 25,
+          "lisaAddedDeg": 25,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 214.27,
+          "zoeDeg": 0,
+          "lisaDeg": 30,
+          "eitherDeg": 30,
+          "lisaAddedDeg": 30,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 216.27,
+          "zoeDeg": 0,
+          "lisaDeg": 20,
+          "eitherDeg": 20,
+          "lisaAddedDeg": 20,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 218.27,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 220.27,
+          "zoeDeg": 0,
+          "lisaDeg": 10,
+          "eitherDeg": 10,
+          "lisaAddedDeg": 10,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 222.27,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 224.27,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 226.27,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 228.27,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 230.27,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 232.27,
+          "zoeDeg": 0,
+          "lisaDeg": 20,
+          "eitherDeg": 20,
+          "lisaAddedDeg": 20,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 240.28,
+          "zoeDeg": 0,
+          "lisaDeg": 25,
+          "eitherDeg": 25,
+          "lisaAddedDeg": 25,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 242.28,
+          "zoeDeg": 0,
+          "lisaDeg": 25,
+          "eitherDeg": 25,
+          "lisaAddedDeg": 25,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 244.28,
+          "zoeDeg": 0,
+          "lisaDeg": 20,
+          "eitherDeg": 20,
+          "lisaAddedDeg": 20,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 246.28,
+          "zoeDeg": 0,
+          "lisaDeg": 5,
+          "eitherDeg": 5,
+          "lisaAddedDeg": 5,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 248.28,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 250.28,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 252.28,
+          "zoeDeg": 0,
+          "lisaDeg": 20,
+          "eitherDeg": 20,
+          "lisaAddedDeg": 20,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 254.28,
+          "zoeDeg": 10,
+          "lisaDeg": 10,
+          "eitherDeg": 20,
+          "lisaAddedDeg": 10,
+          "zoeAddedDeg": 10
+        },
+        {
+          "t": 256.28,
+          "zoeDeg": 0,
+          "lisaDeg": 30,
+          "eitherDeg": 30,
+          "lisaAddedDeg": 30,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 258.28,
+          "zoeDeg": 0,
+          "lisaDeg": 30,
+          "eitherDeg": 30,
+          "lisaAddedDeg": 30,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 260.28,
+          "zoeDeg": 0,
+          "lisaDeg": 35,
+          "eitherDeg": 35,
+          "lisaAddedDeg": 35,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 262.28,
+          "zoeDeg": 0,
+          "lisaDeg": 20,
+          "eitherDeg": 20,
+          "lisaAddedDeg": 20,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 264.28,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 266.28,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 268.29,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 270.29,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 272.29,
+          "zoeDeg": 0,
+          "lisaDeg": 10,
+          "eitherDeg": 10,
+          "lisaAddedDeg": 10,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 274.29,
+          "zoeDeg": 5,
+          "lisaDeg": 0,
+          "eitherDeg": 5,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 5
+        },
+        {
+          "t": 276.29,
+          "zoeDeg": 10,
+          "lisaDeg": 5,
+          "eitherDeg": 15,
+          "lisaAddedDeg": 5,
+          "zoeAddedDeg": 10
+        },
+        {
+          "t": 278.29,
+          "zoeDeg": 15,
+          "lisaDeg": 0,
+          "eitherDeg": 15,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 15
+        },
+        {
+          "t": 280.29,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 282.29,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 284.29,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 286.29,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 288.29,
+          "zoeDeg": 0,
+          "lisaDeg": 5,
+          "eitherDeg": 5,
+          "lisaAddedDeg": 5,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 290.29,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 292.29,
+          "zoeDeg": 5,
+          "lisaDeg": 0,
+          "eitherDeg": 5,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 5
+        },
+        {
+          "t": 294.3,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 296.3,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 298.3,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 300.3,
+          "zoeDeg": 20,
+          "lisaDeg": 0,
+          "eitherDeg": 20,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 20
+        },
+        {
+          "t": 302.3,
+          "zoeDeg": 35,
+          "lisaDeg": 0,
+          "eitherDeg": 35,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 35
+        },
+        {
+          "t": 304.3,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 306.3,
+          "zoeDeg": 10,
+          "lisaDeg": 0,
+          "eitherDeg": 10,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 10
+        },
+        {
+          "t": 308.3,
+          "zoeDeg": 0,
+          "lisaDeg": 5,
+          "eitherDeg": 5,
+          "lisaAddedDeg": 5,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 310.3,
+          "zoeDeg": 0,
+          "lisaDeg": 10,
+          "eitherDeg": 10,
+          "lisaAddedDeg": 10,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 312.3,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 314.3,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 316.3,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 318.3,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 320.31,
+          "zoeDeg": 5,
+          "lisaDeg": 0,
+          "eitherDeg": 5,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 5
+        },
+        {
+          "t": 322.31,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 324.31,
+          "zoeDeg": 10,
+          "lisaDeg": 0,
+          "eitherDeg": 10,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 10
+        },
+        {
+          "t": 326.31,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 328.31,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 330.31,
+          "zoeDeg": 5,
+          "lisaDeg": 0,
+          "eitherDeg": 5,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 5
+        },
+        {
+          "t": 332.31,
+          "zoeDeg": 10,
+          "lisaDeg": 0,
+          "eitherDeg": 10,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 10
+        },
+        {
+          "t": 340.31,
+          "zoeDeg": 0,
+          "lisaDeg": 0,
+          "eitherDeg": 0,
+          "lisaAddedDeg": 0,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 342.31,
+          "zoeDeg": 0,
+          "lisaDeg": 10,
+          "eitherDeg": 10,
+          "lisaAddedDeg": 10,
+          "zoeAddedDeg": 0
+        },
+        {
+          "t": 346.31,
+          "zoeDeg": 0,
+          "lisaDeg": 5,
+          "eitherDeg": 5,
+          "lisaAddedDeg": 5,
+          "zoeAddedDeg": 0
+        }
+      ]
+    },
+    "halfSecondWindow": {
+      "pairs": 280,
+      "quality": [
+        {
+          "minHighFraction": 0.05,
+          "zoeAlone": 280,
+          "lisaAlone": 279,
+          "both": 279,
+          "zoeOnly": 1,
+          "lisaOnly": 0,
+          "either": 280
+        },
+        {
+          "minHighFraction": 0.1,
+          "zoeAlone": 280,
+          "lisaAlone": 279,
+          "both": 279,
+          "zoeOnly": 1,
+          "lisaOnly": 0,
+          "either": 280
+        },
+        {
+          "minHighFraction": 0.2,
+          "zoeAlone": 279,
+          "lisaAlone": 278,
+          "both": 277,
+          "zoeOnly": 2,
+          "lisaOnly": 1,
+          "either": 280
+        }
+      ],
+      "angularSupport": {
+        "straightPairs": 226,
+        "mean": {
+          "zoeDeg": 6.0,
+          "lisaDeg": 5.6,
+          "eitherDeg": 11.5,
+          "lisaAddedDeg": 5.5,
+          "zoeAddedDeg": 5.9
+        },
+        "median": {
+          "zoeDeg": 0.0,
+          "lisaDeg": 0.0,
+          "eitherDeg": 0.0,
+          "lisaAddedDeg": 0.0,
+          "zoeAddedDeg": 0.0
+        },
+        "withAdditionalLisaBins": 72,
+        "withAdditionalZoeBins": 50,
+        "perPair": [
+          {
+            "t": 4.0,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 6.0,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 8.0,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 10.0,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 12.0,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 14.01,
+            "zoeDeg": 10,
+            "lisaDeg": 5,
+            "eitherDeg": 15,
+            "lisaAddedDeg": 5,
+            "zoeAddedDeg": 10
+          },
+          {
+            "t": 16.01,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 20.01,
+            "zoeDeg": 10,
+            "lisaDeg": 10,
+            "eitherDeg": 20,
+            "lisaAddedDeg": 10,
+            "zoeAddedDeg": 10
+          },
+          {
+            "t": 22.01,
+            "zoeDeg": 5,
+            "lisaDeg": 0,
+            "eitherDeg": 5,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 5
+          },
+          {
+            "t": 24.01,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 26.01,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 28.01,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 30.01,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 32.01,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 34.01,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 36.01,
+            "zoeDeg": 0,
+            "lisaDeg": 5,
+            "eitherDeg": 5,
+            "lisaAddedDeg": 5,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 38.01,
+            "zoeDeg": 10,
+            "lisaDeg": 5,
+            "eitherDeg": 15,
+            "lisaAddedDeg": 5,
+            "zoeAddedDeg": 10
+          },
+          {
+            "t": 40.02,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 42.02,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 44.02,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 46.02,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 48.02,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 50.02,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 52.02,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 54.02,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 56.02,
+            "zoeDeg": 0,
+            "lisaDeg": 5,
+            "eitherDeg": 5,
+            "lisaAddedDeg": 5,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 58.02,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 60.02,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 62.02,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 64.02,
+            "zoeDeg": 0,
+            "lisaDeg": 5,
+            "eitherDeg": 5,
+            "lisaAddedDeg": 5,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 66.03,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 68.03,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 76.03,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 80.03,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 82.03,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 84.03,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 92.04,
+            "zoeDeg": 0,
+            "lisaDeg": 5,
+            "eitherDeg": 5,
+            "lisaAddedDeg": 5,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 96.04,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 98.04,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 100.04,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 102.04,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 104.04,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 106.04,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 108.04,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 110.04,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 112.04,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 114.04,
+            "zoeDeg": 0,
+            "lisaDeg": 10,
+            "eitherDeg": 10,
+            "lisaAddedDeg": 10,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 116.04,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 118.05,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 120.05,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 122.05,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 124.05,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 126.05,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 128.05,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 130.05,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 132.05,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 134.05,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 136.05,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 138.05,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 148.06,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 156.24,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 158.24,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 160.25,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 162.25,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 164.25,
+            "zoeDeg": 0,
+            "lisaDeg": 15,
+            "eitherDeg": 15,
+            "lisaAddedDeg": 15,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 166.25,
+            "zoeDeg": 0,
+            "lisaDeg": 10,
+            "eitherDeg": 10,
+            "lisaAddedDeg": 10,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 168.25,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 170.25,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 172.25,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 174.25,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 176.25,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 178.25,
+            "zoeDeg": 0,
+            "lisaDeg": 15,
+            "eitherDeg": 15,
+            "lisaAddedDeg": 15,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 180.25,
+            "zoeDeg": 5,
+            "lisaDeg": 0,
+            "eitherDeg": 5,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 5
+          },
+          {
+            "t": 182.25,
+            "zoeDeg": 10,
+            "lisaDeg": 0,
+            "eitherDeg": 10,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 10
+          },
+          {
+            "t": 184.25,
+            "zoeDeg": 0,
+            "lisaDeg": 15,
+            "eitherDeg": 15,
+            "lisaAddedDeg": 15,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 186.25,
+            "zoeDeg": 0,
+            "lisaDeg": 5,
+            "eitherDeg": 5,
+            "lisaAddedDeg": 5,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 188.26,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 190.26,
+            "zoeDeg": 0,
+            "lisaDeg": 15,
+            "eitherDeg": 15,
+            "lisaAddedDeg": 15,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 192.26,
+            "zoeDeg": 0,
+            "lisaDeg": 10,
+            "eitherDeg": 10,
+            "lisaAddedDeg": 10,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 194.26,
+            "zoeDeg": 0,
+            "lisaDeg": 25,
+            "eitherDeg": 25,
+            "lisaAddedDeg": 25,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 196.26,
+            "zoeDeg": 0,
+            "lisaDeg": 25,
+            "eitherDeg": 25,
+            "lisaAddedDeg": 25,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 198.26,
+            "zoeDeg": 0,
+            "lisaDeg": 30,
+            "eitherDeg": 30,
+            "lisaAddedDeg": 30,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 200.26,
+            "zoeDeg": 0,
+            "lisaDeg": 25,
+            "eitherDeg": 25,
+            "lisaAddedDeg": 25,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 202.26,
+            "zoeDeg": 0,
+            "lisaDeg": 30,
+            "eitherDeg": 30,
+            "lisaAddedDeg": 30,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 204.26,
+            "zoeDeg": 0,
+            "lisaDeg": 25,
+            "eitherDeg": 25,
+            "lisaAddedDeg": 25,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 206.26,
+            "zoeDeg": 0,
+            "lisaDeg": 25,
+            "eitherDeg": 25,
+            "lisaAddedDeg": 25,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 208.26,
+            "zoeDeg": 0,
+            "lisaDeg": 30,
+            "eitherDeg": 30,
+            "lisaAddedDeg": 30,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 210.26,
+            "zoeDeg": 0,
+            "lisaDeg": 25,
+            "eitherDeg": 25,
+            "lisaAddedDeg": 25,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 212.26,
+            "zoeDeg": 0,
+            "lisaDeg": 25,
+            "eitherDeg": 25,
+            "lisaAddedDeg": 25,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 214.27,
+            "zoeDeg": 0,
+            "lisaDeg": 30,
+            "eitherDeg": 30,
+            "lisaAddedDeg": 30,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 216.27,
+            "zoeDeg": 0,
+            "lisaDeg": 20,
+            "eitherDeg": 20,
+            "lisaAddedDeg": 20,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 218.27,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 220.27,
+            "zoeDeg": 0,
+            "lisaDeg": 10,
+            "eitherDeg": 10,
+            "lisaAddedDeg": 10,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 222.27,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 224.27,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 226.27,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 228.27,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 230.27,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 232.27,
+            "zoeDeg": 0,
+            "lisaDeg": 20,
+            "eitherDeg": 20,
+            "lisaAddedDeg": 20,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 240.28,
+            "zoeDeg": 0,
+            "lisaDeg": 25,
+            "eitherDeg": 25,
+            "lisaAddedDeg": 25,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 242.28,
+            "zoeDeg": 0,
+            "lisaDeg": 25,
+            "eitherDeg": 25,
+            "lisaAddedDeg": 25,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 244.28,
+            "zoeDeg": 0,
+            "lisaDeg": 20,
+            "eitherDeg": 20,
+            "lisaAddedDeg": 20,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 246.28,
+            "zoeDeg": 0,
+            "lisaDeg": 5,
+            "eitherDeg": 5,
+            "lisaAddedDeg": 5,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 248.28,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 250.28,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 252.28,
+            "zoeDeg": 0,
+            "lisaDeg": 20,
+            "eitherDeg": 20,
+            "lisaAddedDeg": 20,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 254.28,
+            "zoeDeg": 10,
+            "lisaDeg": 10,
+            "eitherDeg": 20,
+            "lisaAddedDeg": 10,
+            "zoeAddedDeg": 10
+          },
+          {
+            "t": 256.28,
+            "zoeDeg": 0,
+            "lisaDeg": 30,
+            "eitherDeg": 30,
+            "lisaAddedDeg": 30,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 258.28,
+            "zoeDeg": 0,
+            "lisaDeg": 30,
+            "eitherDeg": 30,
+            "lisaAddedDeg": 30,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 260.28,
+            "zoeDeg": 0,
+            "lisaDeg": 35,
+            "eitherDeg": 35,
+            "lisaAddedDeg": 35,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 262.28,
+            "zoeDeg": 0,
+            "lisaDeg": 20,
+            "eitherDeg": 20,
+            "lisaAddedDeg": 20,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 264.28,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 266.28,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 268.29,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 270.29,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 272.29,
+            "zoeDeg": 0,
+            "lisaDeg": 10,
+            "eitherDeg": 10,
+            "lisaAddedDeg": 10,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 274.29,
+            "zoeDeg": 5,
+            "lisaDeg": 0,
+            "eitherDeg": 5,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 5
+          },
+          {
+            "t": 276.29,
+            "zoeDeg": 10,
+            "lisaDeg": 5,
+            "eitherDeg": 15,
+            "lisaAddedDeg": 5,
+            "zoeAddedDeg": 10
+          },
+          {
+            "t": 278.29,
+            "zoeDeg": 15,
+            "lisaDeg": 0,
+            "eitherDeg": 15,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 15
+          },
+          {
+            "t": 280.29,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 282.29,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 284.29,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 286.29,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 288.29,
+            "zoeDeg": 0,
+            "lisaDeg": 5,
+            "eitherDeg": 5,
+            "lisaAddedDeg": 5,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 290.29,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 292.29,
+            "zoeDeg": 5,
+            "lisaDeg": 0,
+            "eitherDeg": 5,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 5
+          },
+          {
+            "t": 294.3,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 296.3,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 298.3,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 300.3,
+            "zoeDeg": 20,
+            "lisaDeg": 0,
+            "eitherDeg": 20,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 20
+          },
+          {
+            "t": 302.3,
+            "zoeDeg": 35,
+            "lisaDeg": 0,
+            "eitherDeg": 35,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 35
+          },
+          {
+            "t": 304.3,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 306.3,
+            "zoeDeg": 10,
+            "lisaDeg": 0,
+            "eitherDeg": 10,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 10
+          },
+          {
+            "t": 308.3,
+            "zoeDeg": 0,
+            "lisaDeg": 5,
+            "eitherDeg": 5,
+            "lisaAddedDeg": 5,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 310.3,
+            "zoeDeg": 0,
+            "lisaDeg": 10,
+            "eitherDeg": 10,
+            "lisaAddedDeg": 10,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 312.3,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 314.3,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 316.3,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 318.3,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 320.31,
+            "zoeDeg": 5,
+            "lisaDeg": 0,
+            "eitherDeg": 5,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 5
+          },
+          {
+            "t": 322.31,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 324.31,
+            "zoeDeg": 10,
+            "lisaDeg": 0,
+            "eitherDeg": 10,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 10
+          },
+          {
+            "t": 326.31,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 328.31,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 330.31,
+            "zoeDeg": 5,
+            "lisaDeg": 0,
+            "eitherDeg": 5,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 5
+          },
+          {
+            "t": 332.31,
+            "zoeDeg": 10,
+            "lisaDeg": 0,
+            "eitherDeg": 10,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 10
+          },
+          {
+            "t": 340.31,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 342.31,
+            "zoeDeg": 0,
+            "lisaDeg": 10,
+            "eitherDeg": 10,
+            "lisaAddedDeg": 10,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 346.31,
+            "zoeDeg": 0,
+            "lisaDeg": 5,
+            "eitherDeg": 5,
+            "lisaAddedDeg": 5,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 352.6,
+            "zoeDeg": 0,
+            "lisaDeg": 10,
+            "eitherDeg": 10,
+            "lisaAddedDeg": 10,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 354.6,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 358.6,
+            "zoeDeg": 0,
+            "lisaDeg": 15,
+            "eitherDeg": 15,
+            "lisaAddedDeg": 15,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 362.6,
+            "zoeDeg": 0,
+            "lisaDeg": 5,
+            "eitherDeg": 5,
+            "lisaAddedDeg": 5,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 364.6,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 366.61,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 368.61,
+            "zoeDeg": 0,
+            "lisaDeg": 5,
+            "eitherDeg": 5,
+            "lisaAddedDeg": 5,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 370.61,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 374.61,
+            "zoeDeg": 0,
+            "lisaDeg": 25,
+            "eitherDeg": 25,
+            "lisaAddedDeg": 25,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 376.61,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 378.61,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 380.61,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 382.61,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 384.61,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 386.61,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 388.61,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 390.61,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 392.62,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 394.62,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 396.62,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 398.62,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 400.62,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 404.62,
+            "zoeDeg": 0,
+            "lisaDeg": 5,
+            "eitherDeg": 5,
+            "lisaAddedDeg": 5,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 406.62,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 408.62,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 410.62,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 412.62,
+            "zoeDeg": 5,
+            "lisaDeg": 0,
+            "eitherDeg": 5,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 5
+          },
+          {
+            "t": 414.62,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 416.62,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 418.62,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 420.62,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 422.63,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 424.63,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 426.63,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 428.63,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 430.63,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 432.63,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 434.63,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 436.63,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 438.63,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 440.63,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 442.63,
+            "zoeDeg": 20,
+            "lisaDeg": 0,
+            "eitherDeg": 20,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 20
+          },
+          {
+            "t": 444.63,
+            "zoeDeg": 35,
+            "lisaDeg": 20,
+            "eitherDeg": 55,
+            "lisaAddedDeg": 20,
+            "zoeAddedDeg": 35
+          },
+          {
+            "t": 446.63,
+            "zoeDeg": 35,
+            "lisaDeg": 35,
+            "eitherDeg": 70,
+            "lisaAddedDeg": 35,
+            "zoeAddedDeg": 35
+          },
+          {
+            "t": 450.64,
+            "zoeDeg": 35,
+            "lisaDeg": 0,
+            "eitherDeg": 35,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 35
+          },
+          {
+            "t": 456.64,
+            "zoeDeg": 50,
+            "lisaDeg": 0,
+            "eitherDeg": 50,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 50
+          },
+          {
+            "t": 458.64,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 460.64,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 462.64,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 464.64,
+            "zoeDeg": 10,
+            "lisaDeg": 0,
+            "eitherDeg": 10,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 10
+          },
+          {
+            "t": 468.64,
+            "zoeDeg": 10,
+            "lisaDeg": 0,
+            "eitherDeg": 10,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 10
+          },
+          {
+            "t": 470.64,
+            "zoeDeg": 15,
+            "lisaDeg": 55,
+            "eitherDeg": 60,
+            "lisaAddedDeg": 45,
+            "zoeAddedDeg": 5
+          },
+          {
+            "t": 474.64,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 476.64,
+            "zoeDeg": 25,
+            "lisaDeg": 10,
+            "eitherDeg": 35,
+            "lisaAddedDeg": 10,
+            "zoeAddedDeg": 25
+          },
+          {
+            "t": 478.64,
+            "zoeDeg": 55,
+            "lisaDeg": 0,
+            "eitherDeg": 55,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 55
+          },
+          {
+            "t": 480.65,
+            "zoeDeg": 60,
+            "lisaDeg": 5,
+            "eitherDeg": 65,
+            "lisaAddedDeg": 5,
+            "zoeAddedDeg": 60
+          },
+          {
+            "t": 482.65,
+            "zoeDeg": 55,
+            "lisaDeg": 10,
+            "eitherDeg": 60,
+            "lisaAddedDeg": 5,
+            "zoeAddedDeg": 50
+          },
+          {
+            "t": 484.65,
+            "zoeDeg": 50,
+            "lisaDeg": 0,
+            "eitherDeg": 50,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 50
+          },
+          {
+            "t": 486.65,
+            "zoeDeg": 55,
+            "lisaDeg": 25,
+            "eitherDeg": 80,
+            "lisaAddedDeg": 25,
+            "zoeAddedDeg": 55
+          },
+          {
+            "t": 488.65,
+            "zoeDeg": 55,
+            "lisaDeg": 25,
+            "eitherDeg": 80,
+            "lisaAddedDeg": 25,
+            "zoeAddedDeg": 55
+          },
+          {
+            "t": 490.65,
+            "zoeDeg": 55,
+            "lisaDeg": 40,
+            "eitherDeg": 95,
+            "lisaAddedDeg": 40,
+            "zoeAddedDeg": 55
+          },
+          {
+            "t": 492.65,
+            "zoeDeg": 50,
+            "lisaDeg": 40,
+            "eitherDeg": 90,
+            "lisaAddedDeg": 40,
+            "zoeAddedDeg": 50
+          },
+          {
+            "t": 494.65,
+            "zoeDeg": 55,
+            "lisaDeg": 10,
+            "eitherDeg": 65,
+            "lisaAddedDeg": 10,
+            "zoeAddedDeg": 55
+          },
+          {
+            "t": 496.65,
+            "zoeDeg": 50,
+            "lisaDeg": 5,
+            "eitherDeg": 55,
+            "lisaAddedDeg": 5,
+            "zoeAddedDeg": 50
+          },
+          {
+            "t": 498.65,
+            "zoeDeg": 45,
+            "lisaDeg": 25,
+            "eitherDeg": 70,
+            "lisaAddedDeg": 25,
+            "zoeAddedDeg": 45
+          },
+          {
+            "t": 500.65,
+            "zoeDeg": 60,
+            "lisaDeg": 15,
+            "eitherDeg": 75,
+            "lisaAddedDeg": 15,
+            "zoeAddedDeg": 60
+          },
+          {
+            "t": 502.65,
+            "zoeDeg": 50,
+            "lisaDeg": 25,
+            "eitherDeg": 75,
+            "lisaAddedDeg": 25,
+            "zoeAddedDeg": 50
+          },
+          {
+            "t": 504.65,
+            "zoeDeg": 45,
+            "lisaDeg": 30,
+            "eitherDeg": 75,
+            "lisaAddedDeg": 30,
+            "zoeAddedDeg": 45
+          },
+          {
+            "t": 506.65,
+            "zoeDeg": 35,
+            "lisaDeg": 25,
+            "eitherDeg": 60,
+            "lisaAddedDeg": 25,
+            "zoeAddedDeg": 35
+          },
+          {
+            "t": 508.66,
+            "zoeDeg": 0,
+            "lisaDeg": 25,
+            "eitherDeg": 25,
+            "lisaAddedDeg": 25,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 512.66,
+            "zoeDeg": 15,
+            "lisaDeg": 0,
+            "eitherDeg": 15,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 15
+          },
+          {
+            "t": 514.66,
+            "zoeDeg": 20,
+            "lisaDeg": 0,
+            "eitherDeg": 20,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 20
+          },
+          {
+            "t": 516.66,
+            "zoeDeg": 10,
+            "lisaDeg": 0,
+            "eitherDeg": 10,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 10
+          },
+          {
+            "t": 518.66,
+            "zoeDeg": 15,
+            "lisaDeg": 0,
+            "eitherDeg": 15,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 15
+          },
+          {
+            "t": 520.66,
+            "zoeDeg": 25,
+            "lisaDeg": 10,
+            "eitherDeg": 35,
+            "lisaAddedDeg": 10,
+            "zoeAddedDeg": 25
+          },
+          {
+            "t": 522.66,
+            "zoeDeg": 15,
+            "lisaDeg": 10,
+            "eitherDeg": 25,
+            "lisaAddedDeg": 10,
+            "zoeAddedDeg": 15
+          },
+          {
+            "t": 524.66,
+            "zoeDeg": 40,
+            "lisaDeg": 0,
+            "eitherDeg": 40,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 40
+          }
+        ],
+        "phases": {
+          "beforeVestibule": {
+            "straightPairs": 191,
+            "mean": {
+              "zoeDeg": 1.1,
+              "lisaDeg": 4.3,
+              "eitherDeg": 5.4,
+              "lisaAddedDeg": 4.3
+            },
+            "lisaAdds": 52
+          },
+          "thresholdInterval": {
+            "straightPairs": 3,
+            "mean": {
+              "zoeDeg": 35,
+              "lisaDeg": 18.3,
+              "eitherDeg": 53.3,
+              "lisaAddedDeg": 18.3
+            },
+            "lisaAdds": 2
+          },
+          "afterVestibule": {
+            "straightPairs": 32,
+            "mean": {
+              "zoeDeg": 32.0,
+              "lisaDeg": 12.2,
+              "eitherDeg": 43.8,
+              "lisaAddedDeg": 11.7
+            },
+            "lisaAdds": 18
+          }
+        }
+      },
+      "strictMaxTimeS": 348.31550954200793
+    },
+    "straightGapDeg": 48.4,
+    "straightGapSamples": 149,
+    "phone": {
+      "Zoe": {
+        "yaw": -27.2,
+        "pitch": -10.4,
+        "speed": 1.13,
+        "validSeconds": 552.87
+      },
+      "Lisa": {
+        "yaw": 21.3,
+        "pitch": -5.0,
+        "speed": 1.112,
+        "validSeconds": 522.19
+      }
+    }
+  },
+  "ll2": {
+    "60/75": {
+      "pairs": 29,
+      "angularSupport": {
+        "straightPairs": 12,
+        "mean": {
+          "zoeDeg": 17.1,
+          "lisaDeg": 22.1,
+          "eitherDeg": 39.2,
+          "lisaAddedDeg": 22.1,
+          "zoeAddedDeg": 17.1
+        },
+        "median": {
+          "zoeDeg": 20.0,
+          "lisaDeg": 20.0,
+          "eitherDeg": 32.5,
+          "lisaAddedDeg": 20.0,
+          "zoeAddedDeg": 20.0
+        },
+        "withAdditionalLisaBins": 7,
+        "withAdditionalZoeBins": 9,
+        "perPair": [
+          {
+            "t": 24.01,
+            "zoeDeg": 45,
+            "lisaDeg": 60,
+            "eitherDeg": 105,
+            "lisaAddedDeg": 60,
+            "zoeAddedDeg": 45
+          },
+          {
+            "t": 26.01,
+            "zoeDeg": 35,
+            "lisaDeg": 40,
+            "eitherDeg": 75,
+            "lisaAddedDeg": 40,
+            "zoeAddedDeg": 35
+          },
+          {
+            "t": 28.01,
+            "zoeDeg": 0,
+            "lisaDeg": 20,
+            "eitherDeg": 20,
+            "lisaAddedDeg": 20,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 30.01,
+            "zoeDeg": 10,
+            "lisaDeg": 30,
+            "eitherDeg": 40,
+            "lisaAddedDeg": 30,
+            "zoeAddedDeg": 10
+          },
+          {
+            "t": 32.01,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 34.01,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 40.01,
+            "zoeDeg": 20,
+            "lisaDeg": 0,
+            "eitherDeg": 20,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 20
+          },
+          {
+            "t": 42.01,
+            "zoeDeg": 25,
+            "lisaDeg": 0,
+            "eitherDeg": 25,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 25
+          },
+          {
+            "t": 44.02,
+            "zoeDeg": 20,
+            "lisaDeg": 20,
+            "eitherDeg": 40,
+            "lisaAddedDeg": 20,
+            "zoeAddedDeg": 20
+          },
+          {
+            "t": 46.02,
+            "zoeDeg": 10,
+            "lisaDeg": 0,
+            "eitherDeg": 10,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 10
+          },
+          {
+            "t": 48.02,
+            "zoeDeg": 20,
+            "lisaDeg": 45,
+            "eitherDeg": 65,
+            "lisaAddedDeg": 45,
+            "zoeAddedDeg": 20
+          },
+          {
+            "t": 52.02,
+            "zoeDeg": 20,
+            "lisaDeg": 50,
+            "eitherDeg": 70,
+            "lisaAddedDeg": 50,
+            "zoeAddedDeg": 20
+          }
+        ]
+      }
+    },
+    "30/130": {
+      "pairs": 14,
+      "angularSupport": {
+        "straightPairs": 11,
+        "mean": {
+          "zoeDeg": 12.3,
+          "lisaDeg": 19.1,
+          "eitherDeg": 26.8,
+          "lisaAddedDeg": 14.5,
+          "zoeAddedDeg": 7.7
+        },
+        "median": {
+          "zoeDeg": 0,
+          "lisaDeg": 15,
+          "eitherDeg": 20,
+          "lisaAddedDeg": 15,
+          "zoeAddedDeg": 0
+        },
+        "withAdditionalLisaBins": 7,
+        "withAdditionalZoeBins": 5,
+        "perPair": [
+          {
+            "t": 4.07,
+            "zoeDeg": 45,
+            "lisaDeg": 55,
+            "eitherDeg": 75,
+            "lisaAddedDeg": 30,
+            "zoeAddedDeg": 20
+          },
+          {
+            "t": 6.1,
+            "zoeDeg": 15,
+            "lisaDeg": 35,
+            "eitherDeg": 50,
+            "lisaAddedDeg": 35,
+            "zoeAddedDeg": 15
+          },
+          {
+            "t": 8.13,
+            "zoeDeg": 0,
+            "lisaDeg": 25,
+            "eitherDeg": 25,
+            "lisaAddedDeg": 25,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 10.17,
+            "zoeDeg": 10,
+            "lisaDeg": 0,
+            "eitherDeg": 10,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 10
+          },
+          {
+            "t": 12.2,
+            "zoeDeg": 0,
+            "lisaDeg": 15,
+            "eitherDeg": 15,
+            "lisaAddedDeg": 15,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 14.23,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 16.27,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 20.33,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 22.37,
+            "zoeDeg": 0,
+            "lisaDeg": 20,
+            "eitherDeg": 20,
+            "lisaAddedDeg": 20,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 24.4,
+            "zoeDeg": 10,
+            "lisaDeg": 10,
+            "eitherDeg": 20,
+            "lisaAddedDeg": 10,
+            "zoeAddedDeg": 10
+          },
+          {
+            "t": 26.43,
+            "zoeDeg": 55,
+            "lisaDeg": 50,
+            "eitherDeg": 80,
+            "lisaAddedDeg": 25,
+            "zoeAddedDeg": 30
+          }
+        ]
+      }
+    },
+    "30/170": {
+      "pairs": 16,
+      "angularSupport": {
+        "straightPairs": 11,
+        "mean": {
+          "zoeDeg": 10,
+          "lisaDeg": 17.7,
+          "eitherDeg": 22.7,
+          "lisaAddedDeg": 12.7,
+          "zoeAddedDeg": 5
+        },
+        "median": {
+          "zoeDeg": 0,
+          "lisaDeg": 15,
+          "eitherDeg": 20,
+          "lisaAddedDeg": 15,
+          "zoeAddedDeg": 0
+        },
+        "withAdditionalLisaBins": 7,
+        "withAdditionalZoeBins": 4,
+        "perPair": [
+          {
+            "t": 6.1,
+            "zoeDeg": 20,
+            "lisaDeg": 45,
+            "eitherDeg": 45,
+            "lisaAddedDeg": 25,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 8.13,
+            "zoeDeg": 0,
+            "lisaDeg": 20,
+            "eitherDeg": 20,
+            "lisaAddedDeg": 20,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 10.17,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 12.2,
+            "zoeDeg": 0,
+            "lisaDeg": 20,
+            "eitherDeg": 20,
+            "lisaAddedDeg": 20,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 14.23,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 16.27,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 20.33,
+            "zoeDeg": 0,
+            "lisaDeg": 0,
+            "eitherDeg": 0,
+            "lisaAddedDeg": 0,
+            "zoeAddedDeg": 0
+          },
+          {
+            "t": 22.37,
+            "zoeDeg": 5,
+            "lisaDeg": 15,
+            "eitherDeg": 20,
+            "lisaAddedDeg": 15,
+            "zoeAddedDeg": 5
+          },
+          {
+            "t": 24.4,
+            "zoeDeg": 15,
+            "lisaDeg": 5,
+            "eitherDeg": 20,
+            "lisaAddedDeg": 5,
+            "zoeAddedDeg": 15
+          },
+          {
+            "t": 26.43,
+            "zoeDeg": 30,
+            "lisaDeg": 25,
+            "eitherDeg": 50,
+            "lisaAddedDeg": 20,
+            "zoeAddedDeg": 25
+          },
+          {
+            "t": 28.47,
+            "zoeDeg": 40,
+            "lisaDeg": 65,
+            "eitherDeg": 75,
+            "lisaAddedDeg": 35,
+            "zoeAddedDeg": 10
+          }
+        ]
+      }
+    }
+  },
+  "definitions": {
+    "quality": "Two same-session camera keyframes paired once by capture wall clocks. The primary strict window is 0.4 s; halfSecondWindow and LL2 use 0.5 s. A phone passes if at least 5/10/20% of its own depth image has finite positive depth and maximum confidence. Either counts the times at least one view passes.",
+    "angularSupport": "Straight walking only. For each phone, express high-confidence measured rays 0.35\u20135 m in its own local walking direction and gravity frame. Keep hits \u00b10.40 m in height about its camera, count 5\u00b0 sectors in the forward half-plane with at least six pixels after 2x2 subsampling, then union directions across the two cameras. Angular support measures directions, not unique surfaces, distance accuracy or navigable openings.",
+    "measuredAngles": "Straight, normally tracked >1 m chord in \u00b11.4 s, path/consecutive pose quality checks. Yaw relative to travel; positive right, negative left; pitch negative down. Speed is reported walking meters / valid walking seconds, not a reference speed.",
+    "phases": "The Nov 29 cut points on the Zoe video clock (443 and 455 s) are scoring-only exterior/threshold vicinity/interior review boundaries. Offsets up to 0.5 s were required for any Nov 29 door and interior pairing. These are nearby views during walking; the cameras are not time-locked.",
+    "mount": "No verified spacing for these two outdoor captures; the two days differ in route, speed and view. One short LL2 run per setting, and no variation of distance alone at fixed tilt/speed/route across the whole hardware comparison."
+  },
+  "sources": [
+    "Drive 11.27/outdoor scan manifests (Zoe export and Lisa scan 28.json), no Nov 27 paired ray-sector metric",
+    "Drive 11.29/Zoe and Lisa original RGB-D including 20 independently recovered Lisa depth keyframes; indexed trajectories for straight-line filter",
+    "Drive 11.27/60\u00b0 75 mm; 30\u00b0 130 mm, 170 mm: native depth and camera poses",
+    "Previously exported outdoor-sensors.json and outdoor-20261129/sensors.json",
+    "Spatial Duo CaptureEngine.swift per-pixel confidence calculation"
+  ]
+}

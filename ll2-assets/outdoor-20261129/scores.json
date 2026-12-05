@@ -1,0 +1,163 @@
+{
+  "schema": 1,
+  "eventClock": "video seconds",
+  "mapUnits": "native FL1 image pixels, x right and y down",
+  "entrance": {
+    "observedOuterVideoS": [
+      448.25,
+      449.75
+    ],
+    "observedInnerVideoS": [
+      453.25,
+      454.75
+    ],
+    "estimates": {
+      "baseline": {
+        "videoS": 188.95585,
+        "offsetFromOuterCrossingRangeS": [
+          -260.794,
+          -259.294
+        ]
+      },
+      "confirmation": {
+        "videoS": 450.93538,
+        "offsetFromOuterCrossingRangeS": [
+          1.185,
+          2.685
+        ]
+      },
+      "projectedThreshold": {
+        "videoS": 446.68393,
+        "offsetFromOuterCrossingRangeS": [
+          -3.066,
+          -1.566
+        ]
+      },
+      "sceneTransition": {
+        "videoS": 442.88263,
+        "offsetFromOuterCrossingRangeS": [
+          -6.867,
+          -5.367
+        ]
+      }
+    },
+    "estimatedDoor": "S",
+    "baselineDoor": "NW",
+    "independentlyVerifiedDoor": null,
+    "description": "Baseline triggered outdoors. New confirmation occurred inside the vestibule. The projected threshold and scene transition times were computed at confirmation, not issued in advance."
+  },
+  "corridor": {
+    "event": "directory-corridor",
+    "referenceVideoS": 483.5,
+    "nearestFrame": {
+      "index": 28301,
+      "videoS": 483.4965,
+      "sessionS": 483.469038
+    },
+    "estimates": {
+      "geometry": {
+        "xyPx": [
+          709.945,
+          292.226
+        ],
+        "sampleSessionS": 483.25,
+        "sampleAgeS": 0.21904,
+        "inside": true,
+        "minimumDistanceToCorridorM": 0
+      },
+      "weightedGPS": {
+        "xyPx": [
+          711.017,
+          318.761
+        ],
+        "sampleSessionS": 483.25,
+        "sampleAgeS": 0.21904,
+        "inside": false,
+        "minimumDistanceToCorridorM": 0.74
+      },
+      "guardedGPS": {
+        "xyPx": [
+          709.945,
+          292.226
+        ],
+        "sampleSessionS": 483.25,
+        "sampleAgeS": 0.21904,
+        "inside": true,
+        "minimumDistanceToCorridorM": 0
+      },
+      "rawGPS": {
+        "xyPx": [
+          652.645,
+          204.427
+        ],
+        "sampleSessionS": 483.25,
+        "sampleAgeS": 0.21904,
+        "inside": false,
+        "minimumDistanceToCorridorM": 14.44,
+        "fixAgeAtFrameS": 13.919,
+        "reportedHorizontalAccuracyM": 36.96
+      },
+      "bestAtMapUpdate": {
+        "xyPx": [
+          713.417,
+          292.797
+        ],
+        "sampleSessionS": 482.60235,
+        "sampleAgeS": 0.86669,
+        "inside": true,
+        "minimumDistanceToCorridorM": 0
+      },
+      "alternativeAtMapUpdate": {
+        "xyPx": [
+          684.748,
+          297.05
+        ],
+        "sampleSessionS": 482.60235,
+        "sampleAgeS": 0.86669,
+        "inside": true,
+        "minimumDistanceToCorridorM": 0
+      },
+      "rawVIOAtMapUpdate": {
+        "xyPx": [
+          721.693,
+          291.206
+        ],
+        "sampleSessionS": 482.60235,
+        "sampleAgeS": 0.86669,
+        "inside": true,
+        "minimumDistanceToCorridorM": 0
+      },
+      "bestWithoutLiDARAtMapUpdate": {
+        "xyPx": [
+          713.417,
+          292.797
+        ],
+        "sampleSessionS": 482.60235,
+        "sampleAgeS": 0.86669,
+        "inside": true,
+        "minimumDistanceToCorridorM": 0
+      }
+    },
+    "guidance": {
+      "mode": "candidates",
+      "junction": null,
+      "displayedPointPx": null,
+      "displayedRegionPx": null,
+      "turn": null,
+      "votes": [
+        null,
+        null
+      ]
+    },
+    "images": [
+      "directory-check.jpg",
+      "audit-corridor.jpg"
+    ],
+    "interpretation": "Positions are internal. A zero minimum distance means the estimate lies inside a broad independently identified corridor. It is not zero position error. Both hypotheses and the no-LiDAR best fit the region at this single time. The UI withheld a point, junction and turn."
+  },
+  "limitations": {
+    "endpointErrorM": null,
+    "turnAccuracy": null,
+    "reason": "No independently surveyed endpoint or timed route and no assigned destination or emitted turn."
+  }
+}

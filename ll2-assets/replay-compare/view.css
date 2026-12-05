@@ -1,0 +1,30 @@
+.rc-panel{--rc-old:#a34626;--rc-new:#006667;margin:.75rem 0 1rem;color:#193b33}
+.rc-controls,.rc-switches{display:flex;align-items:center;gap:.55rem 1rem;flex-wrap:wrap}
+.rc-controls{justify-content:space-between;margin-bottom:.55rem}
+.rc-panel .rc-toggle{display:inline-flex;align-items:center;gap:.4rem;border:1px solid #b6c8bd;border-radius:.45rem;padding:.35rem .6rem;font-size:.92rem;font-weight:600;line-height:1.25;cursor:pointer;background:white}
+.rc-old{--rc-ink:var(--rc-old)}.rc-new{--rc-ink:var(--rc-new)}
+.rc-toggle input{margin:0;width:1rem;height:1rem;accent-color:var(--rc-ink);cursor:pointer}
+.rc-line{height:0;width:1.3rem;border-bottom:3px solid var(--rc-ink)}
+.rc-old .rc-line{border-bottom-style:dashed}
+.rc-toggle:has(input:not(:checked)) .rc-line{opacity:.25}
+.rc-panel select.rc-jump{font:inherit;font-size:.88rem;max-width:100%;margin:0;min-height:2rem}
+.rc-table{border-top:1px solid #ccd9d1;border-bottom:1px solid #ccd9d1}
+.rc-row{display:grid;grid-template-columns:.5fr 1fr 1.55fr 1.5fr;gap:.7rem;padding:.5rem .2rem;align-items:baseline;line-height:1.4;font-size:1rem}
+.rc-row+.rc-row{border-top:1px solid #e1e9e3}
+.rc-version{color:var(--rc-ink)}
+.rc-head{color:#53695e;font-size:.85rem;padding:.35rem .2rem}
+.rc-notes{margin-top:.42rem;font-size:.86rem;color:#4a6356}
+.rc-notes summary{cursor:pointer;width:fit-content}
+.rc-panel .rc-notes p{font-size:.88rem;line-height:1.5;margin:.35rem 0}
+@media(max-width:590px){
+ .rc-controls{align-items:flex-start;gap:.5rem}
+ .rc-panel .rc-toggle,.rc-panel select.rc-jump{font-size:.87rem}
+ .rc-row{display:grid;grid-template-columns:2.7rem minmax(0,1fr);gap:.1rem .4rem;align-items:start}
+ .rc-head{display:none}.rc-version{grid-row:span 3}
+ .rc-row span[data-label]::before{content:attr(data-label);display:inline-block;min-width:4.5rem;color:#52665c;font-size:.82rem}
+}
+.rc-turn-note{font-size:.86rem;color:#4a6356;line-height:1.5}
+.rc-turn-note:not(:empty){display:inline-block;margin:.35rem .85rem 0 0}
+.rc-notes{display:inline-block;vertical-align:top}
+.rc-notes[open]{display:block}
+@media(max-width:590px){.rc-notes{display:block}}

@@ -1,0 +1,7 @@
+Spatial Duo | Team field research
+Open the Portal homepage for the December 5 progress report, experimental findings and recording explorer. Choose any of eight indoor configurations or either outdoor walk. Use the point-cloud controls to rotate the scan, show walking paths, adjust density and compare available alignments. Expand sensor traces to inspect walking speed, pitch, roll and heading. Use the floor-plan timeline for the two graded LL2 walks and both outdoor recordings.
+
+First-visit localization uses the building plan and available sensor observations. Return-visit recognition can also search earlier walks. These experiments use different references; the findings panel reports the evaluation conditions with each result.
+
+Raw recordings are shared through the team's existing Google Drive permissions.
+https://drive.google.com/drive/folders/1jYbHxYgQIpC6syUSOn47zvLVXj7cZyJ5

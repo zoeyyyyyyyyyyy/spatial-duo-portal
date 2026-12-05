@@ -1,0 +1,33 @@
+#results[data-run="outdoor-20261129"] > :not(#experiment-picker-label):not(#repeat-dec04):not(#field-review):not(#outdoor-1129-run){display:none!important}
+#models[data-study="outdoor-20261129"] #ll2-rig-comparison,#models[data-study="outdoor-20261129"] #barometer-replay {display:none}
+.od29{color:#172e29;line-height:1.6;background:#fffefa;padding:clamp(16px,3vw,34px)}
+.od29 h2{font-size:clamp(24px,3.3vw,38px);line-height:1.2;letter-spacing:-.035em;margin:0 0 12px}
+.od29 h3{font-size:20px;margin:1rem 0 .35rem}
+.od29 p,.od29 figure{margin:.3rem 0 .65rem}
+.od29 .od29-row{display:grid;grid-template-columns:1.15fr 1fr;gap:1.1rem;align-items:start}
+.od29 .od29-card{border-top:1px solid #bac9bf;padding:.65rem 0}
+.od29 .od29-key{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin:.8rem 0}
+.od29 .od29-key>div{border-top:2px solid #879a91;padding:.45rem 0}
+.od29 strong,.od29 .od29-key span{display:block}
+.od29 .od29-key strong{font-size:clamp(17px,2.5vw,29px);font-variant-numeric:tabular-nums}
+.od29 .od29-note,.od29 figcaption,.od29 small{font-size:.84em;color:#4f605a}
+.od29 label{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap}
+.od29 input[type="range"]{flex:1;min-width:100px;accent-color:#186856}
+.od29 .od29-quick{display:flex;gap:.3rem;flex-wrap:wrap;margin:.5rem 0}
+.od29 button{font:inherit;background:#edf2ea;color:#20584b;border:1px solid #bccdbd;padding:.3rem .6rem;cursor:pointer;border-radius:5px}
+.od29 button[aria-pressed=true]{background:#1e5348;color:white}
+.od29 svg[data-map]{width:100%;display:block;background:#f5f4ed;border:1px solid #ccd6cc}
+.od29 img{max-width:100%;width:100%;height:auto;display:block;background:#edf1e9}
+.od29 .od29-frame{max-width:398px;margin:auto}
+.od29 .od29-empty{padding:.8rem;background:#f3f3ed}
+.od29 .od29-legend{font-size:.82em;display:flex;gap:1rem;flex-wrap:wrap}
+.od29 details{margin-top:1rem}
+.od29 summary{cursor:pointer;font-weight:600}
+.od29 table{width:100%;border-collapse:collapse;font-size:.92em}
+.od29 th,.od29 td{text-align:left;vertical-align:top;padding:.4rem;border-bottom:1px solid #dce2db}
+.od29 .od29-table{overflow-x:auto}
+body[data-ll2-run="outdoor-20261129"] main>:not(#algorithm-review):not(link){display:none!important}
+@media(max-width:700px){.od29 .od29-row{grid-template-columns:1fr}.od29 .od29-key{gap:.4rem}.od29 .od29-key span{font-size:.78em}}
+
+.od29 .od29-transport{display:flex;gap:.8rem;align-items:center}.od29 .od29-transport label{font-size:.85em}.od29 .od29-transport select{font:inherit;padding:.15rem .35rem}.od29-transport button{min-width:4em}
+.od29 .od29-row>*{min-width:0}.od29 .od29-quick button:focus-visible,.od29 .od29-transport button:focus-visible{outline:3px solid #167263;outline-offset:2px}

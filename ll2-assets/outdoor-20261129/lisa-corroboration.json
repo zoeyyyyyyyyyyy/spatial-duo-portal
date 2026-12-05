@@ -1,0 +1,45 @@
+{
+  "source": "Lisa independent camera, same session, device-local video seconds",
+  "usedByEntranceEstimator": false,
+  "pressureSamples": 533,
+  "pressureSummary": [
+    {
+      "label": "approach",
+      "videoWindowS": [
+        440,
+        448
+      ],
+      "readings": 8,
+      "medianRelativeElevationM": 0.756,
+      "medianPressureKPa": 101.6332
+    },
+    {
+      "label": "vestibule",
+      "videoWindowS": [
+        450,
+        453
+      ],
+      "readings": 3,
+      "medianRelativeElevationM": 0.772,
+      "medianPressureKPa": 101.633
+    },
+    {
+      "label": "lobby",
+      "videoWindowS": [
+        455,
+        463
+      ],
+      "readings": 7,
+      "medianRelativeElevationM": 0.713,
+      "medianPressureKPa": 101.6337
+    }
+  ],
+  "image": "lisa-entry.jpg",
+  "observations": [
+    "442 s: a recessed courtyard-facing pair of glazed doors, railing and planted bed.",
+    "450 s: inside the intervening vestibule, facing another pair of glass leaves.",
+    "454 s: interior lobby and furniture visible beyond the black threshold mat."
+  ],
+  "doorCodeConfirmed": null,
+  "limits": "This corroborates the sequence and architecture. The same view has no unique door code or independently surveyed coordinate. Pressure can vary as doors move and cannot identify a specific door or floor change here."
+}

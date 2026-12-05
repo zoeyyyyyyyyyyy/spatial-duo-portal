@@ -1,0 +1,359 @@
+{
+  "method": "Same start GPS, withhold intervening fixes for 10 ±0.55 s. Compare holding the start fix against adding gravity/heading-aligned ARKit X and -Z. Score against next Core Location fix. Only stable VIO segments, frame age ≤0.25 s, GPS accuracy ≤20 m and receipt age ≤2 s; cut before previously detected start of enclosure. Medians over all windows overlap. Also supply greedily disjoint windows. No alignment fitted using target GPS.",
+  "gpsVelocityMethod": "On the same eligible windows, use the measured displacement between the anchor fix and a previously received fix 5 ±0.55 s earlier. Continue that speed and direction to the withheld endpoint. All three methods in this subset see the same anchor and are scored against the same final observation.",
+  "reference": "Phone GNSS fixes are noisy and Core Location may fuse sensors; the residual measures agreement, not surveyed position accuracy or a standalone inertial test.",
+  "runs": {
+    "2026-11-27": {
+      "outdoorCutS": 34.583,
+      "fullWalkGps": 63,
+      "fullWalkCompass": 647,
+      "videoPoseCount": 6511,
+      "recordedStepEvents": 0,
+      "rawIMUStreamPresent": false,
+      "allWindows": {
+        "windows": 16,
+        "holdMedianM": 4.26,
+        "motionMedianM": 5.94,
+        "motionWins": 8,
+        "medianFixReportedAccuracyM": 4.53
+      },
+      "nonoverlapping": {
+        "windows": 2,
+        "holdMedianM": 3.19,
+        "motionMedianM": 5.45,
+        "motionWins": 0,
+        "medianFixReportedAccuracyM": 4.7
+      },
+      "disjointSeries": [
+        {
+          "start": 9.298,
+          "end": 19.219,
+          "holdM": 3.828,
+          "motionM": 4.429,
+          "fixAccuracyM": 4.749
+        },
+        {
+          "start": 19.219,
+          "end": 29.219,
+          "holdM": 2.561,
+          "motionM": 6.47,
+          "fixAccuracyM": 4.651,
+          "gpsVelocityM": 7.944
+        }
+      ],
+      "previousFiveSecondGpsVelocity": {
+        "windows": 11,
+        "holdMedianM": 4.17,
+        "motionMedianM": 6.47,
+        "motionWins": 4,
+        "medianFixReportedAccuracyM": 4.65,
+        "gpsVelocityMedianM": 13.61,
+        "motionBeatsVelocity": 9
+      }
+    },
+    "2026-11-29": {
+      "outdoorCutS": 442.87,
+      "fullWalkGps": 487,
+      "fullWalkCompass": 2499,
+      "videoPoseCount": 33134,
+      "recordedStepEvents": 0,
+      "rawIMUStreamPresent": false,
+      "allWindows": {
+        "windows": 299,
+        "holdMedianM": 12.31,
+        "motionMedianM": 3.34,
+        "motionWins": 299,
+        "medianFixReportedAccuracyM": 3.1
+      },
+      "nonoverlapping": {
+        "windows": 34,
+        "holdMedianM": 12.06,
+        "motionMedianM": 3.46,
+        "motionWins": 34,
+        "medianFixReportedAccuracyM": 3.07
+      },
+      "disjointSeries": [
+        {
+          "start": 4.336,
+          "end": 14.336,
+          "holdM": 18.777,
+          "motionM": 9.155,
+          "fixAccuracyM": 13.515
+        },
+        {
+          "start": 19.336,
+          "end": 29.495,
+          "holdM": 19.356,
+          "motionM": 16.466,
+          "fixAccuracyM": 4.749,
+          "gpsVelocityM": 10.362
+        },
+        {
+          "start": 29.495,
+          "end": 39.488,
+          "holdM": 13.723,
+          "motionM": 3.521,
+          "fixAccuracyM": 4.422,
+          "gpsVelocityM": 13.245
+        },
+        {
+          "start": 39.488,
+          "end": 49.484,
+          "holdM": 13.993,
+          "motionM": 2.307,
+          "fixAccuracyM": 3.378,
+          "gpsVelocityM": 5.713
+        },
+        {
+          "start": 49.484,
+          "end": 59.482,
+          "holdM": 11.674,
+          "motionM": 0.387,
+          "fixAccuracyM": 2.935,
+          "gpsVelocityM": 11.415
+        },
+        {
+          "start": 59.482,
+          "end": 69.481,
+          "holdM": 13.158,
+          "motionM": 1.956,
+          "fixAccuracyM": 2.626,
+          "gpsVelocityM": 0.928
+        },
+        {
+          "start": 94.48,
+          "end": 104.48,
+          "holdM": 13.909,
+          "motionM": 3.221,
+          "fixAccuracyM": 2.638,
+          "gpsVelocityM": 4.131
+        },
+        {
+          "start": 104.48,
+          "end": 114.479,
+          "holdM": 13.256,
+          "motionM": 4.442,
+          "fixAccuracyM": 2.441,
+          "gpsVelocityM": 1.45
+        },
+        {
+          "start": 114.479,
+          "end": 124.479,
+          "holdM": 11.079,
+          "motionM": 1.956,
+          "fixAccuracyM": 2.966,
+          "gpsVelocityM": 2.304
+        },
+        {
+          "start": 124.479,
+          "end": 134.479,
+          "holdM": 14.54,
+          "motionM": 3.088,
+          "fixAccuracyM": 6.272,
+          "gpsVelocityM": 3.86
+        },
+        {
+          "start": 155.48,
+          "end": 165.48,
+          "holdM": 13.03,
+          "motionM": 2.621,
+          "fixAccuracyM": 4.998,
+          "gpsVelocityM": 12.735
+        },
+        {
+          "start": 165.48,
+          "end": 175.481,
+          "holdM": 11.848,
+          "motionM": 4.12,
+          "fixAccuracyM": 4.503,
+          "gpsVelocityM": 6.021
+        },
+        {
+          "start": 175.481,
+          "end": 185.482,
+          "holdM": 13.321,
+          "motionM": 6.995,
+          "fixAccuracyM": 3.745,
+          "gpsVelocityM": 2.428
+        },
+        {
+          "start": 185.482,
+          "end": 195.481,
+          "holdM": 12.597,
+          "motionM": 4.956,
+          "fixAccuracyM": 3.244,
+          "gpsVelocityM": 6.423
+        },
+        {
+          "start": 195.481,
+          "end": 205.481,
+          "holdM": 11.818,
+          "motionM": 4.201,
+          "fixAccuracyM": 3.04,
+          "gpsVelocityM": 1.853
+        },
+        {
+          "start": 205.481,
+          "end": 215.481,
+          "holdM": 12.985,
+          "motionM": 5.537,
+          "fixAccuracyM": 2.99,
+          "gpsVelocityM": 0.715
+        },
+        {
+          "start": 215.481,
+          "end": 225.481,
+          "holdM": 11.713,
+          "motionM": 1.005,
+          "fixAccuracyM": 3.415,
+          "gpsVelocityM": 3.07
+        },
+        {
+          "start": 239.481,
+          "end": 249.481,
+          "holdM": 12.887,
+          "motionM": 2.719,
+          "fixAccuracyM": 3.065,
+          "gpsVelocityM": 1.496
+        },
+        {
+          "start": 249.481,
+          "end": 259.481,
+          "holdM": 12.808,
+          "motionM": 2.524,
+          "fixAccuracyM": 3.071,
+          "gpsVelocityM": 0.204
+        },
+        {
+          "start": 259.481,
+          "end": 269.478,
+          "holdM": 10.862,
+          "motionM": 3.845,
+          "fixAccuracyM": 2.859,
+          "gpsVelocityM": 2.435
+        },
+        {
+          "start": 269.478,
+          "end": 279.479,
+          "holdM": 12.908,
+          "motionM": 3.432,
+          "fixAccuracyM": 2.805,
+          "gpsVelocityM": 6.168
+        },
+        {
+          "start": 279.479,
+          "end": 289.48,
+          "holdM": 11.953,
+          "motionM": 2.688,
+          "fixAccuracyM": 2.859,
+          "gpsVelocityM": 2.376
+        },
+        {
+          "start": 289.48,
+          "end": 299.48,
+          "holdM": 11.937,
+          "motionM": 1.662,
+          "fixAccuracyM": 3.394,
+          "gpsVelocityM": 7.374
+        },
+        {
+          "start": 299.48,
+          "end": 309.481,
+          "holdM": 13.559,
+          "motionM": 4.866,
+          "fixAccuracyM": 4.116,
+          "gpsVelocityM": 3.777
+        },
+        {
+          "start": 309.481,
+          "end": 319.481,
+          "holdM": 11.926,
+          "motionM": 3.533,
+          "fixAccuracyM": 4.488,
+          "gpsVelocityM": 3.447
+        },
+        {
+          "start": 319.481,
+          "end": 329.481,
+          "holdM": 12.17,
+          "motionM": 1.131,
+          "fixAccuracyM": 4.605,
+          "gpsVelocityM": 5.301
+        },
+        {
+          "start": 361.481,
+          "end": 371.481,
+          "holdM": 11.588,
+          "motionM": 3.351,
+          "fixAccuracyM": 2.737,
+          "gpsVelocityM": 7.708
+        },
+        {
+          "start": 371.481,
+          "end": 381.481,
+          "holdM": 11.506,
+          "motionM": 3.494,
+          "fixAccuracyM": 2.495,
+          "gpsVelocityM": 1.241
+        },
+        {
+          "start": 381.481,
+          "end": 391.478,
+          "holdM": 11.576,
+          "motionM": 1.977,
+          "fixAccuracyM": 2.35,
+          "gpsVelocityM": 1.905
+        },
+        {
+          "start": 391.478,
+          "end": 401.479,
+          "holdM": 11.795,
+          "motionM": 4.109,
+          "fixAccuracyM": 2.315,
+          "gpsVelocityM": 0.857
+        },
+        {
+          "start": 401.479,
+          "end": 411.48,
+          "holdM": 10.806,
+          "motionM": 4.623,
+          "fixAccuracyM": 2.343,
+          "gpsVelocityM": 5.443
+        },
+        {
+          "start": 411.48,
+          "end": 421.48,
+          "holdM": 11.346,
+          "motionM": 2.803,
+          "fixAccuracyM": 2.612,
+          "gpsVelocityM": 0.487
+        },
+        {
+          "start": 421.48,
+          "end": 431.481,
+          "holdM": 10.884,
+          "motionM": 4.04,
+          "fixAccuracyM": 3.364,
+          "gpsVelocityM": 1.406
+        },
+        {
+          "start": 431.481,
+          "end": 441.481,
+          "holdM": 8.349,
+          "motionM": 4.1,
+          "fixAccuracyM": 4.167,
+          "gpsVelocityM": 5.153
+        }
+      ],
+      "previousFiveSecondGpsVelocity": {
+        "windows": 295,
+        "holdMedianM": 12.29,
+        "motionMedianM": 3.31,
+        "motionWins": 295,
+        "medianFixReportedAccuracyM": 3.09,
+        "gpsVelocityMedianM": 3.37,
+        "motionBeatsVelocity": 135
+      }
+    }
+  }
+}

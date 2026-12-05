@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "sessionID": "BD79FDCB-4E78-49B5-8729-B8D51069E829",
+  "device": "Zoe",
+  "clock": "video seconds since first written RGB frame",
+  "source": "Manual review of this recording's RGB imagery only. First pass at 10 s, subsequent review at 1 s and 0.25 s at both glass thresholds.",
+  "scoringOnly": true,
+  "firstDoorId": null,
+  "indoorMapPositions": null,
+  "limits": "Undistorted semantic sequence and temporal intervals are observable. Exact floorplan door ID, floorplan XY, intended destination, intended versus actual route, body heading and distance are not independently labelled by this video. The camera faces to a side. Intervals bracket the visible transition of the camera; no foot or optical-center crossing sensor.",
+  "events": [
+    {"id":"outside-pass","type":"negative-approach","rangeS":[154,171],"observed":"Passes a building facade beside the pavement; street trees and parked cars remain in view afterward. No crossing and no lobby at this point.","photo":"facade-pass.jpg"},
+    {"id":"exterior-approach","type":"outdoor-confirmed","rangeS":[430,443],"observed":"Walking on exterior paving past a blue cone and glass facade. Door approaches at the recess in the glazing.","photo":"approach.jpg"},
+    {"id":"outer-door","type":"outdoor-to-vestibule","rangeS":[448.25,449.75],"observed":"Exterior black-framed glass leaf opens and its push bar sweeps past. Another glass door and a vestibule floor lie ahead. This interval is the scoring target for first entry.","photo":"outer-door.jpg"},
+    {"id":"inner-door","type":"vestibule-to-lobby","rangeS":[453.25,454.75],"observed":"Second glass leaf and black mat pass the camera. Open lobby, round concrete column and tables become visible.","photo":"inner-door.jpg"},
+    {"id":"yellow-stair","type":"junction-landmark","rangeS":[473.5,479],"observed":"At the yellow wall, the staircase is on the image's left; the walker remains on this level, then follows the long wall. A left/right body-turn label cannot be separated reliably from sideways camera pose.","observedChoice":"stay-on-level","turn":null,"photo":"yellow-stair.jpg"},
+    {"id":"planter","type":"junction-landmark","rangeS":[505.5,507.5],"observed":"The white wall ends and the timber-edged planter comes into view; the route continues past the planter into open seating.","observedChoice":"pass-planter","turn":null,"photo":"planter.jpg"},
+    {"id":"side-corridor","type":"junction-landmark","rangeS":[534,537],"observed":"From the tables, the walker passes the round column and turns around a white partition into a narrower corridor lined with doors.","observedChoice":"enter-side-corridor","turn":null,"photo":"side-corridor.jpg"},
+    {"id":"end","type":"end-landmark","rangeS":[560,566.3],"observed":"Walker rounds the end of a white wall. A textured screen and a concrete column border an opening into the brighter public space. Recording ends before a delivery or exit is visible.","observedChoice":null,"turn":null,"photo":"end.jpg"}
+  ]
+}

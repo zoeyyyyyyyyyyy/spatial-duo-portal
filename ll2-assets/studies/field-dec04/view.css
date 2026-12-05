@@ -1,0 +1,20 @@
+#field-review {border-top:4px solid #17695e;padding:clamp(16px,3vw,32px);background:white;color:#18352c}
+#field-review[hidden] {display:none}
+#field-review h2 {margin:0 0 .7rem;font-size:clamp(1.4rem,3vw,2.15rem)}
+#field-review h3 {margin:.9rem 0 .4rem;line-height:1.35}
+#field-review p {max-width:80ch;margin:.5rem 0 .85rem;line-height:1.6}
+#field-controls {display:flex;flex-wrap:wrap;gap:5px}
+#field-controls button {font:inherit;padding:.4rem .8rem;background:white;color:#1b4c41;border:1px solid #a8c2b7;border-radius:6px;cursor:pointer}
+#field-controls button[aria-pressed=true] {background:#1b5147;color:white}
+#field-review .fw-grid {display:grid;grid-template-columns:minmax(220px,.8fr) minmax(0,1.2fr);align-items:start;gap:clamp(12px,3vw,34px);margin-top:.8rem}
+#field-review svg {width:100%;height:auto;max-width:325px;display:block;margin:auto}
+#field-review figure {margin:0;background:#f4f6f2;padding:.65rem;border-radius:8px}
+#field-review figure img {display:block;width:100%;max-height:230px;object-fit:contain}
+#field-review .fw-note,#field-review figcaption {color:#486058;font-size:.9rem;line-height:1.5}
+#field-review .fw-scroll {overflow:auto}
+#field-review table {width:100%;border-collapse:collapse;color:#1f3b33;font-variant-numeric:tabular-nums}
+#field-review th,#field-review td {padding:.4rem .5rem;border-bottom:1px solid #d9e3dc;text-align:left;vertical-align:top}
+#field-review details {border-top:1px solid #d8e2db;padding:.6rem 0}
+#field-review summary {font-weight:650;cursor:pointer}
+#field-review .fw-data {display:flex;gap:.6rem 1.5rem;flex-wrap:wrap;margin-top:.8rem}
+@media(max-width:680px){#field-review .fw-grid{grid-template-columns:1fr}#field-review .fw-scroll{font-size:.94rem}}

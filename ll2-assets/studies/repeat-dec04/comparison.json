@@ -1,0 +1,389 @@
+{
+  "runs": {
+    "30/130": {
+      "duration": 31.96,
+      "firstHall": null,
+      "visual": {
+        "Lisa": 1.9578,
+        "Zoe": null,
+        "dual": 1.9578
+      },
+      "geometry": {
+        "seedSeconds": 2.0,
+        "firstTwoSuccessAt": 6.0,
+        "laterLossAt": [
+          10.0,
+          12.0,
+          14.01,
+          16.01,
+          18.01,
+          20.01,
+          24.01,
+          32.01
+        ],
+        "frames": [
+          {
+            "seconds": 4.0,
+            "rank": 1,
+            "seedPercent": 23.2,
+            "bestOffsetPercent": 6.0
+          },
+          {
+            "seconds": 6.0,
+            "rank": 1,
+            "seedPercent": 28.0,
+            "bestOffsetPercent": 6.4
+          },
+          {
+            "seconds": 8.0,
+            "rank": 1,
+            "seedPercent": 21.3,
+            "bestOffsetPercent": 13.0
+          },
+          {
+            "seconds": 10.0,
+            "rank": 1,
+            "seedPercent": 29.1,
+            "bestOffsetPercent": 28.7
+          },
+          {
+            "seconds": 12.0,
+            "rank": 3,
+            "seedPercent": 17.6,
+            "bestOffsetPercent": 24.1
+          },
+          {
+            "seconds": 14.01,
+            "rank": 4,
+            "seedPercent": 6.8,
+            "bestOffsetPercent": 18.1
+          },
+          {
+            "seconds": 16.01,
+            "rank": 4,
+            "seedPercent": 0.8,
+            "bestOffsetPercent": 8.5
+          },
+          {
+            "seconds": 18.01,
+            "rank": 4,
+            "seedPercent": 4.3,
+            "bestOffsetPercent": 5.1
+          },
+          {
+            "seconds": 20.01,
+            "rank": 4,
+            "seedPercent": 1.3,
+            "bestOffsetPercent": 5.1
+          },
+          {
+            "seconds": 22.01,
+            "rank": 1,
+            "seedPercent": 6.6,
+            "bestOffsetPercent": 1.9
+          },
+          {
+            "seconds": 24.01,
+            "rank": 5,
+            "seedPercent": 0.8,
+            "bestOffsetPercent": 5.9
+          },
+          {
+            "seconds": 26.01,
+            "rank": 1,
+            "seedPercent": 24.4,
+            "bestOffsetPercent": 14.6
+          },
+          {
+            "seconds": 28.01,
+            "rank": 1,
+            "seedPercent": 12.1,
+            "bestOffsetPercent": 9.7
+          },
+          {
+            "seconds": 30.01,
+            "rank": 1,
+            "seedPercent": 42.3,
+            "bestOffsetPercent": 39.9
+          },
+          {
+            "seconds": 32.01,
+            "rank": 4,
+            "seedPercent": 20.8,
+            "bestOffsetPercent": 30.6
+          }
+        ]
+      },
+      "controlFrames": 33,
+      "heights": {
+        "lisa": {
+          "all": {
+            "videoSeconds": 2.0007704170420766,
+            "priorPhone": "lisa",
+            "matches": 37
+          },
+          "below": {
+            "videoSeconds": 2.0007704170420766,
+            "priorPhone": "lisa",
+            "matches": 27
+          },
+          "level": null,
+          "above": {
+            "videoSeconds": 4.001540583034512,
+            "priorPhone": "lisa",
+            "matches": 47
+          }
+        },
+        "zoe": {
+          "all": {
+            "videoSeconds": 8.133314582984895,
+            "priorPhone": "zoe",
+            "matches": 16
+          },
+          "below": {
+            "videoSeconds": 8.133314582984895,
+            "priorPhone": "zoe",
+            "matches": 16
+          },
+          "level": null,
+          "above": null
+        }
+      },
+      "diff": 0.285,
+      "heading": 1.38,
+      "cold": [
+        {
+          "predict": 2.0007704170420766,
+          "next": 4.001540583034512,
+          "agree": 0.1832823320985666
+        },
+        {
+          "predict": 6.002310417010449,
+          "next": 8.003079667047132,
+          "agree": 0.20854334226988383
+        }
+      ]
+    },
+    "30/170": {
+      "duration": 32.5,
+      "firstHall": 29.97459984,
+      "visual": {
+        "Lisa": 1.958,
+        "Zoe": 4.032,
+        "dual": 1.958
+      },
+      "geometry": {
+        "seedSeconds": 2.0,
+        "firstTwoSuccessAt": null,
+        "laterLossAt": [],
+        "frames": [
+          {
+            "seconds": 4.0,
+            "rank": 3,
+            "seedPercent": 3.6,
+            "bestOffsetPercent": 17.9
+          },
+          {
+            "seconds": 6.0,
+            "rank": 4,
+            "seedPercent": 3.5,
+            "bestOffsetPercent": 14.5
+          },
+          {
+            "seconds": 8.0,
+            "rank": 4,
+            "seedPercent": 8.6,
+            "bestOffsetPercent": 9.3
+          },
+          {
+            "seconds": 10.0,
+            "rank": 4,
+            "seedPercent": 21.4,
+            "bestOffsetPercent": 32.8
+          },
+          {
+            "seconds": 12.0,
+            "rank": 4,
+            "seedPercent": 12.6,
+            "bestOffsetPercent": 24.2
+          },
+          {
+            "seconds": 14.01,
+            "rank": 1,
+            "seedPercent": 30.0,
+            "bestOffsetPercent": 28.3
+          },
+          {
+            "seconds": 16.01,
+            "rank": 4,
+            "seedPercent": 13.7,
+            "bestOffsetPercent": 24.2
+          },
+          {
+            "seconds": 18.01,
+            "rank": 5,
+            "seedPercent": 0.6,
+            "bestOffsetPercent": 9.7
+          },
+          {
+            "seconds": 20.01,
+            "rank": 4,
+            "seedPercent": 0.4,
+            "bestOffsetPercent": 3.7
+          },
+          {
+            "seconds": 22.01,
+            "rank": 4,
+            "seedPercent": 0.7,
+            "bestOffsetPercent": 4.3
+          },
+          {
+            "seconds": 24.01,
+            "rank": 3,
+            "seedPercent": 1.8,
+            "bestOffsetPercent": 3.0
+          },
+          {
+            "seconds": 26.01,
+            "rank": 4,
+            "seedPercent": 3.5,
+            "bestOffsetPercent": 26.8
+          },
+          {
+            "seconds": 28.01,
+            "rank": 4,
+            "seedPercent": 8.2,
+            "bestOffsetPercent": 28.5
+          },
+          {
+            "seconds": 30.01,
+            "rank": 1,
+            "seedPercent": 34.4,
+            "bestOffsetPercent": 34.3
+          },
+          {
+            "seconds": 32.01,
+            "rank": 3,
+            "seedPercent": 33.8,
+            "bestOffsetPercent": 41.6
+          }
+        ]
+      },
+      "controlFrames": 33,
+      "heights": {
+        "lisa": {
+          "all": {
+            "videoSeconds": 2.000776458007749,
+            "priorPhone": "lisa",
+            "matches": 22
+          },
+          "below": {
+            "videoSeconds": 2.000776458007749,
+            "priorPhone": "lisa",
+            "matches": 16
+          },
+          "level": null,
+          "above": null
+        },
+        "zoe": {
+          "all": {
+            "videoSeconds": 4.066636250005104,
+            "priorPhone": "lisa",
+            "matches": 88
+          },
+          "below": {
+            "videoSeconds": 4.066636250005104,
+            "priorPhone": "lisa",
+            "matches": 21
+          },
+          "level": null,
+          "above": null
+        }
+      },
+      "diff": 0.243,
+      "heading": 5.18,
+      "cold": [
+        {
+          "predict": 2.000776458007749,
+          "next": 4.001552291971166,
+          "agree": 0.14825556956704497
+        },
+        {
+          "predict": 6.002327875001356,
+          "next": 8.003102832997683,
+          "agree": 0.188131785847997
+        }
+      ]
+    }
+  },
+  "outdoor": {
+    "Zoe": {
+      "one": {
+        "frames": 280,
+        "validPixels": 6076549,
+        "predictionsOnValid": 409169,
+        "agreePixels": 405754,
+        "agreeFractionOfValid": 0.06677375595918011,
+        "agreeFractionOfPredicted": 0.9916538154161239
+      },
+      "three": {
+        "frames": 280,
+        "validPixels": 6076549,
+        "predictionsOnValid": 416622,
+        "agreePixels": 412523,
+        "agreeFractionOfValid": 0.06788771060679342,
+        "agreeFractionOfPredicted": 0.9901613452962158
+      },
+      "onePatch": {
+        "frames": 280,
+        "validPixels": 6076549,
+        "predictionsOnValid": 1092696,
+        "agreePixels": 1085134,
+        "agreeFractionOfValid": 0.17857734710935433,
+        "agreeFractionOfPredicted": 0.9930795024416672
+      },
+      "threePatch": {
+        "frames": 280,
+        "validPixels": 6076549,
+        "predictionsOnValid": 1104414,
+        "agreePixels": 1095610,
+        "agreeFractionOfValid": 0.18030135196803318,
+        "agreeFractionOfPredicted": 0.992028351686958
+      }
+    },
+    "Lisa": {
+      "one": {
+        "frames": 280,
+        "validPixels": 5098093,
+        "predictionsOnValid": 362018,
+        "agreePixels": 360886,
+        "agreeFractionOfValid": 0.07078843010513931,
+        "agreeFractionOfPredicted": 0.9968730836588235
+      },
+      "three": {
+        "frames": 280,
+        "validPixels": 5098093,
+        "predictionsOnValid": 363393,
+        "agreePixels": 362269,
+        "agreeFractionOfValid": 0.07105970801238816,
+        "agreeFractionOfPredicted": 0.9969069299628777
+      },
+      "onePatch": {
+        "frames": 280,
+        "validPixels": 5098093,
+        "predictionsOnValid": 907416,
+        "agreePixels": 904963,
+        "agreeFractionOfValid": 0.17751010034536444,
+        "agreeFractionOfPredicted": 0.9972967194759625
+      },
+      "threePatch": {
+        "frames": 280,
+        "validPixels": 5098093,
+        "predictionsOnValid": 910835,
+        "agreePixels": 908436,
+        "agreeFractionOfValid": 0.17819133546602622,
+        "agreeFractionOfPredicted": 0.9973661530354015
+      }
+    }
+  }
+}

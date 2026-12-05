@@ -1,0 +1,1503 @@
+{
+ "60/75": {
+  "total": 29,
+  "offlineSeconds": 2.52,
+  "summary": {
+   "old": {
+    "n": 29,
+    "top1": 2,
+    "top3": 11,
+    "first1": 17.92,
+    "stable": null,
+    "referenceMeanM": 16.33,
+    "blueMeanM": 11.11
+   },
+   "spatial": {
+    "n": 29,
+    "top1": 2,
+    "top3": 11,
+    "first1": 17.92,
+    "stable": null,
+    "referenceMeanM": 16.33,
+    "blueMeanM": 11.11
+   },
+   "temporal": {
+    "n": 29,
+    "top1": 1,
+    "top3": 9,
+    "first1": 21.92,
+    "stable": null,
+    "referenceMeanM": 16.03,
+    "blueMeanM": 10.99
+   }
+  },
+  "frames": [
+   {
+    "t": 0,
+    "count": 403,
+    "coarse": 1,
+    "old": {
+     "rank": null,
+     "topXY": [
+      710,
+      174
+     ],
+     "refM": null,
+     "blueM": 11.760457040538068
+    },
+    "spatial": {
+     "rank": null,
+     "topXY": [
+      710,
+      174
+     ],
+     "refM": null,
+     "blueM": 11.760457040538068
+    },
+    "temporal": {
+     "rank": null,
+     "topXY": [
+      710.0,
+      174.0
+     ],
+     "refM": null,
+     "blueM": 11.760457040538068
+    }
+   },
+   {
+    "t": 1.92,
+    "count": 404,
+    "coarse": 8,
+    "old": {
+     "rank": 2,
+     "topXY": [
+      848,
+      274
+     ],
+     "refM": 7.407937843841642,
+     "blueM": 5.683431782267425
+    },
+    "spatial": {
+     "rank": 2,
+     "topXY": [
+      848,
+      274
+     ],
+     "refM": 7.407937843841642,
+     "blueM": 5.683431782267425
+    },
+    "temporal": {
+     "rank": null,
+     "topXY": [
+      844.0,
+      272.0
+     ],
+     "refM": 6.725943309524616,
+     "blueM": 4.985720175980478
+    }
+   },
+   {
+    "t": 3.92,
+    "count": 403,
+    "coarse": 4,
+    "old": {
+     "rank": 3,
+     "topXY": [
+      834,
+      274
+     ],
+     "refM": 5.8441856408596555,
+     "blueM": 3.767345651479397
+    },
+    "spatial": {
+     "rank": 3,
+     "topXY": [
+      834,
+      274
+     ],
+     "refM": 5.8441856408596555,
+     "blueM": 3.767345651479397
+    },
+    "temporal": {
+     "rank": null,
+     "topXY": [
+      844.0,
+      272.0
+     ],
+     "refM": 6.721262152554302,
+     "blueM": 4.985720175980478
+    }
+   },
+   {
+    "t": 5.92,
+    "count": 402,
+    "coarse": 3,
+    "old": {
+     "rank": 3,
+     "topXY": [
+      848,
+      274
+     ],
+     "refM": 7.37689387674235,
+     "blueM": 5.683431782267425
+    },
+    "spatial": {
+     "rank": 3,
+     "topXY": [
+      848,
+      274
+     ],
+     "refM": 7.37689387674235,
+     "blueM": 5.683431782267425
+    },
+    "temporal": {
+     "rank": null,
+     "topXY": [
+      848.0,
+      274.0
+     ],
+     "refM": 7.37689387674235,
+     "blueM": 5.683431782267425
+    }
+   },
+   {
+    "t": 7.92,
+    "count": 402,
+    "coarse": 4,
+    "old": {
+     "rank": 3,
+     "topXY": [
+      848,
+      274
+     ],
+     "refM": 7.40272250969798,
+     "blueM": 5.683431782267425
+    },
+    "spatial": {
+     "rank": 3,
+     "topXY": [
+      848,
+      274
+     ],
+     "refM": 7.40272250969798,
+     "blueM": 5.683431782267425
+    },
+    "temporal": {
+     "rank": null,
+     "topXY": [
+      848.0,
+      274.0
+     ],
+     "refM": 7.40272250969798,
+     "blueM": 5.683431782267425
+    }
+   },
+   {
+    "t": 9.92,
+    "count": 403,
+    "coarse": 3,
+    "old": {
+     "rank": 2,
+     "topXY": [
+      848,
+      274
+     ],
+     "refM": 7.390090121725188,
+     "blueM": 5.683431782267425
+    },
+    "spatial": {
+     "rank": 2,
+     "topXY": [
+      848,
+      274
+     ],
+     "refM": 7.390090121725188,
+     "blueM": 5.683431782267425
+    },
+    "temporal": {
+     "rank": null,
+     "topXY": [
+      856.0,
+      254.0
+     ],
+     "refM": 7.190272404157711,
+     "blueM": 6.094021577489569
+    }
+   },
+   {
+    "t": 11.92,
+    "count": 402,
+    "coarse": 5,
+    "old": {
+     "rank": 3,
+     "topXY": [
+      874,
+      274
+     ],
+     "refM": 10.854204001539207,
+     "blueM": 9.42828393559127
+    },
+    "spatial": {
+     "rank": 3,
+     "topXY": [
+      874,
+      274
+     ],
+     "refM": 10.854204001539207,
+     "blueM": 9.42828393559127
+    },
+    "temporal": {
+     "rank": 3,
+     "topXY": [
+      856.0,
+      254.0
+     ],
+     "refM": 7.17563111933393,
+     "blueM": 6.094021577489569
+    }
+   },
+   {
+    "t": 13.92,
+    "count": 403,
+    "coarse": 2,
+    "old": {
+     "rank": 2,
+     "topXY": [
+      848,
+      272
+     ],
+     "refM": 7.196038737645253,
+     "blueM": 5.536295583019472
+    },
+    "spatial": {
+     "rank": 2,
+     "topXY": [
+      848,
+      272
+     ],
+     "refM": 7.196038737645253,
+     "blueM": 5.536295583019472
+    },
+    "temporal": {
+     "rank": 3,
+     "topXY": [
+      848.0,
+      272.0
+     ],
+     "refM": 7.196038737645253,
+     "blueM": 5.536295583019472
+    }
+   },
+   {
+    "t": 15.92,
+    "count": 405,
+    "coarse": 2,
+    "old": {
+     "rank": null,
+     "topXY": [
+      834,
+      274
+     ],
+     "refM": 5.8713375624679776,
+     "blueM": 3.767345651479397
+    },
+    "spatial": {
+     "rank": null,
+     "topXY": [
+      834,
+      274
+     ],
+     "refM": 5.8713375624679776,
+     "blueM": 3.767345651479397
+    },
+    "temporal": {
+     "rank": 3,
+     "topXY": [
+      848.0,
+      272.0
+     ],
+     "refM": 7.107178524120609,
+     "blueM": 5.536295583019472
+    }
+   },
+   {
+    "t": 17.92,
+    "count": 405,
+    "coarse": 3,
+    "old": {
+     "rank": 1,
+     "topXY": [
+      832,
+      292
+     ],
+     "refM": 8.456481022280057,
+     "blueM": 5.4247829228347895
+    },
+    "spatial": {
+     "rank": 1,
+     "topXY": [
+      832,
+      292
+     ],
+     "refM": 8.456481022280057,
+     "blueM": 5.4247829228347895
+    },
+    "temporal": {
+     "rank": 3,
+     "topXY": [
+      868.0,
+      270.0
+     ],
+     "refM": 9.496990687950996,
+     "blueM": 8.35389941381127
+    }
+   },
+   {
+    "t": 19.92,
+    "count": 405,
+    "coarse": 4,
+    "old": {
+     "rank": 1,
+     "topXY": [
+      832,
+      292
+     ],
+     "refM": 8.478693791530333,
+     "blueM": 5.4247829228347895
+    },
+    "spatial": {
+     "rank": 1,
+     "topXY": [
+      832,
+      292
+     ],
+     "refM": 8.478693791530333,
+     "blueM": 5.4247829228347895
+    },
+    "temporal": {
+     "rank": 2,
+     "topXY": [
+      850.0,
+      270.0
+     ],
+     "refM": 7.156022556460861,
+     "blueM": 5.689425409894941
+    }
+   },
+   {
+    "t": 21.92,
+    "count": 406,
+    "coarse": 16,
+    "old": {
+     "rank": null,
+     "topXY": [
+      836,
+      288
+     ],
+     "refM": 8.724240270720285,
+     "blueM": 5.353442382899557
+    },
+    "spatial": {
+     "rank": null,
+     "topXY": [
+      836,
+      288
+     ],
+     "refM": 8.724240270720285,
+     "blueM": 5.353442382899557
+    },
+    "temporal": {
+     "rank": 1,
+     "topXY": [
+      820.0,
+      288.0
+     ],
+     "refM": 8.090559225757726,
+     "blueM": 3.7480290868736392
+    }
+   },
+   {
+    "t": 23.93,
+    "count": 405,
+    "coarse": 78,
+    "old": {
+     "rank": null,
+     "topXY": [
+      848,
+      286
+     ],
+     "refM": 11.054902327129465,
+     "blueM": 6.602059024569127
+    },
+    "spatial": {
+     "rank": null,
+     "topXY": [
+      848,
+      286
+     ],
+     "refM": 11.054902327129465,
+     "blueM": 6.602059024569127
+    },
+    "temporal": {
+     "rank": 3,
+     "topXY": [
+      864.0,
+      258.0
+     ],
+     "refM": 10.254535271801291,
+     "blueM": 7.414441668965895
+    }
+   },
+   {
+    "t": 25.92,
+    "count": 405,
+    "coarse": 18,
+    "old": {
+     "rank": null,
+     "topXY": [
+      854,
+      290
+     ],
+     "refM": 13.641767552154578,
+     "blueM": 7.7278194734264325
+    },
+    "spatial": {
+     "rank": null,
+     "topXY": [
+      854,
+      290
+     ],
+     "refM": 13.641767552154578,
+     "blueM": 7.7278194734264325
+    },
+    "temporal": {
+     "rank": 3,
+     "topXY": [
+      874.0,
+      268.0
+     ],
+     "refM": 14.308962454574386,
+     "blueM": 9.192493678090354
+    }
+   },
+   {
+    "t": 27.92,
+    "count": 405,
+    "coarse": 1,
+    "old": {
+     "rank": 2,
+     "topXY": [
+      874,
+      254
+     ],
+     "refM": 15.533040363176006,
+     "blueM": 8.87982511517829
+    },
+    "spatial": {
+     "rank": 2,
+     "topXY": [
+      874,
+      254
+     ],
+     "refM": 15.533040363176006,
+     "blueM": 8.87982511517829
+    },
+    "temporal": {
+     "rank": 3,
+     "topXY": [
+      882.0,
+      278.0
+     ],
+     "refM": 17.910113744863,
+     "blueM": 10.809032734181296
+    }
+   },
+   {
+    "t": 29.93,
+    "count": 403,
+    "coarse": 21,
+    "old": {
+     "rank": null,
+     "topXY": [
+      876,
+      310
+     ],
+     "refM": 21.245386311942113,
+     "blueM": 12.331901994363118
+    },
+    "spatial": {
+     "rank": null,
+     "topXY": [
+      876,
+      310
+     ],
+     "refM": 21.245386311942113,
+     "blueM": 12.331901994363118
+    },
+    "temporal": {
+     "rank": null,
+     "topXY": [
+      846.0,
+      318.0
+     ],
+     "refM": 18.39362285644005,
+     "blueM": 9.944651306066353
+    }
+   },
+   {
+    "t": 31.92,
+    "count": 406,
+    "coarse": 126,
+    "old": {
+     "rank": null,
+     "topXY": [
+      944,
+      274
+     ],
+     "refM": 31.06584128987527,
+     "blueM": 20.12558051775182
+    },
+    "spatial": {
+     "rank": null,
+     "topXY": [
+      944,
+      274
+     ],
+     "refM": 31.06584128987527,
+     "blueM": 20.12558051775182
+    },
+    "temporal": {
+     "rank": null,
+     "topXY": [
+      916.0,
+      292.0
+     ],
+     "refM": 27.474084383803117,
+     "blueM": 16.54135693835382
+    }
+   },
+   {
+    "t": 33.92,
+    "count": 407,
+    "coarse": 115,
+    "old": {
+     "rank": null,
+     "topXY": [
+      958,
+      276
+     ],
+     "refM": 35.20312748511435,
+     "blueM": 22.333561270136645
+    },
+    "spatial": {
+     "rank": null,
+     "topXY": [
+      958,
+      276
+     ],
+     "refM": 35.20312748511435,
+     "blueM": 22.333561270136645
+    },
+    "temporal": {
+     "rank": null,
+     "topXY": [
+      934.0,
+      294.0
+     ],
+     "refM": 32.03820144551389,
+     "blueM": 19.301825349612443
+    }
+   },
+   {
+    "t": 35.94,
+    "count": 409,
+    "coarse": 199,
+    "old": {
+     "rank": null,
+     "topXY": [
+      968,
+      278
+     ],
+     "refM": 37.88988675947023,
+     "blueM": 23.923342800063942
+    },
+    "spatial": {
+     "rank": null,
+     "topXY": [
+      968,
+      278
+     ],
+     "refM": 37.88988675947023,
+     "blueM": 23.923342800063942
+    },
+    "temporal": {
+     "rank": null,
+     "topXY": [
+      968.0,
+      278.0
+     ],
+     "refM": 37.88988675947023,
+     "blueM": 23.923342800063942
+    }
+   },
+   {
+    "t": 37.94,
+    "count": 408,
+    "coarse": 89,
+    "old": {
+     "rank": null,
+     "topXY": [
+      970,
+      252
+     ],
+     "refM": 37.80493723433263,
+     "blueM": 23.803958449138445
+    },
+    "spatial": {
+     "rank": null,
+     "topXY": [
+      970,
+      252
+     ],
+     "refM": 37.80493723433263,
+     "blueM": 23.803958449138445
+    },
+    "temporal": {
+     "rank": null,
+     "topXY": [
+      970.0,
+      258.0
+     ],
+     "refM": 37.75511430258111,
+     "blueM": 23.85698508613816
+    }
+   },
+   {
+    "t": 39.94,
+    "count": 408,
+    "coarse": 168,
+    "old": {
+     "rank": null,
+     "topXY": [
+      970,
+      272
+     ],
+     "refM": 36.076568137438514,
+     "blueM": 24.107727319117554
+    },
+    "spatial": {
+     "rank": null,
+     "topXY": [
+      970,
+      272
+     ],
+     "refM": 36.076568137438514,
+     "blueM": 24.107727319117554
+    },
+    "temporal": {
+     "rank": null,
+     "topXY": [
+      962.0,
+      242.0
+     ],
+     "refM": 35.15024707772589,
+     "blueM": 22.548918961024516
+    }
+   },
+   {
+    "t": 41.94,
+    "count": 405,
+    "coarse": 95,
+    "old": {
+     "rank": null,
+     "topXY": [
+      934,
+      240
+     ],
+     "refM": 28.687577015475632,
+     "blueM": 18.19417372122555
+    },
+    "spatial": {
+     "rank": null,
+     "topXY": [
+      934,
+      240
+     ],
+     "refM": 28.687577015475632,
+     "blueM": 18.19417372122555
+    },
+    "temporal": {
+     "rank": null,
+     "topXY": [
+      956.0,
+      252.0
+     ],
+     "refM": 31.849608948817192,
+     "blueM": 21.619813362315757
+    }
+   },
+   {
+    "t": 43.94,
+    "count": 405,
+    "coarse": 123,
+    "old": {
+     "rank": null,
+     "topXY": [
+      942,
+      242
+     ],
+     "refM": 27.698306108384863,
+     "blueM": 19.428010343221285
+    },
+    "spatial": {
+     "rank": null,
+     "topXY": [
+      942,
+      242
+     ],
+     "refM": 27.698306108384863,
+     "blueM": 19.428010343221285
+    },
+    "temporal": {
+     "rank": null,
+     "topXY": [
+      936.0,
+      236.0
+     ],
+     "refM": 26.93421322294307,
+     "blueM": 18.54996691005625
+    }
+   },
+   {
+    "t": 45.94,
+    "count": 407,
+    "coarse": 68,
+    "old": {
+     "rank": null,
+     "topXY": [
+      934,
+      250
+     ],
+     "refM": 24.171737247485442,
+     "blueM": 18.175943752144516
+    },
+    "spatial": {
+     "rank": null,
+     "topXY": [
+      934,
+      250
+     ],
+     "refM": 24.171737247485442,
+     "blueM": 18.175943752144516
+    },
+    "temporal": {
+     "rank": null,
+     "topXY": [
+      922.0,
+      232.0
+     ],
+     "refM": 22.787646243656667,
+     "blueM": 16.447047558018525
+    }
+   },
+   {
+    "t": 47.95,
+    "count": 407,
+    "coarse": 83,
+    "old": {
+     "rank": null,
+     "topXY": [
+      916,
+      232
+     ],
+     "refM": 19.70994871858811,
+     "blueM": 15.51954913920979
+    },
+    "spatial": {
+     "rank": null,
+     "topXY": [
+      916,
+      232
+     ],
+     "refM": 19.70994871858811,
+     "blueM": 15.51954913920979
+    },
+    "temporal": {
+     "rank": null,
+     "topXY": [
+      908.0,
+      228.0
+     ],
+     "refM": 18.67159228953008,
+     "blueM": 14.386813589943692
+    }
+   },
+   {
+    "t": 49.94,
+    "count": 408,
+    "coarse": 45,
+    "old": {
+     "rank": null,
+     "topXY": [
+      872,
+      252
+     ],
+     "refM": 10.378354422724886,
+     "blueM": 8.532677533864891
+    },
+    "spatial": {
+     "rank": null,
+     "topXY": [
+      872,
+      252
+     ],
+     "refM": 10.378354422724886,
+     "blueM": 8.532677533864891
+    },
+    "temporal": {
+     "rank": null,
+     "topXY": [
+      878.0,
+      236.0
+     ],
+     "refM": 11.932908562070667,
+     "blueM": 9.561558262009674
+    }
+   },
+   {
+    "t": 51.94,
+    "count": 408,
+    "coarse": 45,
+    "old": {
+     "rank": null,
+     "topXY": [
+      852,
+      278
+     ],
+     "refM": 6.408001046671993,
+     "blueM": 6.531401814616168
+    },
+    "spatial": {
+     "rank": null,
+     "topXY": [
+      852,
+      278
+     ],
+     "refM": 6.408001046671993,
+     "blueM": 6.531401814616168
+    },
+    "temporal": {
+     "rank": null,
+     "topXY": [
+      866.0,
+      238.0
+     ],
+     "refM": 8.122181574581667,
+     "blueM": 7.662179029956071
+    }
+   },
+   {
+    "t": 53.94,
+    "count": 408,
+    "coarse": 30,
+    "old": {
+     "rank": 3,
+     "topXY": [
+      848,
+      278
+     ],
+     "refM": 6.950772328566115,
+     "blueM": 5.983948634391027
+    },
+    "spatial": {
+     "rank": 3,
+     "topXY": [
+      848,
+      278
+     ],
+     "refM": 6.950772328566115,
+     "blueM": 5.983948634391027
+    },
+    "temporal": {
+     "rank": null,
+     "topXY": [
+      848.0,
+      278.0
+     ],
+     "refM": 6.950772328566115,
+     "blueM": 5.983948634391027
+    }
+   },
+   {
+    "t": 55.94,
+    "count": 408,
+    "coarse": 39,
+    "old": {
+     "rank": null,
+     "topXY": [
+      852,
+      282
+     ],
+     "refM": 8.784616408344897,
+     "blueM": 6.83191866673977
+    },
+    "spatial": {
+     "rank": null,
+     "topXY": [
+      852,
+      282
+     ],
+     "refM": 8.784616408344897,
+     "blueM": 6.83191866673977
+    },
+    "temporal": {
+     "rank": null,
+     "topXY": [
+      852.0,
+      282.0
+     ],
+     "refM": 8.784616408344897,
+     "blueM": 6.83191866673977
+    }
+   }
+  ]
+ },
+ "30/130": {
+  "total": 16,
+  "offlineSeconds": 1.29,
+  "summary": {
+   "old": {
+    "n": 15,
+    "top1": 4,
+    "top3": 5,
+    "first1": 1.99,
+    "stable": null,
+    "referenceMeanM": 18.39,
+    "blueMeanM": null
+   },
+   "spatial": {
+    "n": 15,
+    "top1": 4,
+    "top3": 5,
+    "first1": 1.99,
+    "stable": null,
+    "referenceMeanM": 18.39,
+    "blueMeanM": null
+   },
+   "temporal": {
+    "n": 15,
+    "top1": 1,
+    "top3": 3,
+    "first1": 1.99,
+    "stable": null,
+    "referenceMeanM": 20.35,
+    "blueMeanM": null
+   }
+  },
+  "frames": [
+   {
+    "t": 0,
+    "count": 0,
+    "coarse": null,
+    "old": {
+     "rank": null,
+     "topXY": null,
+     "refM": null,
+     "blueM": null
+    },
+    "spatial": {
+     "rank": null,
+     "topXY": null,
+     "refM": null,
+     "blueM": null
+    },
+    "temporal": {
+     "rank": null,
+     "topXY": null,
+     "refM": null,
+     "blueM": null
+    }
+   },
+   {
+    "t": 1.99,
+    "count": 403,
+    "coarse": 3,
+    "old": {
+     "rank": 1,
+     "topXY": [
+      820,
+      288
+     ],
+     "refM": 7.693564681311432,
+     "blueM": null
+    },
+    "spatial": {
+     "rank": 1,
+     "topXY": [
+      820,
+      288
+     ],
+     "refM": 7.693564681311432,
+     "blueM": null
+    },
+    "temporal": {
+     "rank": 1,
+     "topXY": [
+      820.0,
+      288.0
+     ],
+     "refM": 7.693564681311432,
+     "blueM": null
+    }
+   },
+   {
+    "t": 4.04,
+    "count": 406,
+    "coarse": 13,
+    "old": {
+     "rank": 1,
+     "topXY": [
+      832,
+      272
+     ],
+     "refM": 7.581559048909829,
+     "blueM": null
+    },
+    "spatial": {
+     "rank": 1,
+     "topXY": [
+      832,
+      272
+     ],
+     "refM": 7.581559048909829,
+     "blueM": null
+    },
+    "temporal": {
+     "rank": 2,
+     "topXY": [
+      824.0,
+      304.0
+     ],
+     "refM": 11.795327627728701,
+     "blueM": null
+    }
+   },
+   {
+    "t": 6.08,
+    "count": 404,
+    "coarse": 16,
+    "old": {
+     "rank": null,
+     "topXY": [
+      838,
+      274
+     ],
+     "refM": 9.876080952478318,
+     "blueM": null
+    },
+    "spatial": {
+     "rank": null,
+     "topXY": [
+      838,
+      274
+     ],
+     "refM": 9.876080952478318,
+     "blueM": null
+    },
+    "temporal": {
+     "rank": null,
+     "topXY": [
+      844.0,
+      304.0
+     ],
+     "refM": 14.126022728311888,
+     "blueM": null
+    }
+   },
+   {
+    "t": 8.09,
+    "count": 405,
+    "coarse": 12,
+    "old": {
+     "rank": 1,
+     "topXY": [
+      822,
+      284
+     ],
+     "refM": 10.613913624684237,
+     "blueM": null
+    },
+    "spatial": {
+     "rank": 1,
+     "topXY": [
+      822,
+      284
+     ],
+     "refM": 10.613913624684237,
+     "blueM": null
+    },
+    "temporal": {
+     "rank": null,
+     "topXY": [
+      834.0,
+      248.0
+     ],
+     "refM": 8.738439949798387,
+     "blueM": null
+    }
+   },
+   {
+    "t": 10.13,
+    "count": 402,
+    "coarse": 15,
+    "old": {
+     "rank": null,
+     "topXY": [
+      848,
+      246
+     ],
+     "refM": 12.683666439848174,
+     "blueM": null
+    },
+    "spatial": {
+     "rank": null,
+     "topXY": [
+      848,
+      246
+     ],
+     "refM": 12.683666439848174,
+     "blueM": null
+    },
+    "temporal": {
+     "rank": null,
+     "topXY": [
+      904.0,
+      258.0
+     ],
+     "refM": 21.62201015026598,
+     "blueM": null
+    }
+   },
+   {
+    "t": 12.18,
+    "count": 409,
+    "coarse": 141,
+    "old": {
+     "rank": null,
+     "topXY": [
+      940,
+      272
+     ],
+     "refM": 29.54732327045243,
+     "blueM": null
+    },
+    "spatial": {
+     "rank": null,
+     "topXY": [
+      940,
+      272
+     ],
+     "refM": 29.54732327045243,
+     "blueM": null
+    },
+    "temporal": {
+     "rank": null,
+     "topXY": [
+      918.0,
+      260.0
+     ],
+     "refM": 25.841047311602196,
+     "blueM": null
+    }
+   },
+   {
+    "t": 14.2,
+    "count": 409,
+    "coarse": 104,
+    "old": {
+     "rank": null,
+     "topXY": [
+      952,
+      268
+     ],
+     "refM": 32.85319375666475,
+     "blueM": null
+    },
+    "spatial": {
+     "rank": null,
+     "topXY": [
+      952,
+      268
+     ],
+     "refM": 32.85319375666475,
+     "blueM": null
+    },
+    "temporal": {
+     "rank": null,
+     "topXY": [
+      938.0,
+      270.0
+     ],
+     "refM": 30.72658114766816,
+     "blueM": null
+    }
+   },
+   {
+    "t": 16.23,
+    "count": 409,
+    "coarse": 194,
+    "old": {
+     "rank": null,
+     "topXY": [
+      960,
+      270
+     ],
+     "refM": 34.593061043265536,
+     "blueM": null
+    },
+    "spatial": {
+     "rank": null,
+     "topXY": [
+      960,
+      270
+     ],
+     "refM": 34.593061043265536,
+     "blueM": null
+    },
+    "temporal": {
+     "rank": null,
+     "topXY": [
+      948.0,
+      262.0
+     ],
+     "refM": 32.6576483437337,
+     "blueM": null
+    }
+   },
+   {
+    "t": 18.28,
+    "count": 408,
+    "coarse": 83,
+    "old": {
+     "rank": null,
+     "topXY": [
+      966,
+      246
+     ],
+     "refM": 34.64234993855149,
+     "blueM": null
+    },
+    "spatial": {
+     "rank": null,
+     "topXY": [
+      966,
+      246
+     ],
+     "refM": 34.64234993855149,
+     "blueM": null
+    },
+    "temporal": {
+     "rank": null,
+     "topXY": [
+      964.0,
+      258.0
+     ],
+     "refM": 34.20540234060114,
+     "blueM": null
+    }
+   },
+   {
+    "t": 20.3,
+    "count": 407,
+    "coarse": 111,
+    "old": {
+     "rank": null,
+     "topXY": [
+      958,
+      242
+     ],
+     "refM": 31.521774210875527,
+     "blueM": null
+    },
+    "spatial": {
+     "rank": null,
+     "topXY": [
+      958,
+      242
+     ],
+     "refM": 31.521774210875527,
+     "blueM": null
+    },
+    "temporal": {
+     "rank": null,
+     "topXY": [
+      958.0,
+      236.0
+     ],
+     "refM": 31.662141411390284,
+     "blueM": null
+    }
+   },
+   {
+    "t": 22.35,
+    "count": 404,
+    "coarse": 155,
+    "old": {
+     "rank": null,
+     "topXY": [
+      948,
+      240
+     ],
+     "refM": 27.867548387763613,
+     "blueM": null
+    },
+    "spatial": {
+     "rank": null,
+     "topXY": [
+      948,
+      240
+     ],
+     "refM": 27.867548387763613,
+     "blueM": null
+    },
+    "temporal": {
+     "rank": null,
+     "topXY": [
+      948.0,
+      240.0
+     ],
+     "refM": 27.867548387763613,
+     "blueM": null
+    }
+   },
+   {
+    "t": 24.37,
+    "count": 409,
+    "coarse": 20,
+    "old": {
+     "rank": 2,
+     "topXY": [
+      900,
+      252
+     ],
+     "refM": 18.012507496322478,
+     "blueM": null
+    },
+    "spatial": {
+     "rank": 2,
+     "topXY": [
+      900,
+      252
+     ],
+     "refM": 18.012507496322478,
+     "blueM": null
+    },
+    "temporal": {
+     "rank": null,
+     "topXY": [
+      918.0,
+      254.0
+     ],
+     "refM": 20.781069677808773,
+     "blueM": null
+    }
+   },
+   {
+    "t": 26.4,
+    "count": 408,
+    "coarse": 1,
+    "old": {
+     "rank": 1,
+     "topXY": [
+      818,
+      260
+     ],
+     "refM": 3.014901291286114,
+     "blueM": null
+    },
+    "spatial": {
+     "rank": 1,
+     "topXY": [
+      818,
+      260
+     ],
+     "refM": 3.014901291286114,
+     "blueM": null
+    },
+    "temporal": {
+     "rank": 3,
+     "topXY": [
+      908.0,
+      250.0
+     ],
+     "refM": 17.152277122759028,
+     "blueM": null
+    }
+   },
+   {
+    "t": 28.44,
+    "count": 410,
+    "coarse": 27,
+    "old": {
+     "rank": null,
+     "topXY": [
+      864,
+      268
+     ],
+     "refM": 8.15231747952558,
+     "blueM": null
+    },
+    "spatial": {
+     "rank": null,
+     "topXY": [
+      864,
+      268
+     ],
+     "refM": 8.15231747952558,
+     "blueM": null
+    },
+    "temporal": {
+     "rank": null,
+     "topXY": [
+      894.0,
+      262.0
+     ],
+     "refM": 12.75594456659144,
+     "blueM": null
+    }
+   },
+   {
+    "t": 30.49,
+    "count": 409,
+    "coarse": 36,
+    "old": {
+     "rank": null,
+     "topXY": [
+      854,
+      278
+     ],
+     "refM": 7.187922151247073,
+     "blueM": null
+    },
+    "spatial": {
+     "rank": null,
+     "topXY": [
+      854,
+      278
+     ],
+     "refM": 7.187922151247073,
+     "blueM": null
+    },
+    "temporal": {
+     "rank": null,
+     "topXY": [
+      856.0,
+      280.0
+     ],
+     "refM": 7.627100113724972,
+     "blueM": null
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,55 @@
+[
+  {
+    "device": "Zoe",
+    "observations": 278180,
+    "displayPoints": 68839,
+    "frames": 54,
+    "poses": 271,
+    "framesRecorded": 55,
+    "posesRecorded": 272,
+    "trackingJumps": [
+      {
+        "atSeconds": 0.4,
+        "displacementM": 41.448
+      }
+    ],
+    "recordedWalkingM": 89.46,
+    "spanSeconds": 106.03,
+    "occupiedCellM": 0.08,
+    "pathLengthM": 90.2,
+    "boxMin": [
+      -56.42,
+      -1.43,
+      -5.68
+    ],
+    "boxMax": [
+      2.89,
+      3.93,
+      50.04
+    ]
+  },
+  {
+    "device": "Lisa",
+    "observations": 346251,
+    "displayPoints": 73949,
+    "frames": 55,
+    "poses": 272,
+    "framesRecorded": 55,
+    "posesRecorded": 272,
+    "trackingJumps": [],
+    "recordedWalkingM": 91.59,
+    "spanSeconds": 107.94,
+    "occupiedCellM": 0.08,
+    "pathLengthM": 92.39,
+    "boxMin": [
+      -36.71,
+      -1.61,
+      -5.95
+    ],
+    "boxMax": [
+      3.53,
+      3.1,
+      67.07
+    ]
+  }
+]
