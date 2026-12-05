@@ -1,11 +1,11 @@
 (() => {
   const el = key => document.getElementById('ask-' + key);
   const main = document.querySelector('main');
-  let selectedNode=null;
+  let selectedNode=null, selectedRect=null;
   let image = null;
   let section = 'Research portal', source = '';
   function select(text, node, figureImage = null) {
-    selectedNode=node; image = figureImage;
+    selectedNode=node; selectedRect=null; image = figureImage;
     el('preview').hidden = true;
     el('status').textContent = '';
     el('source').hidden = false;
@@ -88,11 +88,12 @@
       const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
       const ctx=canvas.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,w,h);
       trace(ctx,vertices.map(([px,py])=>[px-x,py-y]));ctx.clip();ctx.drawImage(capture,0,0);
-      select('Circled page area',node);el('preview').src=canvas.toDataURL('image/jpeg',.76);el('preview').hidden=false;el('source').open=true;
+      select('Circled page area',node);selectedRect={x:x+scrollX,y:y+scrollY,w,h};el('preview').src=canvas.toDataURL('image/jpeg',.76);el('preview').hidden=false;el('source').open=true;
     }catch(error){console.warn('Circle capture:',error.message);el('status').textContent='Could not capture this area. Select text or try again.';}
     openPanel(true);
   };
-  function spotlight(node){
+  function spotlight(node,rect){
+    if(rect){scrollTo({top:Math.max(0,rect.y-(innerHeight-rect.h)/2),behavior:'instant'});const spot=el('spot');Object.assign(spot.style,{left:(rect.x-scrollX)+'px',top:(rect.y-scrollY)+'px',width:rect.w+'px',height:rect.h+'px'});spot.hidden=false;return;}
     node=node.matches('section,main,.alg-block')?(node.querySelector('.bigstats,table,p')||node):node;
     node.scrollIntoView({block:'center',behavior:'instant'});
     const r=node.getBoundingClientRect(),spot=el('spot');
@@ -132,6 +133,7 @@
     el('status').textContent='Thinking…';
     try {
       const relevant=selectedNode || (/phone b|wall|墙/i.test(question)?(/tie|side wall|侧墙/i.test(question)?document.getElementById('side-wall-gate'):document.getElementById('held-out')):document.getElementById('progress')) || main;
+      const focusRect=selectedRect;
       const payload={prompt:['Answer in the question language. Give one short finding followed by at most three separate bullet lines: evidence, meaning, limitation. Use at most 100 words unless details are explicitly requested.',relevant.innerText?.slice(0,1400),section, evidence(), 'Previous exchange:',history.slice(-2).join('\n').slice(-2000),'Question:',question].join('\n').slice(0,13950)};
       if (!el('preview').hidden) payload.image=el('preview').src;
       else if (image?.naturalWidth) {
@@ -146,7 +148,7 @@
       if(!response.ok || !data.answer)throw Error(data.error || 'Request failed.');
       const row=appendTurn('assistant','');
       for(const line of data.answer.split(/\n+/).filter(Boolean)){const part=document.createElement('p');part.textContent=line.replace(/\*\*/g,'').replace(/^[-*] /,'• ');row.append(part);}
-      const show=document.createElement('button');show.textContent='Highlight evidence';show.onclick=()=>spotlight(relevant);row.append(show);
+      const show=document.createElement('button');show.textContent='Highlight evidence';show.onclick=()=>spotlight(relevant,focusRect);row.append(show);if(!el('panel').hidden)spotlight(relevant,focusRect);
       history.push(question,data.answer);
       const copy=document.createElement('button');copy.type='button';copy.textContent='Copy answer';
       copy.onclick=async()=>{try{await navigator.clipboard.writeText(data.answer);copy.textContent='Copied';}catch{el('status').textContent='Select the answer to copy it.';}};
