@@ -76,12 +76,20 @@
     if(vertices.length<3||w<8||h<8){openPanel(true);el('status').textContent='Draw a larger circle.';return;}
     const node=document.elementFromPoint(x+w/2,y+h/2)||main;
     try{
-      const capture=await html2canvas(document.body,{x:x+scrollX,y:y+scrollY,width:w,height:h,scale:1,logging:false,useCORS:true,ignoreElements:n=>['ask-bar','ask-box','ask-spot','ask-bubble'].includes(n.id)});
+      const capture=await (html2canvas.default || html2canvas)(document.body,{x:x+scrollX,y:y+scrollY,width:w,height:h,scale:1,logging:false,useCORS:true,imageTimeout:2000,
+        ignoreElements:n=>{
+          if(['ask-bar','ask-box','ask-spot','ask-bubble'].includes(n.id))return true;
+          return false;
+        },onclone:doc=>{
+          const patch=doc.createElement('style');
+          patch.textContent='*{border-color:#ccc!important;box-shadow:none!important;text-shadow:none!important}';
+          doc.head.append(patch);
+        }});
       const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
       const ctx=canvas.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,w,h);
       trace(ctx,vertices.map(([px,py])=>[px-x,py-y]));ctx.clip();ctx.drawImage(capture,0,0);
       select('Circled page area',node);el('preview').src=canvas.toDataURL('image/jpeg',.76);el('preview').hidden=false;el('source').open=true;
-    }catch{el('status').textContent='Could not capture this area. Select text or try again.';}
+    }catch(error){console.warn('Circle capture:',error.message);el('status').textContent='Could not capture this area. Select text or try again.';}
     openPanel(true);
   };
   function spotlight(node){
