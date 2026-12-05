@@ -1,0 +1,200 @@
+{
+  "60/75": {
+    "_reference": {
+      "fitResidualM": 0.184,
+      "clockOffsetS": -0.1
+    },
+    "All ARKit wall faces": {
+      "staysAtReferenceM": 0.16,
+      "prior": {
+        "2 m": {
+          "locked": 0,
+          "of": 16,
+          "before": 1.53,
+          "after": 2.68
+        },
+        "4 m": {
+          "locked": 0,
+          "of": 16,
+          "before": 3.25,
+          "after": 3.97
+        },
+        "6 m": {
+          "locked": 0,
+          "of": 16,
+          "before": 4.03,
+          "after": 3.97
+        }
+      },
+      "points": 2302,
+      "globalTopErrorsM": [
+        22.5,
+        38.7,
+        39.3,
+        72.4,
+        8.7
+      ]
+    },
+    "Straight walls only": {
+      "staysAtReferenceM": 0.49,
+      "prior": {
+        "2 m": {
+          "locked": 16,
+          "of": 16,
+          "before": 1.53,
+          "after": 0.51
+        },
+        "4 m": {
+          "locked": 13,
+          "of": 16,
+          "before": 3.25,
+          "after": 0.51
+        },
+        "6 m": {
+          "locked": 9,
+          "of": 16,
+          "before": 4.03,
+          "after": 0.51
+        }
+      },
+      "points": 175,
+      "globalTopErrorsM": [
+        8.3,
+        17.7,
+        73.0,
+        42.1,
+        68.2
+      ]
+    },
+    "Straight walls + free space": {
+      "staysAtReferenceM": 0.13,
+      "prior": {
+        "2 m": {
+          "locked": 16,
+          "of": 16,
+          "before": 1.53,
+          "after": 0.11
+        },
+        "4 m": {
+          "locked": 14,
+          "of": 16,
+          "before": 3.25,
+          "after": 0.11
+        },
+        "6 m": {
+          "locked": 9,
+          "of": 16,
+          "before": 4.03,
+          "after": 0.11
+        }
+      },
+      "points": 175,
+      "globalTopErrorsM": [
+        17.4,
+        72.8,
+        40.3,
+        13.7,
+        96.3
+      ]
+    }
+  },
+  "30/130": {
+    "_reference": {
+      "fitResidualM": 0.157,
+      "clockOffsetS": 0.05
+    },
+    "All ARKit wall faces": {
+      "staysAtReferenceM": 1.52,
+      "prior": {
+        "2 m": {
+          "locked": 0,
+          "of": 16,
+          "before": 2.24,
+          "after": 1.52
+        },
+        "4 m": {
+          "locked": 0,
+          "of": 16,
+          "before": 3.71,
+          "after": 1.52
+        },
+        "6 m": {
+          "locked": 0,
+          "of": 16,
+          "before": 4.39,
+          "after": 1.52
+        }
+      },
+      "points": 3254,
+      "globalTopErrorsM": [
+        73.2,
+        37.3,
+        25.8,
+        33.7,
+        70.0
+      ]
+    },
+    "Straight walls only": {
+      "staysAtReferenceM": 0.88,
+      "prior": {
+        "2 m": {
+          "locked": 0,
+          "of": 16,
+          "before": 2.24,
+          "after": 1.51
+        },
+        "4 m": {
+          "locked": 0,
+          "of": 16,
+          "before": 3.71,
+          "after": 1.51
+        },
+        "6 m": {
+          "locked": 0,
+          "of": 16,
+          "before": 4.39,
+          "after": 6.3
+        }
+      },
+      "points": 95,
+      "globalTopErrorsM": [
+        37.0,
+        68.3,
+        73.0,
+        40.0,
+        31.2
+      ]
+    },
+    "Straight walls + free space": {
+      "staysAtReferenceM": 0.23,
+      "prior": {
+        "2 m": {
+          "locked": 16,
+          "of": 16,
+          "before": 2.24,
+          "after": 0.19
+        },
+        "4 m": {
+          "locked": 12,
+          "of": 16,
+          "before": 3.71,
+          "after": 0.19
+        },
+        "6 m": {
+          "locked": 6,
+          "of": 16,
+          "before": 4.39,
+          "after": 6.55
+        }
+      },
+      "points": 95,
+      "globalTopErrorsM": [
+        12.8,
+        32.4,
+        20.4,
+        72.7,
+        81.0
+      ]
+    }
+  }
+}

@@ -207,12 +207,12 @@
   <section id="algorithm" class="section">
 <div class="eyebrow"><span>Algorithm</span></div>
 <h2>How a walk becomes a direction</h2>
-<p class="lede alg-lede">Six stages turn phone sensors into a turn cue. Five hold up in field replays. Placing the walk on the floor plan failed with every earlier matcher; a rebuilt matcher that starts at the entrance now locks on in both test walks. The rest of this section shows why and what changed.</p>
+<p class="lede alg-lede">Six stages turn phone sensors into a turn cue. Five hold up in field replays. Placing the walk on the floor plan failed with every earlier matcher. A rebuilt matcher that starts at the entrance locks on for the phone it was built on, but only partly for the second phone. The rest of this section shows why and what is next.</p>
 <ol class="pipeline" aria-label="Localization pipeline">
   <li class="ok"><b>Find the entrance</b><span>GPS ranks mapped doors; the camera confirms the crossing.</span><em>Works · Nov 29</em></li>
   <li class="ok"><b>Track motion</b><span>Phone visual-inertial odometry between frames.</span><em>Works</em></li>
   <li class="ok"><b>Build a local shape</b><span>Depth becomes walls, openings and free space.</span><em>Works</em></li>
-  <li class="warn"><a href="#plan-tracking"><b>Place it on the floor plan</b><span>Find where that shape sits on LL2.</span><em>Prototype · under 1 m from the entrance</em></a></li>
+  <li class="warn"><a href="#plan-tracking"><b>Place it on the floor plan</b><span>Find where that shape sits on LL2.</span><em>Prototype · held-out check mixed</em></a></li>
   <li class="ok"><b>Decide what to show</b><span>Withhold the cue while candidates disagree.</span><em>Works</em></li>
   <li class="warn"><b>Recognize a return visit</b><span>Reuse places verified in earlier scans.</span><em>Partial · 6 of 7 walks</em></li>
 </ol>
@@ -248,17 +248,34 @@
     <li><b>Search near the entrance</b><span>Every 1° and 16 cm within the entrance estimate's uncertainty, then sub-pixel refinement.</span><span class="was">Was: 24 headings × 1.25 m, whole site</span></li>
   </ol>
   <div class="bigstats">
-    <div class="ok"><strong>96 / 96</strong><span>Trials that lock on using straight walls only, from starts up to 6 m and 30° off, on both walks.</span></div>
+    <div class="ok"><strong>96 / 96</strong><span>Phone A trials that lock on using straight walls only, from starts up to 6 m and 30° off, on both walks.</span></div>
     <div class="ok"><strong>0.65–0.85 m</strong><span>Median distance from the reference after lock-on. The reference is itself a fitted alignment.</span></div>
     <div class="bad"><strong>19–78 m</strong><span>Error of the best whole-floor pick without the entrance. The entrance is required.</span></div>
   </div>
   <div class="verdicts">
     <div class="verdict ok"><b>Fewer, cleaner walls win</b><span>64–94 points on long straight walls beat 2,500–3,300 points from every ARKit wall face, which include clutter the plan never draws.</span></div>
     <div class="verdict warn"><b>Free space did not help yet</b><span>It broke the 60° / 75 mm walk and lost half the 6 m starts on 30° / 130 mm. Likely cause: the plan still draws glass, railings and seat rows where depth sees through.</span></div>
-    <div class="verdict warn"><b>Not yet a held-out result</b><span>Both walks were used to build the method. The next test is a new walk past doors, with tape-measured points.</span></div>
+    <div class="verdict warn"><b>Built on Phone A</b><span>Every setting was chosen on Phone A's two walks. The held-out check on Phone B follows.</span></div>
   </div>
   <div id="tracking-results"><p class="viz-cap">Loading results…</p></div>
   <a class="textlink" href="https://github.com/zoeyyyyyyyyyyy/spatial-duo-last-100-meters/tree/main/scanning-lab/evaluation/plan-registration">Code and per-trial results ↗</a>
+</div>
+
+<div class="alg-block" id="held-out">
+  <span class="kicker">Held-out sensor check</span>
+  <h3>The other phone: same routes, different walls</h3>
+  <p>Phone B rode the same rig as Phone A, turned 30–60° away, with its own ARKit session. None of its data was used to build the matcher. Its reference is its path time-aligned to Phone A's and fitted to Phone A's reference path (0.16–0.18 m residual).</p>
+  <div class="bigstats">
+    <div class="warn"><strong>38 / 96</strong><span>Phone B trials that lock on with straight walls only. Phone A: 96 / 96.</span></div>
+    <div class="warn"><strong>73 / 96</strong><span>Phone B trials that lock on with straight walls plus free space. Phone A: 38 / 96.</span></div>
+    <div class="bad"><strong>2 / 192</strong><span>Trials that lock on using every raw ARKit wall face, across both phones and walks.</span></div>
+  </div>
+  <div class="verdicts">
+    <div class="verdict bad"><b>Tuned to one phone</b><span>Straight walls fall from 96 / 96 to 38 / 96. On the 30° / 130 mm walk, Phone B settles 1.5 m from the reference from every start.</span></div>
+    <div class="verdict warn"><b>Free space flips</b><span>It helps Phone B and hurts Phone A. Which walls a phone happened to face decides which evidence works.</span></div>
+    <div class="verdict ok"><b>Next: use both phones</b><span>The rig sees two directions at once. Align the two phones by their paths (no plan needed), merge their walls into one frame, and match once.</span></div>
+  </div>
+  <div id="heldout-results"><p class="viz-cap">Loading results…</p></div>
 </div>
 
 <div class="alg-block" id="door-check">

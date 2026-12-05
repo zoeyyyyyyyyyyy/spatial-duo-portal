@@ -1,4 +1,4 @@
-@import url("tokens.css?v=20261205g");
+@import url("tokens.css?v=20261205h");
 /* Spatial Duo portal — matches the project deck: white, black, one blue, DM Sans. */
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 84px; }
@@ -667,3 +667,4 @@ i.dev.zoe { background: var(--zoe); } i.dev.lisa { background: var(--lisa); }
 .notebook summary::after, #references summary::after { width: 28px; height: 28px; }
 
 .bigstats .ok strong { color: var(--green); }
+.fig2 > .verdicts { grid-template-columns: 1fr; align-content: start; margin: 0; }
