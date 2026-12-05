@@ -1,5 +1,5 @@
-import {mountReplay} from './replay.js?v=20261205e';
-import {compare,delta,bars,stats,timeline,chip} from './viz.js?v=20261205e';
+import {mountReplay} from './replay.js?v=20261205f';
+import {compare,delta,bars,stats,timeline,chip} from './viz.js?v=20261205f';
 const $=s=>document.querySelector(s);
 const base='ll2-assets/';
 const get=async path=>{const r=await fetch(base+path);if(!r.ok)throw Error(path);return r.json()};
@@ -94,7 +94,7 @@ function loadGroup(index, preferred) {
 }
 async function initialize() {
   try {
-    const response = await fetch('archive/catalog.json?v=20261205pitch');
+    const response = await fetch('archive/catalog.json?v=20261205f');
     archive = await response.json();
   } catch { /* The two built-in collections remain available offline. */ }
   for (const [id,record] of Object.entries(archive)) {
@@ -121,10 +121,10 @@ async function change(){
  const id=++revision,k=picker.value,out=k.startsWith('outdoor');
  const uri=new URL(location.href);uri.searchParams.set('run',k);history.replaceState(null,'',uri);
  const a=archive[k];frame.hidden=Boolean(a&&!a.model);frame.style.height=a?.model?'780px':'550px';
- if(a){replay.replaceChildren();if(a.model){frame.src='archive/viewer.html?v=20261205pitch&model='+encodeURIComponent(a.model);const r=a.archive;
+ if(a){replay.replaceChildren();if(a.model){frame.src='archive/viewer.html?v=20261205f&model='+encodeURIComponent(a.model);const r=a.archive;
  $('#metrics').innerHTML=table(['Visual mismatch','Supported frames','Matched features'],[[r.error_cm?r.error_cm+' cm':'Unverified',r.supported_frames+' / '+r.tested_frames,r.matches]])+table(['Voxel width','Added occupied cells in displayed model'],Object.entries(a.coverage).map(([w,g])=>[Math.round(Number(w)*100)+' cm','+'+g+'%']))+(a.measured?table(['Phone','Observed yaw','Observed pitch','Moving frames'],Object.entries(a.measured).map(([device,m])=>[device,m.yaw+'°',m.pitch+'°',m.frames]))+'<p>Median camera orientation on moving keyframes, relative to local travel. Yaw gap compares the two phone medians.</p>':'')+'<p>Recomputed on the exhibited point samples. Grid size and registration affect apparent gain. Visual validation uses the archived held-out correspondences.</p>';
  }else{frame.removeAttribute('src');$('#metrics').innerHTML=table(['Depth keyframes','With usable rays','Accepted rays','Median rays per frame'],[[a.frames,a.usable,a.rays,a.median]])+'<p>Replayed the December pose-compensated depth filter on original keyframes. These counts measure available geometry. Floor-plan accuracy requires a separate location reference.</p>'}return}
- frame.src=base+'studies/cloud.html?v=20261205e&run='+encodeURIComponent(key(k))+'&cloud='+encodeURIComponent(params.get('cloud')||'');
+ frame.src=base+'studies/cloud.html?v=20261205f&run='+encodeURIComponent(key(k))+'&cloud='+encodeURIComponent(params.get('cloud')||'');
  const url=new URL(location.href);url.searchParams.set('run',k);history.replaceState(null,'',url);
  replay.replaceChildren();$('#metrics').textContent='Loading measurements…';
  try{

@@ -136,6 +136,20 @@ Every function in `viz.js` returns an HTML string.
 | `timeline({from, to, spans, points})` | A ground-truth span (green) against system events (blue) |
 | `.benchrow.best` / `.worst` / `.na` / `.cost` | Ranked rows in the live benchmark panels (`benchmark.js`) |
 
+### Explanations
+
+Use these to explain how a method works, not to report raw numbers.
+
+| Class | Use |
+|---|---|
+| `.pipeline` | Numbered stages in a row. Each `li` takes `ok`, `warn` or `bad`; the colored top edge and the `em` line show the stage's status. |
+| `.bigstats` | Three headline numbers with a one-line meaning. `.bad` / `.warn` tint the number. |
+| `.fig3`, `.fig2`, `.figrow` | Equal-width figure rows. Put the claim in bold at the start of each `figcaption`. |
+| `.howto` | Numbered method cards. `.was` names what the step replaced. |
+| `.notebook` | Experiment log. Each `details` gets a `.sum-t` title with a `small` subtitle and a verdict `chip`. |
+| `.reflist` | Reference links with a one-line note on why each matters. |
+| `.alg-block` | A titled block inside a long section: `.kicker`, then `h3`, then content. |
+
 ### 3D viewer
 
 `stage(host, { camera, control, box | getBox, home })` from `viewer-kit.js` adds:

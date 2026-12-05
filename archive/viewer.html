@@ -4,8 +4,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Scan comparison</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap">
-<link rel="stylesheet" href="../tokens.css?v=20261205e">
-<link rel="stylesheet" href="../viewer.css?v=20261205e">
+<link rel="stylesheet" href="../tokens.css?v=20261205f">
+<link rel="stylesheet" href="../viewer.css?v=20261205f">
 <style>
   #models { --zoe-color: var(--zoe); --lisa-color: var(--lisa); }
   .views { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -66,6 +66,6 @@
   // Report height to the portal so the iframe fits its content
   new ResizeObserver(() => parent.postMessage({ topic: 'spatial-cloud-height', height: document.body.scrollHeight + 6 }, location.origin)).observe(document.documentElement);
 </script>
-<script type="module" src="viewer.js?v=20261205pitch"></script>
+<script type="module" src="viewer.js?v=20261205f"></script>
 </body>
 </html>

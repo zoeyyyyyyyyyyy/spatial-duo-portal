@@ -7,9 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap">
-  <link rel="stylesheet" href="tokens.css?v=20261205e">
-  <link rel="stylesheet" href="site.css?v=20261205e">
-  <link rel="stylesheet" href="viewer.css?v=20261205e">
+  <link rel="stylesheet" href="tokens.css?v=20261205f">
+  <link rel="stylesheet" href="site.css?v=20261205f">
+  <link rel="stylesheet" href="viewer.css?v=20261205f">
   <style>
     /* page-only layout; every component below uses the production classes */
     .ds-wrap { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 56px; }
@@ -66,7 +66,7 @@
   <div class="ds-wrap">
     <aside class="ds-toc" aria-label="Contents">
       <a href="#principles">Principles</a><a href="#color">Color</a><a href="#type">Type</a><a href="#space">Space &amp; shape</a>
-      <a href="#controls">Controls</a><a href="#status">Status</a><a href="#data">Data</a><a href="#viewer">3D viewer</a><a href="#rules">Do / don’t</a>
+      <a href="#controls">Controls</a><a href="#status">Status</a><a href="#data">Data</a><a href="#explain">Explanations</a><a href="#viewer">3D viewer</a><a href="#rules">Do / don’t</a>
     </aside>
     <div>
       <section class="ds-hero">
@@ -162,8 +162,21 @@
           <div class="ds-demo"><div class="benchrow best"><span>60° / 75 mm</span><span><i style="width:18%"></i></span><strong>4.1 cm<em>Closest</em></strong></div><div class="benchrow"><span>30° / 130 mm</span><span><i style="width:35%"></i></span><strong>8.1 cm</strong></div><div class="benchrow worst"><span>30° / 110 mm</span><span><i style="width:100%"></i></span><strong>23.3 cm</strong></div><div class="benchrow na"><span>60° / 90 mm</span><span><i style="width:1.5%"></i></span><strong>Not measured</strong></div></div></div>
       </section>
 
+      <section class="ds-sec" id="explain">
+        <span class="kicker">08</span><h2>Explanations</h2>
+        <p class="lead">For showing how a method works and where it breaks. Status colors follow the same rules as data.</p>
+        <div class="ds-block"><h3>Pipeline · <code>.pipeline</code></h3><p>One card per stage; the top edge carries the status.</p>
+          <ol class="pipeline"><li class="ok"><b>Find the entrance</b><span>GPS ranks doors.</span><em>Works</em></li><li class="ok"><b>Track motion</b><span>Phone odometry.</span><em>Works</em></li><li class="ok"><b>Local shape</b><span>Depth to walls.</span><em>Works</em></li><li class="bad"><b>Place on plan</b><span>Match to LL2.</span><em>Failing</em></li><li class="ok"><b>Decide</b><span>Withhold if unsure.</span><em>Works</em></li><li class="warn"><b>Return visit</b><span>Reuse places.</span><em>Partial</em></li></ol></div>
+        <div class="ds-block"><h3>Headline numbers · <code>.bigstats</code></h3><p>Three numbers, each with what it means.</p>
+          <div class="bigstats"><div class="bad"><strong>24–60 m</strong><span>Median error of earlier matchers.</span></div><div class="bad"><strong>0</strong><span>Stable correct-hall decisions.</span></div><div class="warn"><strong>15 × 8 m</strong><span>Area one graded walk covers.</span></div></div></div>
+        <div class="ds-block"><h3>Method cards · <code>.howto</code></h3><p>Numbered changes, each naming what it replaced.</p>
+          <ol class="howto"><li><b>Walls-only plan</b><span>Long strokes inside the footprint.</span><span class="was">Was: every ink pixel</span></li><li><b>Straight walls</b><span>From ARKit's labeled mesh.</span><span class="was">Was: 9 rays per frame</span></li><li><b>Free space</b><span>Seen-through cells can't be walls.</span><span class="was">Was: 2 samples per ray</span></li><li><b>Search near the door</b><span>Within the entrance estimate.</span><span class="was">Was: whole site</span></li></ol></div>
+        <div class="ds-block"><h3>Lab notebook · <code>.notebook</code></h3><p>Every experiment stays one click away; the chip gives the result.</p>
+          <div class="notebook"><details><summary><span class="sum-t">Can a visible opening rule out a hall?<small>YOLOE / VLM opening detections</small></span><span class="chip warn">Wrong picks 22 → 13</span></summary><div class="study"><p>Full protocol, figures and data links go here.</p></div></details></div></div>
+      </section>
+
       <section class="ds-sec" id="viewer">
-        <span class="kicker">08</span><h2>3D viewer</h2>
+        <span class="kicker">09</span><h2>3D viewer</h2>
         <p class="lead">Point clouds sit on a dark stage (<code>.vk-stage</code>) with a title chip, a tool column, a legend and a one-time gesture hint. Built by <code>stage()</code> in <code>viewer-kit.js</code>; styles in <code>viewer.css</code>.</p>
         <div class="vk-stage ds-stage" aria-label="Viewer chrome example">
           <div class="fake">point cloud renders here</div>
@@ -175,7 +188,7 @@
       </section>
 
       <section class="ds-sec" id="rules">
-        <span class="kicker">09</span><h2>Do / don’t</h2>
+        <span class="kicker">10</span><h2>Do / don’t</h2>
         <div class="ds-rule">
           <div class="do"><h4>Do</h4><ul>
             <li>Mark one best value per metric, and say which direction is better.</li>
@@ -198,7 +211,7 @@
   <footer><strong>Spatial Duo design system</strong><div><a href="./">Back to the Portal</a><a href="https://github.com/zoeyyyyyyyyyyy/spatial-duo-portal/blob/main/DESIGN.md">DESIGN.md ↗</a></div></footer>
 </main>
 <script type="module">
-  import { compare, delta, bars, stats, timeline, chip } from './viz.js?v=20261205e';
+  import { compare, delta, bars, stats, timeline, chip } from './viz.js?v=20261205f';
   const css = n => getComputedStyle(document.documentElement).getPropertyValue('--' + n).trim();
   document.querySelectorAll('[data-swatches]').forEach(g => {
     g.innerHTML = g.dataset.swatches.split('|').map(x => {
