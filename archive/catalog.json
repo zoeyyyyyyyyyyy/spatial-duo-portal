@@ -17,7 +17,9 @@
       "depth_cm": "2.6",
       "depth_frames": "9",
       "depth_samples": "108005"
-    }
+    },
+    "spacingMm": 165,
+    "scene": "01"
   },
   "nov11--30_01": {
     "label": "Nov 11 \u00b7 Scene 01 \u00b7 30\u00b0 inward",
@@ -37,7 +39,9 @@
       "depth_cm": "17.7",
       "depth_frames": "5",
       "depth_samples": "26240"
-    }
+    },
+    "spacingMm": 165,
+    "scene": "01"
   },
   "nov11-30_01": {
     "label": "Nov 11 \u00b7 Scene 01 \u00b7 30\u00b0 outward",
@@ -57,7 +61,9 @@
       "depth_cm": "9.9",
       "depth_frames": "6",
       "depth_samples": "32328"
-    }
+    },
+    "spacingMm": 165,
+    "scene": "01"
   },
   "nov11-60_01": {
     "label": "Nov 11 \u00b7 Scene 01 \u00b7 60\u00b0 outward",
@@ -77,7 +83,9 @@
       "depth_cm": "5.3",
       "depth_frames": "5",
       "depth_samples": "4696"
-    }
+    },
+    "spacingMm": 165,
+    "scene": "01"
   },
   "nov11-0_02": {
     "label": "Nov 11 \u00b7 Scene 02 \u00b7 Parallel",
@@ -97,7 +105,9 @@
       "depth_cm": "5.6",
       "depth_frames": "6",
       "depth_samples": "21538"
-    }
+    },
+    "spacingMm": 165,
+    "scene": "02"
   },
   "nov11--30_02": {
     "label": "Nov 11 \u00b7 Scene 02 \u00b7 30\u00b0 inward",
@@ -117,7 +127,9 @@
       "depth_cm": "20.9",
       "depth_frames": "2",
       "depth_samples": "3159"
-    }
+    },
+    "spacingMm": 165,
+    "scene": "02"
   },
   "nov11-30_02": {
     "label": "Nov 11 \u00b7 Scene 02 \u00b7 30\u00b0 outward",
@@ -137,7 +149,9 @@
       "depth_cm": "17.7",
       "depth_frames": "5",
       "depth_samples": "18960"
-    }
+    },
+    "spacingMm": 165,
+    "scene": "02"
   },
   "nov11-60_02": {
     "label": "Nov 11 \u00b7 Scene 02 \u00b7 60\u00b0 outward",
@@ -157,7 +171,9 @@
       "depth_cm": "1.8",
       "depth_frames": "1",
       "depth_samples": "1845"
-    }
+    },
+    "spacingMm": 165,
+    "scene": "02"
   },
   "nov11-0_03": {
     "label": "Nov 11 \u00b7 Scene 03 \u00b7 Parallel",
@@ -177,7 +193,9 @@
       "depth_cm": "23.0",
       "depth_frames": "7",
       "depth_samples": "30967"
-    }
+    },
+    "spacingMm": 165,
+    "scene": "03"
   },
   "nov11--30_03": {
     "label": "Nov 11 \u00b7 Scene 03 \u00b7 30\u00b0 inward",
@@ -197,7 +215,9 @@
       "depth_cm": "31.7",
       "depth_frames": "3",
       "depth_samples": "1884"
-    }
+    },
+    "spacingMm": 165,
+    "scene": "03"
   },
   "nov11-30_03": {
     "label": "Nov 11 \u00b7 Scene 03 \u00b7 30\u00b0 outward",
@@ -217,7 +237,9 @@
       "depth_cm": "18.1",
       "depth_frames": "4",
       "depth_samples": "6738"
-    }
+    },
+    "spacingMm": 165,
+    "scene": "03"
   },
   "nov11-60_03": {
     "label": "Nov 11 \u00b7 Scene 03 \u00b7 60\u00b0 outward",
@@ -237,7 +259,9 @@
       "depth_cm": "",
       "depth_frames": "0",
       "depth_samples": "0"
-    }
+    },
+    "spacingMm": 165,
+    "scene": "03"
   },
   "nov11-down30": {
     "label": "Nov 11 \u00b7 Pitch down 30\u00b0",
@@ -257,7 +281,9 @@
       "depth_cm": "5.2",
       "depth_frames": "9",
       "depth_samples": "68038"
-    }
+    },
+    "spacingMm": 165,
+    "scene": null
   },
   "nov11-up15": {
     "label": "Nov 11 \u00b7 Pitch up 15\u00b0",
@@ -277,7 +303,9 @@
       "depth_cm": "5.6",
       "depth_frames": "9",
       "depth_samples": "73788"
-    }
+    },
+    "spacingMm": 165,
+    "scene": null
   },
   "nov11-up30": {
     "label": "Nov 11 \u00b7 Pitch up 30\u00b0",
@@ -297,7 +325,9 @@
       "depth_cm": "3.8",
       "depth_frames": "7",
       "depth_samples": "48489"
-    }
+    },
+    "spacingMm": 165,
+    "scene": null
   },
   "10-27": {
     "label": "Oct 27 \u00b7 Zoe walk",

@@ -18,14 +18,34 @@ study('From the street to the entrance','<p>On November 29 the offline rule sele
 const picker=$('#run'),frame=$('#cloud'),replay=$('#replay'),params=new URLSearchParams(location.search);
 const runs=['30/75','30/90','30/110','30/130','30/170','60/75','60/90','60/110','outdoor','outdoor-20261129'];
 const name=k=>k==='outdoor'?'November 27 · Outside to FL1':k==='outdoor-20261129'?'November 29 · Building perimeter to FL1':'LL2 · '+k.replace('/','° / ')+' mm';
-let archive={};
-const categories=['LL2 rigs','Outdoor entries','November 11 atlas','Early walks'];
-const groups=[runs.slice(0,8),runs.slice(8),[],[]];
+let archive={}, rigRows=[], measuredAngles=[];
+const categories=['Scene 01 · LL2','Scene 02','Scene 03','Outdoor → FL1','Scene unassigned'];
+const groups=[runs.slice(0,8),[],[],runs.slice(8),[]];
 const collection = $('#collection');
+function recordingLabel(id) {
+  const item=archive[id];
+  if(item?.model) return item.label.replace(/Nov 11 · (Scene [0-9]+ · )?/, '')+' · '+item.spacingMm+' mm';
+  return item?.label || name(id).replace('LL2 · ','');
+}
+function sceneResults() {
+  const rows=[];
+  for(const id of groups[Number(collection.value)]) {
+    const archived=archive[id]?.archive;
+    const rig=rigRows.find(r=>String(r.mm)===key(id));
+    if(!archived && !rig) continue;
+    const angle=measuredAngles.find(a=>a[0]===id);
+    const error=archived?archived.error_cm:rig.audit?.after;
+    rows.push([recordingLabel(id),angle?angle[5]+'°':'—','+'+(archived?archived.gain_pct:rig.gain)+'%',
+      error!=null && error!==''?error+' cm':'Unverified',
+      archived?archived.supported_frames+' / '+archived.tested_frames:(rig.audit?.test??'—')]);
+  }
+  $('#scene-results').innerHTML=rows.length?'<h3>Results in this scene</h3>'+table(['Mount setting','Measured yaw gap','Added cells','Visual mismatch','Test frames¹'],rows)+'<p>¹ November 11 lists supported / tested frames. Later walks list held-out matched frames. Coverage depends on alignment and sampling. A dash means the measurement is unavailable.</p>':'';
+}
 function loadGroup(index, preferred) {
   collection.value = String(index);
-  picker.replaceChildren(...groups[index].map(k => new Option(archive[k]?.label || name(k), k)));
+  picker.replaceChildren(...groups[index].map(k => new Option(recordingLabel(k), k)));
   if (groups[index].includes(preferred)) picker.value = preferred;
+  sceneResults();
   change();
 }
 async function initialize() {
@@ -33,8 +53,11 @@ async function initialize() {
     const response = await fetch('archive/catalog.json');
     archive = await response.json();
   } catch { /* The two built-in collections remain available offline. */ }
-  groups[2] = Object.keys(archive).filter(k => k.startsWith('nov11'));
-  groups[3] = Object.keys(archive).filter(k => !k.startsWith('nov11'));
+  for (const [id,record] of Object.entries(archive)) {
+    const group = record.scene ? Number(record.scene)-1 : 4;
+    groups[group].push(id);
+  }
+  try { [rigRows,measuredAngles]=await Promise.all([get('results.json'),get('studies/ll2-angles.json')]); } catch {}
   categories.forEach((label,i) => {
     if (groups[i].length) collection.add(new Option(label + ' · ' + groups[i].length, String(i)));
   });
