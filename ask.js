@@ -7,13 +7,13 @@
     image = figureImage;
     el('preview').hidden = true;
     el('status').textContent = '';
-    el('copy').hidden = true;
+    el('source').hidden = false;
     const block = node.closest('[id]:is(section,article,details), section');
     section = block?.querySelector('h2,h3,summary')?.textContent.trim() || 'Research portal';
     source = block?.id || '';
     el('location').textContent = section;
     el('context').value = text;
-    el('answer').textContent = '';
+
   }
   document.addEventListener('selectionchange', () => {
     const selection = getSelection();
@@ -96,51 +96,63 @@
     canvas.getContext('2d').drawImage(img,(b.left-b.r.left)*sx,(b.top-b.r.top)*sy,b.w*sx,b.h*sy,0,0,canvas.width,canvas.height);
     const caption = img.closest('figure')?.querySelector('figcaption') || (img.nextElementSibling?.matches('p') ? img.nextElementSibling : null);
     select(['Selected detail from '+(img.alt || 'this figure'), caption?.innerText].filter(Boolean).join('\n'),img);
-    el('preview').src=canvas.toDataURL('image/jpeg',.78);el('preview').hidden=false;
+    el('source').open=true;el('preview').src=canvas.toDataURL('image/jpeg',.78);el('preview').hidden=false;
   });
-  function promptText() {
-    const passage = el('context').value.trim();
-    if (!passage) { el('status').textContent = 'Select a passage or paste one above.'; return ''; }
-    const url = new URL(location.href);
-    url.hash = source;
-    return ['Explain this Spatial Duo research in the language of the question. Use the quoted evidence, explain terms and numbers, and identify any missing evidence.',section,url.href,passage,el('question').value.trim() || 'What does this mean?'].join('\n\n');
+  const history = [];
+  const thread = el('thread');
+  function appendTurn(kind, text) {
+    const row = document.createElement('div');
+    row.className = 'turn ' + kind;
+    row.textContent = text;
+    thread.append(row);
+    thread.scrollTop = thread.scrollHeight;
+    return row;
   }
-  el('copy').onclick = async () => {
-    try { await navigator.clipboard.writeText(el('answer').textContent); el('status').textContent = 'Answer copied.'; }
-    catch { const range = document.createRange(); range.selectNodeContents(el('answer')); getSelection().removeAllRanges(); getSelection().addRange(range); el('status').textContent = 'Answer selected. Use your device’s Copy command.'; }
-  };
-  el('suggest').onclick = () => {
-    el('question').value = 'Explain this result and what the evidence supports.';
-    el('question').focus();
-  };
-  el('run').onclick = async () => {
-    const text = promptText();
-    if (!text) return;
-    el('run').disabled = true;
-    el('copy').hidden = true;
-    el('answer').textContent = '';
-    el('status').textContent = 'Reading your selection…';
+  function evidence() {
+    const excerpt = el('context').value.trim();
+    const project = [main.querySelector('.hero'), document.getElementById('progress'),
+      document.getElementById('paired-wall-results'), document.getElementById('scene1-holdout')].map(n => n?.innerText?.trim().slice(0,1500)).filter(Boolean);
+    return [excerpt.slice(0,4500), ...project,
+      'LL2 held-out check, 96 local perturbation trials per method: all wall faces A 2 B 0; straight walls A 96 B 38; straight walls plus free space A 38 B 73. These are repeated starts on two walks, not 96 independent routes. Whole-floor localization remains unresolved. The plan is 0.156 m per pixel. Door candidates were 1.3–3.6 m from ARKit doors; no door term was added.'
+    ].join('\n');
+  }
+  async function submit(question) {
+    if (el('run').disabled) return;
+    el('welcome').hidden=true;
+    const spoken=appendTurn('user', question);
+    const words=Array.from(new Intl.Segmenter(undefined,{granularity:'word'}).segment(question), w=>w.segment);
+    spoken.replaceChildren(...words.map((word,i)=>{const span=document.createElement('span');span.textContent=word;span.style.animationDelay=Math.min(i*55,650)+'ms';return span;}));
+    el('question').value='';
+    el('run').disabled=true;
+    el('panel').dataset.phase='speaking';
+    const thinking=setTimeout(()=>{el('panel').dataset.phase='thinking';},Math.min(850,words.length*70));
+    el('status').textContent='Thinking…';
     try {
-      const payload = {prompt:text};
+      const payload={prompt:[section, evidence(), 'Previous exchange:',history.slice(-2).join('\n').slice(-2000),'Question:',question].join('\n').slice(0,13950)};
       if (!el('preview').hidden) payload.image=el('preview').src;
       else if (image?.naturalWidth) {
-        const canvas = document.createElement('canvas');
-        const scale = Math.min(1, 1200 / Math.max(image.naturalWidth,image.naturalHeight));
-        canvas.width = Math.round(image.naturalWidth*scale);
-        canvas.height = Math.round(image.naturalHeight*scale);
+        const canvas=document.createElement('canvas');
+        const scale=Math.min(1,1100/Math.max(image.naturalWidth,image.naturalHeight));
+        canvas.width=Math.round(image.naturalWidth*scale); canvas.height=Math.round(image.naturalHeight*scale);
         canvas.getContext('2d').drawImage(image,0,0,canvas.width,canvas.height);
-        payload.image = canvas.toDataURL('image/jpeg',0.75);
+        payload.image=canvas.toDataURL('image/jpeg',.72);
       }
-      const endpoint = document.querySelector('meta[name="portal-ask-endpoint"]').content;
-      const response = await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(60000)});
-      const data = await response.json();
-      if (!response.ok || !data.answer) throw Error(data.error || 'Unable to answer. Try again.');
-      if (text === promptText()) {
-        el('answer').textContent = data.answer;
-        el('copy').hidden = false;
-        el('status').textContent = 'AI response';
-      }
-    } catch (error) {el('status').textContent = error.message || 'Unable to reach the AI service.';}
-    finally {el('run').disabled = false;}
-  };
+      const response=await fetch(document.querySelector('meta[name="portal-ask-endpoint"]').content,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(60000)});
+      const data=await response.json();
+      if(!response.ok || !data.answer)throw Error(data.error || 'Request failed.');
+      const row=appendTurn('assistant',data.answer);
+      history.push(question,data.answer);
+      const copy=document.createElement('button');copy.type='button';copy.textContent='Copy answer';
+      copy.onclick=async()=>{try{await navigator.clipboard.writeText(data.answer);copy.textContent='Copied';}catch{el('status').textContent='Select the answer to copy it.';}};
+      row.append(copy);el('status').textContent='';thread.scrollTop=thread.scrollHeight;
+    } catch(error) {
+      el('status').textContent=(error.message || 'Connection failed.')+' Try again.';
+      if(!el('question').value)el('question').value=question;
+    } finally {
+      clearTimeout(thinking);el('run').disabled=false;el('panel').dataset.phase='conversation';
+      el('question').placeholder='Ask a follow-up…';
+    }
+  }
+  el('form').onsubmit=e=>{e.preventDefault();submit(el('question').value.trim() || (el('context').value?'Explain the selected evidence.':'Summarize the current findings.'));};
+  el('prompts').onclick=e=>{if(e.target.matches('button'))submit(e.target.textContent);};
 })();

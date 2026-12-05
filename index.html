@@ -12,8 +12,8 @@
   <script defer src="site.js?v=20261205h"></script>
   <script type="module" src="benchmark.js?v=20261205h"></script>
   <script defer src="device-labels.js?v=20261205h"></script>
-<link rel="stylesheet" href="ask.css?v=listen1">
-<script defer src="ask.js?v=listen1"></script>
+<link rel="stylesheet" href="ask.css?v=listen4">
+<script defer src="ask.js?v=listen4"></script>
 <meta name="portal-ask-endpoint" content="https://spatial-duo-ask.zoeartcenter.workers.dev/ask">
 </head>
 <body>
@@ -396,14 +396,14 @@
 <aside id="ask-bar" aria-label="Ask AI">
 <button id="ask-toggle" aria-expanded="false" aria-controls="ask-panel">Ask AI</button>
 <section id="ask-panel" hidden aria-label="Research assistant">
-<header><h2>Ask AI</h2><span id="ask-location">Research portal</span></header>
-<label class="ask-source">Selection<textarea id="ask-context" rows="2" placeholder="Highlight a passage, select a figure, or paste an excerpt."></textarea></label>
-<button id="ask-region" type="button">Select figure area</button><img id="ask-preview" hidden alt="Selected figure area">
-<label class="ask-question">Your question<textarea id="ask-question" rows="2" placeholder="What would you like to understand?"></textarea></label>
-<div class="ask-actions"><button id="ask-suggest" type="button">Explain this result</button><button id="ask-run">Ask ↗</button></div>
-<p id="ask-status" role="status"></p><div id="ask-answer" aria-live="polite"></div><button id="ask-copy" hidden>Copy answer</button></section></aside>
+<div id="ask-light" aria-hidden="true"></div><header><span id="ask-location">Spatial Duo</span><button type="button" id="ask-region">Select figure area</button></header>
+<details id="ask-source" hidden><summary>Selected evidence</summary><textarea id="ask-context" rows="2" aria-label="Selected evidence"></textarea><img id="ask-preview" hidden alt="Selected figure area"></details>
+<div id="ask-thread" role="log" aria-label="Conversation"><div id="ask-welcome"><h2>How can I help?</h2><div id="ask-prompts"><button>Why two phones?</button><button>What did Phone B reveal?</button><button>Why skip door matching?</button></div></div></div>
+<p id="ask-status" role="status"></p>
+<form id="ask-form"><input id="ask-question" aria-label="Your question" placeholder="Ask about this research…" maxlength="1800" autocomplete="off"><button id="ask-run" type="submit">Ask ↗</button></form></section></aside>
 <script type="module" src="portal.js?v=20261205h"></script>
 <script type="module" src="depth-benchmark.js?v=20261205h"></script>
 <script type="module" src="algorithm.js?v=20261205h"></script>
+<script defer src="vendor/listen-beam.js?v=1"></script>
 </body>
 </html>

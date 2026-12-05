@@ -22,3 +22,28 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
 @keyframes ask-open{from{opacity:0;transform:translate(-50%,7px) scale(.98)}}
 @keyframes ask-think{to{box-shadow:0 8px 32px #79a6f780}}
 @media(prefers-reduced-motion:reduce){#ask-panel,#ask-panel:has(#ask-run:disabled),#ask-toggle{animation:none;transition:none}}
+#ask-panel{width:min(420px,calc(100vw - 24px));height:min(475px,calc(100dvh - 92px));background:#252525;color:#fafafa;border:1px solid #383838;padding:18px;overflow:hidden;border-radius:28px;isolation:isolate}
+#ask-panel:not([hidden]){display:flex;flex-direction:column;gap:8px}
+#ask-panel::after{content:"";position:absolute;pointer-events:none;z-index:-1;bottom:-30px;left:12%;width:76%;height:42px;background:linear-gradient(90deg,#af5734,#e7aa67,#ab527c);filter:blur(18px);opacity:.48}
+#ask-panel[data-phase=thinking]::after{animation:ask-beam 1.4s ease-in-out infinite alternate}
+@keyframes ask-beam{to{transform:translateX(14%) scaleY(2);opacity:.95}}
+#ask-panel header{margin:0;align-items:center}#ask-location{color:#bbb;max-width:50%}
+#ask-panel button:not(#ask-run){color:#eee;background:#292929;border:1px solid #484848;border-radius:99px;padding:7px 12px;font-size:13px}
+#ask-panel button:hover:not(:disabled){background:#47403e}
+#ask-thread{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
+#ask-welcome:not([hidden]){display:grid;grid-template-rows:1fr auto;height:100%;align-items:center;text-align:center}
+#ask-welcome h2{font-size:clamp(28px,5vw,35px);font-weight:480;color:white}
+#ask-prompts{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;padding:0 5px 12px}
+#ask-form{display:flex;gap:6px;background:#171717;padding:5px;border:1px solid #454545;border-radius:18px}
+#ask-question{flex:1;min-width:0;background:transparent;color:#fff;border:0;font:inherit;padding:8px;outline-offset:-2px}
+#ask-run{background:#eee;color:#222}#ask-panel #ask-run:hover{background:#f3c6ae}
+#ask-status{color:#ffc9a4;margin:0;font-size:13px}
+#ask-source{font-size:13px;color:#ddd;max-height:28%;overflow:auto}
+#ask-thread .turn{white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;font-size:15px;line-height:1.55;border-radius:16px;margin:10px 0;animation:ask-arrive .25s ease-out}
+.turn.user{background:#48413c;margin-left:14%!important}.turn.assistant{background:#303030;margin-right:4%!important}.turn button{display:block;margin-top:12px}
+@keyframes ask-arrive{from{opacity:0;transform:translateY(5px)}}
+@media(prefers-reduced-motion:reduce){#ask-panel[data-phase=thinking]::after,#ask-thread .turn{animation:none}}
+#ask-light{position:absolute;inset:0;pointer-events:none;z-index:-1}#ask-panel::after{display:none}
+#ask-panel[data-phase=speaking] .turn.user:last-child{background:transparent;margin:12% auto!important;text-align:center;font-size:20px}
+.turn.user span{animation:listen-word .3s both}@keyframes listen-word{from{opacity:.3}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.turn.user span{animation:none}}
