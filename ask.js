@@ -1,8 +1,11 @@
 (() => {
   const el = key => document.getElementById('ask-' + key);
   const main = document.querySelector('main');
+  let image = null;
   let section = 'Research portal', source = '';
-  function select(text, node) {
+  function select(text, node, figureImage = null) {
+    image = figureImage;
+    el('copy').hidden = true;
     const block = node.closest('[id]:is(section,article,details), section');
     section = block?.querySelector('h2,h3,summary')?.textContent.trim() || 'Research portal';
     source = block?.id || '';
@@ -25,12 +28,12 @@
     const figure = target.closest('figure') || target;
     const caption = figure.innerText?.trim() || '';
     const alt = (figure.matches('img') ? figure : figure.querySelector('img'))?.alt || '';
-    if (caption || alt) select([alt,caption].filter(Boolean).join('\n'), figure);
+    if (caption || alt) select([alt,caption].filter(Boolean).join('\n'), figure, figure.matches('img') ? figure : figure.querySelector('img'));
   });
   el('toggle').onclick = () => {
     const panel = el('panel');
     panel.hidden = !panel.hidden;
-    el('toggle').textContent = panel.hidden ? 'Open' : 'Close';
+    el('toggle').textContent = panel.hidden ? 'Ask AI' : 'Close';
     el('toggle').setAttribute('aria-expanded', String(!panel.hidden));
     if (!panel.hidden) el('question').focus();
   };
@@ -42,10 +45,8 @@
     return ['Explain this Spatial Duo research in the language of the question. Use the quoted evidence, explain terms and numbers, and identify any missing evidence.',section,url.href,passage,el('question').value.trim() || 'What does this mean?'].join('\n\n');
   }
   el('copy').onclick = async () => {
-    const text = promptText();
-    if (!text) return;
-    try { await navigator.clipboard.writeText(text); el('status').textContent = 'Prompt copied.'; }
-    catch { el('answer').textContent = text; el('status').textContent = 'Select and copy the prompt below.'; }
+    try { await navigator.clipboard.writeText(el('answer').textContent); el('status').textContent = 'Answer copied.'; }
+    catch { const range = document.createRange(); range.selectNodeContents(el('answer')); getSelection().removeAllRanges(); getSelection().addRange(range); el('status').textContent = 'Answer selected. Use your device’s Copy command.'; }
   };
   const notesKey = 'spatial-duo-annotations-v1';
   function notes() { return JSON.parse(localStorage.getItem(notesKey) || '[]'); }
@@ -67,16 +68,30 @@
   el('run').onclick = async () => {
     const text = promptText();
     if (!text) return;
-    let session;
     el('run').disabled = true;
+    el('copy').hidden = true;
     el('answer').textContent = '';
+    el('status').textContent = 'Reading your selection…';
     try {
-      if (!window.LanguageModel || await LanguageModel.availability() === 'unavailable') throw Error();
-      el('status').textContent = 'Preparing on-device AI…';
-      session = await LanguageModel.create();
-      const result = await session.prompt(text);
-      if (text === promptText()) {el('answer').textContent = result; el('status').textContent = 'On-device AI response';}
-    } catch { el('status').textContent = 'On-device AI is unavailable here. Choose Copy prompt, then paste it into ChatGPT.'; }
-    finally {session?.destroy();el('run').disabled = false;}
+      const payload = {prompt:text};
+      if (image?.naturalWidth) {
+        const canvas = document.createElement('canvas');
+        const scale = Math.min(1, 1200 / Math.max(image.naturalWidth,image.naturalHeight));
+        canvas.width = Math.round(image.naturalWidth*scale);
+        canvas.height = Math.round(image.naturalHeight*scale);
+        canvas.getContext('2d').drawImage(image,0,0,canvas.width,canvas.height);
+        payload.image = canvas.toDataURL('image/jpeg',0.75);
+      }
+      const endpoint = document.querySelector('meta[name="portal-ask-endpoint"]').content;
+      const response = await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(60000)});
+      const data = await response.json();
+      if (!response.ok || !data.answer) throw Error(data.error || 'Unable to answer. Try again.');
+      if (text === promptText()) {
+        el('answer').textContent = data.answer;
+        el('copy').hidden = false;
+        el('status').textContent = 'AI response';
+      }
+    } catch (error) {el('status').textContent = error.message || 'Unable to reach the AI service.';}
+    finally {el('run').disabled = false;}
   };
 })();
