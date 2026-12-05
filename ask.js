@@ -93,7 +93,8 @@
     const scale=Math.min(1,1100/Math.max(b.w*sx,b.h*sy));
     canvas.width=Math.max(1,Math.round(b.w*sx*scale));canvas.height=Math.max(1,Math.round(b.h*sy*scale));
     canvas.getContext('2d').drawImage(img,(b.left-b.r.left)*sx,(b.top-b.r.top)*sy,b.w*sx,b.h*sy,0,0,canvas.width,canvas.height);
-    select('Selected detail from '+(img.alt||img.closest('figure')?.innerText||'this figure'),img);
+    const caption = img.closest('figure')?.querySelector('figcaption') || (img.nextElementSibling?.matches('p') ? img.nextElementSibling : null);
+    select(['Selected detail from '+(img.alt || 'this figure'), caption?.innerText].filter(Boolean).join('\n'),img);
     el('preview').src=canvas.toDataURL('image/jpeg',.78);el('preview').hidden=false;
   });
   function promptText() {
