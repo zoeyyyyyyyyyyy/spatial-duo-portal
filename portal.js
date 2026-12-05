@@ -1,19 +1,58 @@
+import {mountReplay} from './replay.js?v=20261205b';
+import {compare,delta,bars,stats,timeline,chip} from './viz.js?v=20261205b';
 const $=s=>document.querySelector(s);
 const base='ll2-assets/';
 const get=async path=>{const r=await fetch(base+path);if(!r.ok)throw Error(path);return r.json()};
 const table=(heads,rows)=>'<div class="table"><table><thead><tr>'+heads.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
-const study=(title,body)=>'<details><summary>'+title+'</summary>'+body+'</details>';
 const pic=(src,caption)=>'<figure><img loading="lazy" src="'+base+src+'" alt="'+caption+'"><figcaption>'+caption+'</figcaption></figure>';
 const studies='studies/repeat-dec04/';
+const study=(title,tag,body)=>'<details><summary><span class="sum-t">'+title+'</span>'+tag+'</summary><div class="study">'+body+'</div></details>';
+const hits=(h,n)=>({v:h/n,text:h+' / '+n,tone:h?'':'bad'});
+const m=v=>({v,text:v.toFixed(1)+' m'});
 $('#findings').innerHTML=[
-study('Sensor timing and mount calibration',table(['Replay measure','60° / 75 mm','30° / 130 mm'],[['First use of side depth','17.92 → 17.92 s','26.40 → 8.09 s'],['Side-depth updates','10 → 13','3 → 7'],['Median position error','26.7 → 60.2 m','24.2 → 50.3 m'],['Correct hall, old and new','0 / 28','0 / 15'],['Estimated camera angle','61.7° · 20 samples','27.8° · 3 samples']])+'<p>The apparent 356 mm separation in the nominal 75 mm rig fell to 350 mm after motion-based clock correction. On 16 identical later frames, changing the spatial alignment alone moved the median from 398 to 283 mm. The old recordings have no independently measured rig pose.</p>'),
-study('Matching a first visit to the floor plan',table(['Cumulative input','60° / 75 mm','30° / 130 mm'],[['Primary depth, simplified projection','0 / 28 · 28.3 m','0 / 15 · 34.8 m'],['Pose compensation','0 / 28 · 42.0 m','0 / 15 · 24.1 m'],['0.4 m sampling threshold','0 / 28 · 60.2 m','0 / 15 · 24.1 m'],['Side depth','0 / 28 · 26.7 m','0 / 15 · 24.2 m'],['Free-space checks','3 / 28 · 52.8 m','7 / 15 · 40.7 m']])+'<p>Each cell shows correct-hall estimates and median distance to the offline reference. Six of seven hits on the 30° walk reused an observation. Neither walk sustained three independent hits. The reference was computed offline; positions were not surveyed.</p><p>F³Loc, UnLoc and SemRayLoc depth predictions also ran on 45 Zoe images. All three scored 0/15 and 0/28 using our shared whole-floor matcher.</p>'),
-study('Recognizing the route on a return visit',pic('studies/revisit-matches.jpg','Corresponding features across two walks, checked against measured depth.')+table(['Query rig','First RGB-D confirmation','Difference from offline fit'],[['60° / 90 mm','No confirmation','—'],['60° / 110 mm','2 s','0.12 m'],['30° / 75 mm','8 s','0.16 m'],['30° / 90 mm','4 s','0.16 m'],['30° / 110 mm','2 s','0.04 m'],['30° / 130 mm','2 s','0.29 m'],['30° / 170 mm','2 s','0.24 m']])+'<p>The 60° / 75 mm walk supplied the reference gallery. On 11 independently RGB-D-verified queries, aViT retrieved the corresponding reference first in 8 cases and in the top three in 10.</p>'),
-study('Geometry, competing positions and failure cases','<p>The 60° / 75 mm recording has a hand-drawn route. Mean distance to its nearest point was 17.15 m for corridor-only search, 4.11 m for walkable-area search, 6.64 m with unconstrained multi-height matching, 3.97 m with a 3 m correction limit, and 5.05 m with continuous two-branch adjustment. The sketch has no per-frame timestamps.</p>'+pic('shape-6075-0.jpg','Measured local geometry from the 60° / 75 mm walk.')+'<p>The two candidates diverged by about 8.4 m at 1.92 s. At 3.92 s a near-horizontal ray hit a white door or vertical surface. Treating every drawn fixture edge as an obstacle at the observed height penalized a plausible location. Lisa later supplied evidence against candidate B.</p><p>In a restricted two-branch comparison on 30° / 130 mm, 15 of 16 estimates fell in the reference hall, compared with 7 of 16 for its baseline. That test began with two hypotheses. The whole-floor experiment above used a much larger search space. Both used walks previously seen during development.</p>'),
-study('Building a reusable scan library','<p>On the November 11 walking trial, local alignment reduced visual mismatch from 19.0 to 4.25 cm. A separate depth-storage test reduced one new batch from 554,721 to 446,116 bytes (19.6%). At this batch size the extra reference-map cost would break even after roughly 57 similar batches. Video storage was excluded.</p>'),
-study('GPS and inertial tracking outdoors','<p>On November 29 we withheld the next GPS fix for approximately ten seconds in 34 disjoint outdoor windows. Holding the last known position gave a median discrepancy of 12.06 m; adding ARKit visual-inertial displacement reduced it to 3.46 m. The check used the next GPS fix as its reference. This recording contains fused poses; raw accelerometer and gyroscope streams were unavailable.</p>'),
-study('What the cameras recognized',pic(studies+'vlm-six.jpg','Six source frames used for the VLM1, Qwen and YOLOE comparison.')+'<p>At 6.2 s, VLM1 and Qwen selected the wrong hall. YOLOE kept both candidates. OneCanvas located the directory on the right, but gave the same answer with neutral gray images. This test could not attribute its answer to the camera evidence.</p>'),
-study('From the street to the entrance','<p>On November 29 the offline rule selected the south entrance at 450.91 s. The observed outer-door transition spans 448.25–449.75 s in video time. Reducing repeated visual observations from 312 to 301 preserved the decision time. The door identifier has no independent field label.</p>'+pic('studies/field-dec04/two-thresholds.jpg','Exterior and interior thresholds used to review crossing time.')+'<p>Both outdoor walks were free walks. The maps can show when a junction was proposed or withdrawn. Scoring a turn instruction requires a destination and a recorded intended route.</p>')
+study('Sensor timing and mount calibration',chip('Side depth 18.3 s sooner, error doubled','warn'),
+  '<div class="table viz"><table><thead><tr><th>Replay measure</th><th>60° / 75 mm</th><th>30° / 130 mm</th></tr></thead><tbody>'
+  +'<tr><th scope="row">First use of side depth<span class="dir">earlier is better</span></th><td>'+delta(17.92,17.92,{unit:'s',digits:2})+'</td><td>'+delta(26.40,8.09,{unit:'s',digits:2})+'</td></tr>'
+  +'<tr><th scope="row">Side-depth updates<span class="dir">more is better</span></th><td>'+delta(10,13,{better:'high',digits:0})+'</td><td>'+delta(3,7,{better:'high',digits:0})+'</td></tr>'
+  +'<tr><th scope="row">Median position error<span class="dir">lower is better</span></th><td>'+delta(26.7,60.2,{unit:'m'})+'</td><td>'+delta(24.2,50.3,{unit:'m'})+'</td></tr>'
+  +'<tr><th scope="row">Correct hall, old and new</th><td>'+chip('0 / 28','bad')+'</td><td>'+chip('0 / 15','bad')+'</td></tr>'
+  +'<tr><th scope="row">Estimated camera angle</th><td>61.7° · 20 samples</td><td>27.8° · 3 samples</td></tr>'
+  +'</tbody></table></div><p>The apparent 356 mm separation in the nominal 75 mm rig fell to 350 mm after motion-based clock correction. On 16 identical later frames, changing the spatial alignment alone moved the median from 398 to 283 mm. The old recordings have no independently measured rig pose.</p>'),
+study('Matching a first visit to the floor plan',chip('Best: free-space checks, 7 / 15','ok'),
+  compare([{label:'Cumulative input'},{label:'60° / 75 mm · correct hall',better:'high'},{label:'median distance',better:'low'},{label:'30° / 130 mm · correct hall',better:'high'},{label:'median distance',better:'low'}],[
+    ['Primary depth, simplified projection',hits(0,28),m(28.3),hits(0,15),m(34.8)],
+    ['+ Pose compensation',hits(0,28),m(42.0),hits(0,15),m(24.1)],
+    ['+ 0.4 m sampling threshold',hits(0,28),m(60.2),hits(0,15),m(24.1)],
+    ['+ Side depth',hits(0,28),m(26.7),hits(0,15),m(24.2)],
+    ['+ Free-space checks',hits(3,28),m(52.8),hits(7,15),m(40.7)]
+  ],{caption:'Each step adds to the one above. Distance is the median to the offline reference.'})
+  +'<p>Six of seven hits on the 30° walk reused an observation. Neither walk sustained three independent hits. The reference was computed offline; positions were not surveyed.</p><p>F³Loc, UnLoc and SemRayLoc depth predictions also ran on 45 Zoe images. All three scored 0/15 and 0/28 using our shared whole-floor matcher.</p>'),
+study('Recognizing the route on a return visit',chip('6 of 7 walks recognized','ok'),
+  compare([{label:'Query rig'},{label:'First RGB-D confirmation',better:'low',fmt:v=>v+' s'},{label:'Difference from offline fit',better:'low',fmt:v=>v.toFixed(2)+' m'}],[
+    ['60° / 90 mm',{text:'Never confirmed',tone:'bad'},null],
+    ['60° / 110 mm',2,.12],['30° / 75 mm',8,.16],['30° / 90 mm',4,.16],['30° / 110 mm',2,.04],['30° / 130 mm',2,.29],['30° / 170 mm',2,.24]
+  ],{naText:'—'})
+  +pic('studies/revisit-matches.jpg','Corresponding features across two walks, checked against measured depth.')
+  +'<p>The 60° / 75 mm walk supplied the reference gallery. On 11 independently RGB-D-verified queries, aViT retrieved the corresponding reference first in 8 cases and in the top three in 10.</p>'),
+study('Geometry, competing positions and failure cases',chip('Best: 3 m correction limit, 3.97 m','ok'),
+  bars([['Corridor-only search',17.15],['Walkable-area search',4.11],['Unconstrained multi-height',6.64],['3 m correction limit',3.97],['Two-branch adjustment',5.05]],{unit:'m',caption:'60° / 75 mm walk · mean distance to the nearest point of the hand-drawn route. Lower is better. The sketch has no per-frame timestamps.'})
+  +pic('shape-6075-0.jpg','Measured local geometry from the 60° / 75 mm walk.')
+  +'<p>The two candidates diverged by about 8.4 m at 1.92 s. At 3.92 s a near-horizontal ray hit a white door or vertical surface. Treating every drawn fixture edge as an obstacle at the observed height penalized a plausible location. Lisa later supplied evidence against candidate B.</p>'
+  +bars([['Two-branch comparison',15/16,'15 / 16'],['Baseline',7/16,'7 / 16']],{better:'high',caption:'30° / 130 mm · estimates inside the reference hall. This test began with two hypotheses; the whole-floor experiment above used a much larger search space. Both used walks seen during development.'})),
+study('Building a reusable scan library',chip('Mismatch −78%','ok'),
+  stats([{label:'Visual mismatch after local alignment',a:19.0,b:4.25,unit:'cm'},{label:'Stored bytes for one new depth batch',a:554721,b:446116,unit:'bytes',digits:0,note:'Break-even after about 57 similar batches'}])
+  +'<p>November 11 walking trial. The storage test excluded video.</p>'),
+study('GPS and inertial tracking outdoors',chip('12.06 → 3.46 m','ok'),
+  bars([['Hold last GPS position',12.06],['+ ARKit visual-inertial motion',3.46]],{unit:'m',caption:'Median discrepancy at the next GPS fix, 34 ten-second windows on November 29. Lower is better.'})
+  +'<p>The check used the next GPS fix as its reference. This recording contains fused poses; raw accelerometer and gyroscope streams were unavailable.</p>'),
+study('What the cameras recognized',chip('No model attributable','bad'),
+  '<div class="verdicts">'+[['VLM1','Selected the wrong hall','bad'],['Qwen','Selected the wrong hall','bad'],['YOLOE','Kept both candidates','warn'],['OneCanvas','Found the directory, but answered the same with gray images','warn']].map(([n,t,tone])=>'<div class="verdict '+tone+'"><b>'+n+'</b><span>'+t+'</span></div>').join('')+'</div>'
+  +pic(studies+'vlm-six.jpg','Six source frames used for the VLM1, Qwen and YOLOE comparison at 6.2 s.')
+  +'<p>This test could not attribute any answer to the camera evidence.</p>'),
+study('From the street to the entrance',chip('Door found 1.2–2.7 s after crossing','ok'),
+  timeline({from:447,to:452,spans:[{a:448.25,b:449.75,label:'Outer door on video',tone:'ref'}],points:[{t:450.91,label:'System selects south entrance',tone:'blue'}],caption:'November 29 · seconds of video time. Reducing repeated visual observations from 312 to 301 kept the same decision time.'})
+  +'<p>The door identifier has no independent field label.</p>'+pic('studies/field-dec04/two-thresholds.jpg','Exterior and interior thresholds used to review crossing time.')
+  +'<p>Both outdoor walks were free walks. The maps can show when a junction was proposed or withdrawn. Scoring a turn instruction requires a destination and a recorded intended route.</p>')
 ].join('');
 const picker=$('#run'),frame=$('#cloud'),replay=$('#replay'),params=new URLSearchParams(location.search);
 const runs=['30/75','30/90','30/110','30/130','30/170','60/75','60/90','60/110','outdoor','outdoor-20261129'];
@@ -35,11 +74,13 @@ function sceneResults() {
     if(!archived && !rig) continue;
     const angle=measuredAngles.find(a=>a[0]===id);
     const error=archived?archived.error_cm:rig.audit?.after;
-    rows.push([recordingLabel(id),angle?angle[5]+'°':archive[id]?.measured?Math.abs(archive[id].measured.Zoe.yaw-archive[id].measured.Lisa.yaw).toFixed(1)+'°':'—','+'+(archived?archived.gain_pct:rig.gain)+'%',
-      error!=null && error!==''?error+' cm':'Unverified',
+    const gain=Number(archived?archived.gain_pct:rig.gain), err=error!=null&&error!==''?Number(error):null;
+    rows.push([recordingLabel(id),angle?angle[5]+'°':archive[id]?.measured?Math.abs(archive[id].measured.Zoe.yaw-archive[id].measured.Lisa.yaw).toFixed(1)+'°':'—',
+      {v:gain,text:'+'+gain+'%'},
+      err!=null?{v:err,text:err+' cm'}:null,
       archived?archived.supported_frames+' / '+archived.tested_frames:(rig.audit?.test??'—')]);
   }
-  $('#scene-results').innerHTML=rows.length?'<h3>Results in this scene</h3>'+table(['Mount setting','Measured yaw gap','Added cells','Visual mismatch','Test frames¹'],rows)+'<p>¹ November 11 lists supported / tested frames. Later walks list held-out matched frames. Coverage depends on alignment and sampling. A dash means the measurement is unavailable.</p>':'';
+  $('#scene-results').innerHTML=rows.length?'<span class="kicker">Compare mounts</span><h3>Results in this scene</h3>'+compare([{label:'Mount setting'},{label:'Measured yaw gap',bar:false},{label:'Added cells',better:'high'},{label:'Visual mismatch',better:'low'},{label:'Test frames¹',bar:false}],rows,{naText:'Unverified'})+'<p>The best mount is the one that adds cells without raising mismatch: extra cells can also come from misaligned, duplicated surfaces. ¹ November 11 lists supported / tested frames. Later walks list held-out matched frames.</p>':'';
 }
 function loadGroup(index, preferred) {
   collection.value = String(index);
@@ -86,15 +127,15 @@ async function change(){
  try{
  const [rows,angles]=await Promise.all([get('results.json'),get('studies/ll2-angles.json')]);if(id!==revision)return;
  const row=rows.find(x=>String(x.mm)===key(k)), angle=angles.find(x=>x[0]===k);
- $('#metrics').innerHTML=row?table(['Recorded measure','Zoe','Lisa'],[['Walking speed',...row.speed.map(x=>x+' m/s')],['Depth keyframes',...row.frames],['Yaw relative to walking',angle[1]+'°',angle[2]+'°'],['Pitch',angle[3]+'°',angle[4]+'°']])+'<p>Additional occupied cells with two devices: '+row.gain+'%. Registration error can also increase this count.</p>':'Outdoor recording · GPS, camera, inertial motion and depth.';
+ $('#metrics').innerHTML=row?table(['Recorded measure','<i class="dev zoe"></i>Zoe','<i class="dev lisa"></i>Lisa'],[['Walking speed',...row.speed.map(x=>x+' m/s')],['Depth keyframes',...row.frames],['Yaw relative to walking',angle[1]+'°',angle[2]+'°'],['Pitch',angle[3]+'°',angle[4]+'°']])+'<p>Additional occupied cells with two devices: '+row.gain+'%. Registration error can also increase this count.</p>':'Outdoor recording · GPS, camera, inertial motion and depth.';
  if(out){
  const audit=(await get('studies/field-dec04/review.json'))[k==='outdoor'?'11/27':'11/29'];if(id!==revision)return;
  $('#metrics').innerHTML=table(['Phone','Walking speed','Yaw','Pitch','Tracked walking time'],audit.phones.map(d=>[d.name,d.speed+' m/s',d.yaw+'°',d.pitch+'°',d.validSeconds+' s']));
  }else if(row.pose){
- $('#metrics').insertAdjacentHTML('beforeend',study('Sensor traces and registration evidence','<label>Signal <select id="signal"><option value="4">Walking speed (m/s)</option><option value="1">Pitch (degrees)</option><option value="2">Roll (degrees)</option><option value="3">Heading (degrees)</option></select></label><div id="trace"></div><p>Blue: Zoe. Orange: Lisa. Horizontal axis: recording time in seconds. Gaps indicate unavailable measurements.</p>'+(row.audit?'<p>Held-out visual mismatch: '+(row.audit.before??'—')+' → '+(row.audit.after??'—')+' cm. Matched test frames: '+(row.audit.test??0)+'.</p>':'')));
+ $('#metrics').insertAdjacentHTML('beforeend',study('Sensor traces and registration evidence','<label>Signal <select id="signal"><option value="4">Walking speed (m/s)</option><option value="1">Pitch (degrees)</option><option value="2">Roll (degrees)</option><option value="3">Heading (degrees)</option></select></label><div id="trace"></div><p><i class="dev zoe"></i>Zoe <i class="dev lisa"></i>Lisa · Horizontal axis: recording time in seconds. Gaps indicate unavailable measurements.</p>'+(row.audit?'<p>Held-out visual mismatch: '+(row.audit.before??'—')+' → '+(row.audit.after??'—')+' cm. Matched test frames: '+(row.audit.test??0)+'.</p>':'')));
  const chart=()=>{const ch=Number($('#signal').value),points=row.pose.flat().filter(p=>Number.isFinite(p[ch]));if(!points.length){$('#trace').textContent='No samples.';return}
  const lo=Math.min(...points.map(p=>p[ch])),hi=Math.max(...points.map(p=>p[ch])),end=Math.max(...points.map(p=>p[0]));
- const paths=row.pose.map((series,i)=>{let path='',move=true;for(const p of series){if(!Number.isFinite(p[ch])){move=true;continue}path+=(move?'M':'L')+(45+620*p[0]/end).toFixed(1)+' '+(135-115*(p[ch]-lo)/(hi-lo||1)).toFixed(1);move=false}return '<path d="'+path+'" fill="none" stroke="'+['#0066dd','#bd6528'][i]+'" stroke-width="2"/>'});
+ const paths=row.pose.map((series,i)=>{let path='',move=true;for(const p of series){if(!Number.isFinite(p[ch])){move=true;continue}path+=(move?'M':'L')+(45+620*p[0]/end).toFixed(1)+' '+(135-115*(p[ch]-lo)/(hi-lo||1)).toFixed(1);move=false}return '<path d="'+path+'" fill="none" stroke="'+['#f2762e','#e0438f'][i]+'" stroke-width="2"/>'});
  $('#trace').innerHTML='<svg viewBox="0 0 690 166" style="width:100%;max-height:240px" role="img" aria-label="Signal versus elapsed time"><text x="2" y="24">'+hi.toFixed(1)+'</text><text x="2" y="136">'+lo.toFixed(1)+'</text><text x="44" y="160">0 s</text><text x="628" y="160">'+end.toFixed(1)+' s</text>'+paths.join('')+'</svg>'};chart();$('#signal').onchange=chart;
  }
  if(row){
@@ -103,29 +144,7 @@ async function change(){
  }
  if(!out&&!['60/75','30/130'].includes(k))return;
  const dataset=out?await get(k+'/version-comparison.json'):(await get('hall-replay.json')).runs[k];if(id!==revision)return;
- const duration=out?dataset.duration:dataset.frames.at(-1).t;
- replay.innerHTML='<h3>Location replay</h3><div class="legend"><label><input type="checkbox" checked id="old"> Earlier estimate</label><label><input type="checkbox" checked id="new"> Revised estimate</label></div><label class="range">Time <input id="scrub" type="range" min="0" max="'+duration+'" step="any"><output></output></label><svg class="map" role="img" aria-label="Floor plan with selected trajectory layers"></svg><div id="readout"></div>';
- const slider=$('#scrub');slider.value=duration;
- function draw(){
- const t=Number(slider.value),svg=$('.map');$('.range output').textContent=t.toFixed(2)+' s';
- svg.setAttribute('viewBox',out?'250 70 920 610':'240 40 1100 860');
- let markup='<image href="'+base+(out?'outdoor/fl1.jpg':'window-plan.jpg')+'" width="1700" height="'+(out?'1253':'1177')+'"/>';
- const lines=[];
- for(const kind of ['old','new']){
- const color=kind==='old'?'#ae5c2b':'#0066dd',label=kind==='old'?'Earlier':'Revised';
- const v=out?dataset.versions[kind]:null;
- const frames=out?v.positions.filter(p=>p.t<=t).map(p=>[p.x,p.y]):dataset.frames.filter(p=>p.t<=t).map(p=>p[kind==='old'?'old':'dual']).filter(Boolean);
- const last=frames.at(-1),entry=v?.entries.filter(e=>e.t<=t).at(-1),hint=v?.hints.filter(e=>e.t<=t).at(-1);
- if($('#'+kind).checked){
- if(frames.length)markup+='<polyline fill="none" stroke="'+color+'" stroke-width="4" points="'+frames.map(p=>p.join(',')).join(' ')+'"/><circle cx="'+last[0]+'" cy="'+last[1]+'" r="8" fill="'+color+'"/>';
- if(entry?.door&&dataset.doors[entry.door]){const [x,y]=dataset.doors[entry.door];markup+='<circle cx="'+x+'" cy="'+y+'" r="13" fill="none" stroke="'+color+'" stroke-width="4"/>'}
- if(hint?.state==='issue'&&Number.isFinite(hint.x))markup+='<circle cx="'+hint.x+'" cy="'+hint.y+'" r="'+((hint.radiusM||3)*dataset.mapPxPerM)+'" fill="'+color+'" opacity=".25"/>';
- }
- lines.push([label,out?(entry?.door?entry.door+' · '+entry.state:'Pending'):'Indoor start',last?last.map(Math.round).join(', ')+' px':'Pending',hint?(hint.state==='withdraw'?'Withdrawn':'Issued')+' at '+hint.t.toFixed(1)+' s':'No cue']);
- }
- svg.innerHTML=markup;$('#readout').innerHTML=table(['Version','Entrance','Map position','Junction cue'],lines);
- }
- draw();slider.oninput=draw;$('#old').onchange=draw;$('#new').onchange=draw;
+ mountReplay(replay,{out,dataset,base});
  }catch{if(id===revision)$('#metrics').textContent='Recording data could not load. Refresh to retry.'}
 }
 picker.onchange=change;window.addEventListener('message',e=>{if(e.origin===location.origin&&e.source===frame.contentWindow&&e.data?.topic==='spatial-cloud-height')frame.style.height=Math.max(320,Math.min(1300,e.data.height))+'px'});initialize();

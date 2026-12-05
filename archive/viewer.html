@@ -1,3 +1,70 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Scan comparison</title><link rel="stylesheet" href="style.css"><style>#models{width:100%;padding:10px;margin:0}.controls label:first-child,#models h2{display:none}</style><script type="importmap">{"imports":{"three":"../vendor/three.module.js","orbit":"../vendor/OrbitControls.js"}}</script><section id="models" class="wrap paper modelsection"><div class="sectionhead"><div><p class="eyebrow">02 · Spatial Duo</p><h2>Can two phones make one map?</h2></div><div><b>Paired RGB-D recordings · November 11</b><p>Switch recordings, rotate the real scans and hide one phone to see what each camera added.</p></div></div><div class="controls"><label>Recording<select id="dataset"><option value="parallel">Nov 11 · parallel · 0/01</option><option value="sixty-01">Nov 11 · 60° · route 01</option><option value="sixty-02">Nov 11 · 60° · route 02</option><option value="sixty-03">Nov 11 · 60° · route 03</option><option value="run-0_02">Nov 11 · Parallel · route 02</option><option value="run-0_03">Nov 11 · Parallel · route 03</option><option value="run-30_01">Nov 11 · +30° · route 01</option><option value="run-30_02">Nov 11 · +30° · route 02</option><option value="run-30_03">Nov 11 · +30° · route 03</option><option value="run--30_01">Nov 11 · −30° · route 01</option><option value="run--30_02">Nov 11 · −30° · route 02</option><option value="run--30_03">Nov 11 · −30° · route 03</option><option value="run-up15">Nov 11 · pitch 15° up</option><option value="run-up30">Nov 11 · pitch 30° up</option><option value="run-down30">Nov 11 · pitch 30° down</option></select></label><label>Colors<select id="colors"><option value="rgb">Original camera colors</option><option value="device">Device colors · Zoe orange / Lisa pink</option></select></label><label class="device-key"><input id="Zoe" type="checkbox" checked><i class="device-chip zoe" aria-hidden="true"></i>Zoe</label><label class="device-key"><input id="Lisa" type="checkbox" checked><i class="device-chip lisa" aria-hidden="true"></i>Lisa</label><label>Point size<input id="pointsize" type="range" min="1" max="5" step=".5" value="2"></label><button id="reset">Reset view</button><button id="expand">Expand viewer</button></div>
-<p id="loadStatus" role="status">Loading recorded data…</p><div class="views"><div><h3 id="leftTitle">Previous alignment</h3><div id="left" class="viewport"></div></div><div><h3 id="rightTitle">Continuous joint alignment</h3><div id="right" class="viewport"></div></div></div><p class="viewerhint">Drag to orbit · scroll to zoom · views stay synchronized · hide one phone to inspect its contribution</p>
-<div class="takeaway"><span id="verdict"></span><p id="metricExplanation"></p></div><details><summary>What changed, and what this number does not prove</summary><p id="methodDetail"></p><p>Both panes use the same point samples for the selected recording. Parallel and 60° recordings use different sampling densities and are not controlled side-by-side angle experiments in this viewer. Lower residuals within evaluated overlap do not prove absolute position accuracy or completeness. The 60° fits used even keyframes; odd keyframes were held out, but belong to the same walk and are temporally correlated.</p><p><a href="data/sixty-verification.json" download>Download 60° verification metrics</a></p></details></section><script type="module" src="viewer.js"></script></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scan comparison</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap">
+<link rel="stylesheet" href="../viewer.css?v=20261205b">
+<style>
+  #models { --zoe-color: #f2762e; --lisa-color: #e0438f; }
+  .views { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .viewport { height: clamp(300px, 36vw, 460px); }
+  .dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+  .dot.zoe { background: var(--zoe-color); } .dot.lisa { background: var(--lisa-color); }
+  .takeaway { margin-top: 16px; padding: 18px 20px; border-radius: 14px; background: var(--surface); }
+  .takeaway span { display: block; font-size: 19px; font-weight: 600; letter-spacing: -.015em; }
+  .takeaway p { margin: 6px 0 0; color: var(--muted); max-width: 80ch; }
+  details { margin-top: 6px; border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; padding: 12px 0; font-weight: 500; }
+  details p { color: var(--muted); max-width: 90ch; }
+  details a { color: var(--blue); }
+  @media (max-width: 640px) { .views { grid-template-columns: 1fr; } .viewport { height: 300px; } }
+</style>
+</head>
+<body class="vk-page">
+<section id="models">
+  <div class="vk-toolbar">
+    <select id="dataset" hidden aria-hidden="true"><option value="parallel">Nov 11 · parallel · 0/01</option><option value="sixty-01">Nov 11 · 60° · route 01</option><option value="sixty-02">Nov 11 · 60° · route 02</option><option value="sixty-03">Nov 11 · 60° · route 03</option><option value="run-0_02">Nov 11 · Parallel · route 02</option><option value="run-0_03">Nov 11 · Parallel · route 03</option><option value="run-30_01">Nov 11 · +30° · route 01</option><option value="run-30_02">Nov 11 · +30° · route 02</option><option value="run-30_03">Nov 11 · +30° · route 03</option><option value="run--30_01">Nov 11 · −30° · route 01</option><option value="run--30_02">Nov 11 · −30° · route 02</option><option value="run--30_03">Nov 11 · −30° · route 03</option><option value="run-up15">Nov 11 · pitch 15° up</option><option value="run-up30">Nov 11 · pitch 30° up</option><option value="run-down30">Nov 11 · pitch 30° down</option></select>
+    <select id="colors" hidden aria-hidden="true"><option value="rgb">Camera colors</option><option value="device">By phone</option></select>
+    <div class="vk-seg" id="colorseg" role="radiogroup" aria-label="Point colors">
+      <button type="button" role="radio" data-v="rgb" aria-checked="true">Camera colors</button>
+      <button type="button" role="radio" data-v="device" aria-checked="false">Color by phone</button>
+    </div>
+    <label class="vk-chip"><input id="Zoe" type="checkbox" checked><i class="dot zoe" aria-hidden="true"></i>Zoe</label>
+    <label class="vk-chip"><input id="Lisa" type="checkbox" checked><i class="dot lisa" aria-hidden="true"></i>Lisa</label>
+    <span class="vk-grow"></span>
+    <div class="vk-pop">
+      <button type="button" class="vk-btn" id="display-btn" aria-expanded="false" aria-controls="display">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h9M15 6h2M3 14h3M9 14h8"/><circle cx="13.5" cy="6" r="1.8"/><circle cx="7.5" cy="14" r="1.8"/></svg>Display
+      </button>
+      <div class="vk-popover" id="display" hidden>
+        <label for="pointsize">Point size <output id="size-value" for="pointsize">2.0 px</output></label>
+        <input id="pointsize" type="range" min="1" max="5" step=".5" value="2">
+      </div>
+    </div>
+    <button id="reset" type="button" hidden>Reset view</button><button id="expand" type="button" hidden>Expand</button>
+  </div>
+  <div class="views">
+    <div id="left" class="viewport"><h3 id="leftTitle" class="vk-title">Previous alignment</h3></div>
+    <div id="right" class="viewport"><h3 id="rightTitle" class="vk-title">Continuous joint alignment</h3></div>
+  </div>
+  <p class="vk-foot"><span id="loadStatus" role="status">Loading recorded data…</span><span>Both views move together · hide a phone to see what it added</span></p>
+  <div class="takeaway"><span id="verdict"></span><p id="metricExplanation"></p></div>
+  <details><summary>What changed, and what this number does not prove</summary><p id="methodDetail"></p><p>Both panes use the same point samples for the selected recording. Parallel and 60° recordings use different sampling densities and are not controlled side-by-side angle experiments in this viewer. Lower residuals within evaluated overlap do not prove absolute position accuracy or completeness. The 60° fits used even keyframes; odd keyframes were held out, but belong to the same walk and are temporally correlated.</p><p><a href="data/sixty-verification.json" download>Download 60° verification metrics</a></p></details>
+</section>
+<script type="importmap">{"imports":{"three":"../vendor/three.module.js","orbit":"../vendor/OrbitControls.js"}}</script>
+<script>
+  // Display popover
+  addEventListener('DOMContentLoaded', () => {
+    const b = document.getElementById('display-btn'), p = document.getElementById('display');
+    const set = open => { p.hidden = !open; b.setAttribute('aria-expanded', open); };
+    b.addEventListener('click', e => { e.stopPropagation(); set(p.hidden); });
+    document.addEventListener('click', e => { if (!p.hidden && !e.target.closest('.vk-pop')) set(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+  });
+  // Report height to the portal so the iframe fits its content
+  new ResizeObserver(() => parent.postMessage({ topic: 'spatial-cloud-height', height: document.body.scrollHeight + 6 }, location.origin)).observe(document.documentElement);
+</script>
+<script type="module" src="viewer.js?v=20261205b"></script>
+</body>
+</html>

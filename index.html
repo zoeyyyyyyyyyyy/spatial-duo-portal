@@ -7,9 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap">
-  <link rel="stylesheet" href="site.css">
-  <script defer src="site.js"></script>
-  <script defer src="benchmark.js"></script>
+  <link rel="stylesheet" href="site.css?v=20261205b">
+  <script defer src="site.js?v=20261205b"></script>
+  <script type="module" src="benchmark.js?v=20261205b"></script>
 </head>
 <body>
 <div class="scrollbar" aria-hidden="true"><i></i></div>
@@ -95,6 +95,45 @@
     <div class="pulse-grid" id="pulse-grid" aria-hidden="true"></div>
   </section>
 
+  <div class="research">
+  <aside class="rail" aria-label="Project status">
+    <div class="rail-head">
+      <span class="kicker">Project status</span>
+      <time datetime="2026-12-05">Dec 5, 2026</time>
+    </div>
+    <div class="rail-meter" role="img" aria-label="7 of 12 milestones done">
+      <div class="seg-bar"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="now"></i><i></i><i></i><i></i><i></i></div>
+      <p><strong>7 of 12</strong> milestones done · first-visit guidance in progress</p>
+    </div>
+
+    <div class="loops">
+      <div class="loop">
+        <h5>Every visit after <span>Tests 01 + 02</span></h5>
+        <ol class="flow"><li class="done">Capture</li><li class="done">Align &amp; store</li><li class="next">Update</li><li class="next">Guide</li></ol>
+      </div>
+      <div class="loop">
+        <h5>First visit <span>Test 03</span></h5>
+        <ol class="flow"><li class="done">Floor plan</li><li class="now">Entrance</li><li class="now">Track</li><li class="next">Check</li></ol>
+      </div>
+    </div>
+
+    <ol class="tline">
+      <li class="done"><time>Oct 27</time><b>First walk-through</b><span>3 floors, 297 m in 311 s, 28 candidate doors</span></li>
+      <li class="done"><time>Nov 3</time><b>Second trip</b><span>80% of shared surfaces align within 15 cm</span></li>
+      <li class="done"><time>Nov 11</time><b>Tests 01–02 · dual-phone capture</b><span>15 runs; mismatch 19 → 4.3 cm</span></li>
+      <li class="done"><time>Nov</time><b>IDEP milestone presentation</b><span>Capture and align tested; first visit planned</span></li>
+      <li class="done"><button type="button" data-rq="1"><time>Nov 27</time><b>LL2 mount sweep</b><span>8 angle × spacing walks</span><em>RQ 01</em></button></li>
+      <li class="done"><button type="button" data-rq="2"><time>Nov 29</time><b>Street-to-entrance walk</b><span>South door found 1.2–2.7 s after crossing</span><em>RQ 02</em></button></li>
+      <li class="done"><button type="button" data-rq="3"><time>Dec 4</time><b>Return-visit recognition</b><span>6 of 7 walks recognized in 2–8 s</span><em>RQ 03</em></button></li>
+      <li class="now"><button type="button" data-rq="2"><time>Now</time><b>Guide a first visit</b><span>Entrance works; first indoor junction still open</span><em>RQ 02</em></button></li>
+      <li class="next"><button type="button" data-rq="1"><time>Next</time><b>Repeat both mounts, same route</b><span>Count verifiable doorways and corners</span><em>RQ 01</em></button></li>
+      <li class="next"><button type="button" data-rq="2"><time>Next</time><b>Courier with a destination</b><span>Score correct, false and early cues</span><em>RQ 02</em></button></li>
+      <li class="next"><button type="button" data-rq="3"><time>Next</time><b>0–3 pass reference sets</b><span>Correct turns before each junction</span><em>RQ 03</em></button></li>
+      <li class="later"><time>Later</time><b>Robotics labels</b><span>Place, action and outcome labels from delivery walks</span></li>
+    </ol>
+    <p class="rail-key"><i class="done"></i>Done <i class="now"></i>In progress <i class="next"></i>Next</p>
+  </aside>
+  <div class="research-main">
   <section id="progress" class="section">
     <div class="eyebrow"><span>Research progress</span><time datetime="2026-12-05">December 5, 2026</time></div>
     <h2>From a walking scan to a useful direction</h2>
@@ -173,6 +212,9 @@
     <div id="findings"></div>
   </section>
 
+  </div>
+  </div>
+
   <section id="models" class="section">
     <div class="eyebrow"><span>Field recordings</span></div>
     <h2>Field recording atlas</h2>
@@ -181,7 +223,7 @@
       <label>Recording<select id="run"></select></label>
       <div class="walk-nav"><button id="previous" aria-label="Previous recording">←</button><output id="counter"></output><button id="next" aria-label="Next recording">→</button></div>
     </div>
-    <div class="viewer"><iframe title="Interactive color point cloud and walking trajectories" id="cloud"></iframe></div>
+    <div class="viewer"><iframe title="Interactive color point cloud and walking trajectories" id="cloud" allow="fullscreen" allowfullscreen></iframe></div>
     <div id="metrics" aria-live="polite"></div>
     <div id="replay"></div>
     <div id="scene-results"></div>
@@ -192,6 +234,6 @@
     <div><a href="https://www.figma.com/slides/DVPxwJLMneLTkhCsvrKq0H">Project presentation ↗</a><a href="https://github.com/zoeyyyyyyyyyyy/spatial-duo-last-100-meters">Team repository ↗</a></div>
   </footer>
 </main>
-<script type="module" src="portal.js"></script>
+<script type="module" src="portal.js?v=20261205b"></script>
 </body>
 </html>

@@ -177,7 +177,7 @@
         <text x="50" y="44" font-size="11" fill="#6b6b70">walking</text>
         ${['zoe', 'lisa'].map((who, i) => `
         <g class="phone" data-who="${who}">
-          <path class="cone" d="M0 0 L-46 -96 A104 104 0 0 1 46 -96 Z" fill="${i ? '#bd6528' : '#0066dd'}" fill-opacity=".10" stroke="${i ? '#bd6528' : '#0066dd'}" stroke-opacity=".5" stroke-dasharray="3 4"/>
+          <path class="cone" d="M0 0 L-46 -96 A104 104 0 0 1 46 -96 Z" fill="${i ? '#e0438f' : '#f2762e'}" fill-opacity=".12" stroke="${i ? '#e0438f' : '#f2762e'}" stroke-opacity=".5" stroke-dasharray="3 4"/>
           <rect x="-8" y="-4" width="16" height="26" rx="4" fill="#0b0b0c"/>
           <text y="40" font-size="11" text-anchor="middle" fill="#6b6b70">${i ? 'Lisa' : 'Zoe'}</text>
         </g>`).join('')}
@@ -220,29 +220,20 @@
     render();
   }).catch(() => {});
 
-  /* location replay: add a play button next to the time slider */
-  const replay = $('#replay');
-  if (replay) new MutationObserver(() => {
-    const range = $('.range', replay), slider = $('#scrub', replay);
-    if (!range || !slider || $('.play', range)) return;
-    const btn = document.createElement('button');
-    btn.type = 'button'; btn.className = 'play'; btn.textContent = '▶ Play';
-    range.prepend(btn);
-    let raf = 0;
-    const stop = () => { cancelAnimationFrame(raf); raf = 0; btn.textContent = '▶ Play'; };
-    btn.addEventListener('click', () => {
-      if (raf) return stop();
-      const max = Number(slider.max), dur = Math.min(14000, Math.max(6000, max * 40));
-      const cur = Number(slider.value), start = cur >= max * 0.99 ? 0 : cur;
-      const t0 = performance.now() - (start / max) * dur;
-      btn.textContent = '❚❚ Pause';
-      const step = now => {
-        const v = Math.min(max, ((now - t0) / dur) * max);
-        slider.value = v; slider.dispatchEvent(new Event('input'));
-        if (v < max) raf = requestAnimationFrame(step); else stop();
-      };
-      raf = requestAnimationFrame(step);
-    });
-    slider.addEventListener('pointerdown', stop);
-  }).observe(replay, { childList: true, subtree: true });
+})();
+
+// ---------- project status rail: jump to a research question ----------
+(() => {
+  const items = [...document.querySelectorAll('.rail [data-rq]')];
+  const mark = n => items.forEach(b => b.closest('li').classList.toggle('current', b.dataset.rq === n));
+  items.forEach(b => b.addEventListener('click', () => {
+    const tab = document.getElementById('tab-rq' + b.dataset.rq);
+    tab?.click();
+    document.getElementById('progress').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }));
+  document.querySelectorAll('[role=tab]').forEach(t => t.addEventListener('click', () => mark(t.getAttribute('aria-controls').slice(2))));
+  mark(new URLSearchParams(location.search).get('rq') || '1');
+  // on narrow screens the timeline scrolls sideways: start at the current step
+  const line = document.querySelector('.tline'), now = line?.querySelector('li.now');
+  if (line && now && line.scrollWidth > line.clientWidth) line.scrollLeft = now.offsetLeft - line.offsetLeft - 220;
 })();
