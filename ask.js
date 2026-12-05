@@ -61,7 +61,8 @@
     if(picking){stopPicking();return;}
     picking=true;document.body.classList.add('pick-figure');openPanel(false);
     el('location').textContent='Drag on a figure · Esc to cancel';
-    el('toggle').textContent='Cancel';
+    el('toggle').textContent='Cancel selection';
+    el('toggle').focus();
   };
   addEventListener('keydown',e=>{
     if(e.key==='Escape'){stopPicking();openPanel(false);el('location').textContent=section;el('toggle').focus();}
@@ -108,22 +109,9 @@
     try { await navigator.clipboard.writeText(el('answer').textContent); el('status').textContent = 'Answer copied.'; }
     catch { const range = document.createRange(); range.selectNodeContents(el('answer')); getSelection().removeAllRanges(); getSelection().addRange(range); el('status').textContent = 'Answer selected. Use your device’s Copy command.'; }
   };
-  const notesKey = 'spatial-duo-annotations-v1';
-  function notes() { return JSON.parse(localStorage.getItem(notesKey) || '[]'); }
-  function renderNotes() {
-    const entries = notes().map(note => {
-      const li = document.createElement('li');
-      li.textContent = note.section + '\n' + note.passage + '\n' + note.question; return li;
-    });
-    el('notes').replaceChildren(...entries);
-  }
-  try {renderNotes();} catch {}
-  el('save').onclick = () => {
-    if (!promptText()) return;
-    try {
-      localStorage.setItem(notesKey, JSON.stringify([...notes(),{section, passage:el('context').value,question:el('question').value}]));
-      renderNotes(); el('status').textContent = 'Annotation saved on this device.';
-    } catch { el('status').textContent = 'Storage unavailable. Copy your prompt to keep it.'; }
+  el('suggest').onclick = () => {
+    el('question').value = 'Explain this result and what the evidence supports.';
+    el('question').focus();
   };
   el('run').onclick = async () => {
     const text = promptText();

@@ -12,8 +12,8 @@
   <script defer src="site.js?v=20261205h"></script>
   <script type="module" src="benchmark.js?v=20261205h"></script>
   <script defer src="device-labels.js?v=20261205h"></script>
-<link rel="stylesheet" href="ask.css?v=selection2">
-<script defer src="ask.js?v=selection2"></script>
+<link rel="stylesheet" href="ask.css?v=listen1">
+<script defer src="ask.js?v=listen1"></script>
 <meta name="portal-ask-endpoint" content="https://spatial-duo-ask.zoeartcenter.workers.dev/ask">
 </head>
 <body>
@@ -393,15 +393,15 @@
   </footer>
 </main>
 <button id="ask-bubble" hidden>Ask AI ↗</button><div id="ask-box" hidden></div>
-<aside id="ask-bar" aria-label="Annotate and ask AI">
-<div class="ask-line"><nav aria-label="Portal shortcuts"><a href="#why">Overview</a><a href="#results">Findings</a><a href="#models">Scans</a></nav><span id="ask-location">Select text or a figure</span><button id="ask-toggle" aria-expanded="false" aria-controls="ask-panel">Ask AI</button></div>
-<div id="ask-panel" hidden>
+<aside id="ask-bar" aria-label="Ask AI">
+<button id="ask-toggle" aria-expanded="false" aria-controls="ask-panel">Ask AI</button>
+<section id="ask-panel" hidden aria-label="Research assistant">
+<header><h2>Ask AI</h2><span id="ask-location">Research portal</span></header>
+<label class="ask-source">Selection<textarea id="ask-context" rows="2" placeholder="Highlight a passage, select a figure, or paste an excerpt."></textarea></label>
 <button id="ask-region" type="button">Select figure area</button><img id="ask-preview" hidden alt="Selected figure area">
-<label>Selected passage<textarea id="ask-context" rows="3" placeholder="Select text on the page, click a figure, or paste a passage."></textarea></label>
-<label>Your question or note<textarea id="ask-question" rows="2" placeholder="What does this result mean?"></textarea></label>
-<div class="ask-actions"><button id="ask-run">Ask AI</button><button id="ask-save">Save annotation</button></div>
-<p id="ask-status" role="status"></p><div id="ask-answer" aria-live="polite"></div><button id="ask-copy" hidden>Copy answer</button>
-<details><summary>Saved annotations on this device</summary><ul id="ask-notes"></ul></details></div></aside>
+<label class="ask-question">Your question<textarea id="ask-question" rows="2" placeholder="What would you like to understand?"></textarea></label>
+<div class="ask-actions"><button id="ask-suggest" type="button">Explain this result</button><button id="ask-run">Ask ↗</button></div>
+<p id="ask-status" role="status"></p><div id="ask-answer" aria-live="polite"></div><button id="ask-copy" hidden>Copy answer</button></section></aside>
 <script type="module" src="portal.js?v=20261205h"></script>
 <script type="module" src="depth-benchmark.js?v=20261205h"></script>
 <script type="module" src="algorithm.js?v=20261205h"></script>
