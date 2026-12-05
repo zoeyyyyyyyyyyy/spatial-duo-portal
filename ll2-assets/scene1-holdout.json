@@ -1,0 +1,666 @@
+{
+ "references": {
+  "down30": 0,
+  "up15": 0,
+  "up30": 0,
+  "-30_01": 0,
+  "30_01": 0,
+  "parallel": 0,
+  "sixty-01": 7083,
+  "60D3E266": 6423,
+  "6E68BD3C": 0,
+  "7BA58FF8": 6628,
+  "9F1BD660": 4007,
+  "CDB2029F": 5803,
+  "D024648F": 0
+ },
+ "bridge": {},
+ "scores": {
+  "single": {
+   "lock": null,
+   "stable": null,
+   "outside": 0,
+   "localized": 0,
+   "n": 29
+  },
+  "multi": {
+   "lock": null,
+   "stable": null,
+   "outside": 0,
+   "localized": 0,
+   "n": 29
+  },
+  "singleRGBD": {
+   "lock": 52.02,
+   "stable": null,
+   "outside": 3,
+   "localized": 3,
+   "n": 29
+  },
+  "multiRGBD": {
+   "lock": 30.01,
+   "stable": null,
+   "outside": 14,
+   "localized": 14,
+   "n": 29
+  },
+  "omit-sixty-01RGBD": {
+   "lock": 30.01,
+   "stable": null,
+   "outside": 14,
+   "localized": 14,
+   "n": 29
+  },
+  "omit-60D3E266RGBD": {
+   "lock": 30.01,
+   "stable": null,
+   "outside": 14,
+   "localized": 14,
+   "n": 29
+  },
+  "omit-7BA58FF8RGBD": {
+   "lock": 30.01,
+   "stable": null,
+   "outside": 14,
+   "localized": 14,
+   "n": 29
+  },
+  "omit-9F1BD660RGBD": {
+   "lock": 30.01,
+   "stable": null,
+   "outside": 14,
+   "localized": 14,
+   "n": 29
+  },
+  "omit-CDB2029FRGBD": {
+   "lock": 30.01,
+   "stable": null,
+   "outside": 14,
+   "localized": 14,
+   "n": 29
+  }
+ },
+ "frames": {
+  "single": [
+   {
+    "t": 0.0,
+    "xy": null
+   },
+   {
+    "t": 2.0,
+    "xy": null
+   },
+   {
+    "t": 4.0,
+    "xy": null
+   },
+   {
+    "t": 6.0,
+    "xy": null
+   },
+   {
+    "t": 8.0,
+    "xy": null
+   },
+   {
+    "t": 10.0,
+    "xy": null
+   },
+   {
+    "t": 12.0,
+    "xy": null
+   },
+   {
+    "t": 14.0,
+    "xy": null
+   },
+   {
+    "t": 16.01,
+    "xy": null
+   },
+   {
+    "t": 18.01,
+    "xy": null
+   },
+   {
+    "t": 20.01,
+    "xy": null
+   },
+   {
+    "t": 22.01,
+    "xy": null
+   },
+   {
+    "t": 24.01,
+    "xy": null
+   },
+   {
+    "t": 26.01,
+    "xy": null
+   },
+   {
+    "t": 28.01,
+    "xy": null
+   },
+   {
+    "t": 30.01,
+    "xy": null
+   },
+   {
+    "t": 32.01,
+    "xy": null
+   },
+   {
+    "t": 34.01,
+    "xy": null
+   },
+   {
+    "t": 36.01,
+    "xy": null
+   },
+   {
+    "t": 38.01,
+    "xy": null
+   },
+   {
+    "t": 40.01,
+    "xy": null
+   },
+   {
+    "t": 42.01,
+    "xy": null
+   },
+   {
+    "t": 44.02,
+    "xy": null
+   },
+   {
+    "t": 46.02,
+    "xy": null
+   },
+   {
+    "t": 48.02,
+    "xy": null
+   },
+   {
+    "t": 50.02,
+    "xy": null
+   },
+   {
+    "t": 52.02,
+    "xy": null
+   },
+   {
+    "t": 54.02,
+    "xy": null
+   },
+   {
+    "t": 56.02,
+    "xy": null
+   }
+  ],
+  "multi": [
+   {
+    "t": 0.0,
+    "xy": null
+   },
+   {
+    "t": 2.0,
+    "xy": null
+   },
+   {
+    "t": 4.0,
+    "xy": null
+   },
+   {
+    "t": 6.0,
+    "xy": null
+   },
+   {
+    "t": 8.0,
+    "xy": null
+   },
+   {
+    "t": 10.0,
+    "xy": null
+   },
+   {
+    "t": 12.0,
+    "xy": null
+   },
+   {
+    "t": 14.0,
+    "xy": null
+   },
+   {
+    "t": 16.01,
+    "xy": null
+   },
+   {
+    "t": 18.01,
+    "xy": null
+   },
+   {
+    "t": 20.01,
+    "xy": null
+   },
+   {
+    "t": 22.01,
+    "xy": null
+   },
+   {
+    "t": 24.01,
+    "xy": null
+   },
+   {
+    "t": 26.01,
+    "xy": null
+   },
+   {
+    "t": 28.01,
+    "xy": null
+   },
+   {
+    "t": 30.01,
+    "xy": null
+   },
+   {
+    "t": 32.01,
+    "xy": null
+   },
+   {
+    "t": 34.01,
+    "xy": null
+   },
+   {
+    "t": 36.01,
+    "xy": null
+   },
+   {
+    "t": 38.01,
+    "xy": null
+   },
+   {
+    "t": 40.01,
+    "xy": null
+   },
+   {
+    "t": 42.01,
+    "xy": null
+   },
+   {
+    "t": 44.02,
+    "xy": null
+   },
+   {
+    "t": 46.02,
+    "xy": null
+   },
+   {
+    "t": 48.02,
+    "xy": null
+   },
+   {
+    "t": 50.02,
+    "xy": null
+   },
+   {
+    "t": 52.02,
+    "xy": null
+   },
+   {
+    "t": 54.02,
+    "xy": null
+   },
+   {
+    "t": 56.02,
+    "xy": null
+   }
+  ],
+  "singleRGBD": [
+   {
+    "t": 0.0,
+    "xy": null,
+    "lastFix": null
+   },
+   {
+    "t": 2.0,
+    "xy": null,
+    "lastFix": null
+   },
+   {
+    "t": 4.0,
+    "xy": null,
+    "lastFix": null
+   },
+   {
+    "t": 6.0,
+    "xy": null,
+    "lastFix": null
+   },
+   {
+    "t": 8.0,
+    "xy": null,
+    "lastFix": null
+   },
+   {
+    "t": 10.0,
+    "xy": null,
+    "lastFix": null
+   },
+   {
+    "t": 12.0,
+    "xy": null,
+    "lastFix": null
+   },
+   {
+    "t": 14.0,
+    "xy": null,
+    "lastFix": null
+   },
+   {
+    "t": 16.01,
+    "xy": null,
+    "lastFix": null
+   },
+   {
+    "t": 18.01,
+    "xy": null,
+    "lastFix": null
+   },
+   {
+    "t": 20.01,
+    "xy": null,
+    "lastFix": null
+   },
+   {
+    "t": 22.01,
+    "xy": null,
+    "lastFix": null
+   },
+   {
+    "t": 24.01,
+    "xy": null,
+    "lastFix": null
+   },
+   {
+    "t": 26.01,
+    "xy": null,
+    "lastFix": null
+   },
+   {
+    "t": 28.01,
+    "xy": null,
+    "lastFix": null
+   },
+   {
+    "t": 30.01,
+    "xy": null,
+    "lastFix": null
+   },
+   {
+    "t": 32.01,
+    "xy": null,
+    "lastFix": null
+   },
+   {
+    "t": 34.01,
+    "xy": null,
+    "lastFix": null
+   },
+   {
+    "t": 36.01,
+    "xy": null,
+    "lastFix": null
+   },
+   {
+    "t": 38.01,
+    "xy": null,
+    "lastFix": null
+   },
+   {
+    "t": 40.01,
+    "xy": null,
+    "lastFix": null
+   },
+   {
+    "t": 42.01,
+    "xy": null,
+    "lastFix": null
+   },
+   {
+    "t": 44.02,
+    "xy": null,
+    "lastFix": null
+   },
+   {
+    "t": 46.02,
+    "xy": null,
+    "lastFix": null
+   },
+   {
+    "t": 48.02,
+    "xy": null,
+    "lastFix": null
+   },
+   {
+    "t": 50.02,
+    "xy": null,
+    "lastFix": null
+   },
+   {
+    "t": 52.02,
+    "xy": [
+     1.427,
+     1.65
+    ],
+    "lastFix": 52.02
+   },
+   {
+    "t": 54.02,
+    "xy": [
+     1.043,
+     -0.168
+    ],
+    "lastFix": 52.02
+   },
+   {
+    "t": 56.02,
+    "xy": [
+     0.167,
+     -0.343
+    ],
+    "lastFix": 52.02
+   }
+  ],
+  "multiRGBD": [
+   {
+    "t": 0.0,
+    "xy": null,
+    "lastFix": null
+   },
+   {
+    "t": 2.0,
+    "xy": null,
+    "lastFix": null
+   },
+   {
+    "t": 4.0,
+    "xy": null,
+    "lastFix": null
+   },
+   {
+    "t": 6.0,
+    "xy": null,
+    "lastFix": null
+   },
+   {
+    "t": 8.0,
+    "xy": null,
+    "lastFix": null
+   },
+   {
+    "t": 10.0,
+    "xy": null,
+    "lastFix": null
+   },
+   {
+    "t": 12.0,
+    "xy": null,
+    "lastFix": null
+   },
+   {
+    "t": 14.0,
+    "xy": null,
+    "lastFix": null
+   },
+   {
+    "t": 16.01,
+    "xy": null,
+    "lastFix": null
+   },
+   {
+    "t": 18.01,
+    "xy": null,
+    "lastFix": null
+   },
+   {
+    "t": 20.01,
+    "xy": null,
+    "lastFix": null
+   },
+   {
+    "t": 22.01,
+    "xy": null,
+    "lastFix": null
+   },
+   {
+    "t": 24.01,
+    "xy": null,
+    "lastFix": null
+   },
+   {
+    "t": 26.01,
+    "xy": null,
+    "lastFix": null
+   },
+   {
+    "t": 28.01,
+    "xy": null,
+    "lastFix": null
+   },
+   {
+    "t": 30.01,
+    "xy": [
+     -7.701,
+     1.611
+    ],
+    "lastFix": 30.01
+   },
+   {
+    "t": 32.01,
+    "xy": [
+     -9.748,
+     2.829
+    ],
+    "lastFix": 30.01
+   },
+   {
+    "t": 34.01,
+    "xy": [
+     -11.494,
+     4.143
+    ],
+    "lastFix": 30.01
+   },
+   {
+    "t": 36.01,
+    "xy": [
+     -12.391,
+     5.948
+    ],
+    "lastFix": 30.01
+   },
+   {
+    "t": 38.01,
+    "xy": [
+     -11.74,
+     7.538
+    ],
+    "lastFix": 30.01
+   },
+   {
+    "t": 40.01,
+    "xy": [
+     -10.127,
+     7.795
+    ],
+    "lastFix": 30.01
+   },
+   {
+    "t": 42.01,
+    "xy": [
+     -8.06,
+     7.075
+    ],
+    "lastFix": 30.01
+   },
+   {
+    "t": 44.02,
+    "xy": [
+     -6.018,
+     6.196
+    ],
+    "lastFix": 30.01
+   },
+   {
+    "t": 46.02,
+    "xy": [
+     -4.041,
+     5.268
+    ],
+    "lastFix": 30.01
+   },
+   {
+    "t": 48.02,
+    "xy": [
+     -2.095,
+     4.33
+    ],
+    "lastFix": 30.01
+   },
+   {
+    "t": 50.02,
+    "xy": [
+     -0.101,
+     3.881
+    ],
+    "lastFix": 30.01
+   },
+   {
+    "t": 52.02,
+    "xy": [
+     1.241,
+     2.587
+    ],
+    "lastFix": 30.01
+   },
+   {
+    "t": 54.02,
+    "xy": [
+     1.065,
+     0.736
+    ],
+    "lastFix": 30.01
+   },
+   {
+    "t": 56.02,
+    "xy": [
+     0.215,
+     0.463
+    ],
+    "lastFix": 30.01
+   }
+  ]
+ }
+}
