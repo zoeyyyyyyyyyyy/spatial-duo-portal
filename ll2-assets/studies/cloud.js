@@ -59,7 +59,7 @@ async function loadDetail(model,modelURL){
 function makePanel(title,items,alignment){
   const section=document.createElement('section'), label=document.createElement('h3'), cap=document.createElement('p');
   label.textContent=title;section.append(label);panels.append(section);
-  const renderer=new THREE.WebGLRenderer({antialias:true}); renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setClearColor(0x142423);
+  const renderer=new THREE.WebGLRenderer({antialias:true}); renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setClearColor(0x111214);
   const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(48,1,.025,1100);
   renderer.domElement.setAttribute('aria-label',title+'. Drag to rotate and scroll to zoom');section.append(renderer.domElement,cap);
   const box=new THREE.Box3(),control=new OrbitControls(cam,renderer.domElement),lines=[],clouds=[];

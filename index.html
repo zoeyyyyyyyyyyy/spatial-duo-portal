@@ -1,8 +1,197 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Last 100 Meters — Spatial Duo research portal</title><link rel="stylesheet" href="portal.css"><style>.benchpanel{padding:1.3rem;background:#f2f5fa;margin:1rem 0}.benchrow{display:grid;grid-template-columns:minmax(8em,1fr) 2fr minmax(7em,auto);align-items:center;gap:1em;margin:.65em 0;font-size:.9rem}.benchrow>span:nth-child(2){background:#dde3ea;height:.65em}.benchrow i{display:block;height:100%;background:#1264b4}.benchpanel small{display:block;margin-top:1em}.benchrow strong{text-align:right}@media(max-width:540px){.benchrow{gap:.45em;grid-template-columns:7.5em 1fr auto;font-size:.77rem}}</style><script defer src="benchmark.js"></script><link rel="stylesheet" href="studio.css"></head><body>
-<header><a class="brand" href="#top">Spatial Duo</a><nav aria-label="On this page"><a href="#progress">Progress</a><a href="#results">Findings</a><a href="#models">Field recordings</a></nav></header>
-<main id="top"><section class="hero"><div class="meta">Harvard MDE · IDEP</div><h1>The last<br>100 meters.</h1><div class="intro"><p>A crowdsourced semi-indoor map,<br>built one delivery at a time.</p><a class="explore" href="#models">Explore field recordings ↓</a></div><img src="cover-scan.png" alt="Isometric scan of the building from the project presentation"><div class="byline">Zoe Zhang &amp; Lisa Fan <span>Harvard Science and Engineering Complex</span></div></section>
-<section id="progress"><div class="eyebrow">Research progress <time datetime="2026-12-05">December 5, 2026</time></div><h2>From a walking scan to a useful direction</h2><article class="question"><small>Research question 1</small><h3>Which sensor setup captures useful geometry at walking speed?</h3><div class="rqgrid"><div><h4>Experiment</h4><p>We walked LL2 with two RGB–LiDAR phones at eight combinations of camera angle and spacing. We compared the extra occupied cells from the second view and checked alignment against shared visual details.</p><h4>What we measured</h4><p>The 30° / 170 mm walk added 152.5% occupied cells with 21.1 cm of visual mismatch. The 60° / 75 mm walk added 80.3% with 4.1 cm of mismatch.</p></div><figure><img src="rig-comparison.svg" loading="lazy" alt="Eight mount configurations. Missing mismatch values indicate insufficient validation evidence."><figcaption>Eight mount configurations. Missing mismatch values indicate insufficient validation evidence.</figcaption></figure></div><div class="rqfoot"><div><h4>What we can conclude</h4><p>A wider scan can include duplicated surfaces. These single runs support using two views, but cannot rank spacing or isolate LiDAR from the cameras and IMUs.</p></div><div><h4>Next test</h4><p>Repeat both mounts on the same route, in the same direction and speed range. Count extra doorways and corners whose positions can be independently verified.</p></div></div></article><article class="question"><small>Research question 2</small><h3>How can we guide a first visit without a prior scan?</h3><div class="rqgrid"><div><h4>Experiment</h4><p>On November 29 we walked around the building, entered through an unannounced door and continued indoors. We replayed GPS, camera cues and visual-inertial motion against the existing floor plan.</p><h4>What we measured</h4><p>The replay selected the south entrance at 450.91 s, about 1.2–2.7 s after the outer-door transition visible on video.</p></div><figure><img src="ll2-assets/outdoor-20261129/evidence/outer-door.jpg" loading="lazy" alt="November 29 · The video frame used to review the outer threshold."><figcaption>November 29 · The video frame used to review the outer threshold.</figcaption></figure></div><div class="rqfoot"><div><h4>What we can conclude</h4><p>The system can detect the outdoor-to-indoor transition on this walk. The video verifies crossing time; the mapped door ID lacks an independent field label. Reliable guidance at the first indoor junction is still open.</p></div><div><h4>Next test</h4><p>Give a courier a destination. Independently log the entrance, first junction, crossing times and actual branch. Score correct instructions, false instructions and seconds of notice.</p></div></div></article><article class="question"><small>Research question 3</small><h3>How many ordinary walking passes are enough for confident guidance?</h3><div class="rqgrid"><div><h4>Experiment</h4><p>We used one earlier LL2 walk as a reference. On seven later walks, two different pairs of RGB images and their LiDAR depths had to agree before the system confirmed a place match.</p><h4>What we measured</h4><p>One reference pass supported recognition on 6 of 7 return walks in 2–8 s. The 60° / 90 mm return never confirmed.</p></div><figure><img src="ll2-assets/studies/revisit-matches.jpg" loading="lazy" alt="Cross-walk image correspondences. Same-numbered points identify features checked against depth."><figcaption>Cross-walk image correspondences. Same-numbered points identify features checked against depth.</figcaption></figure></div><div class="rqfoot"><div><h4>What we can conclude</h4><p>One prior pass can help recover a familiar place in this hall. These walks establish neither the minimum pass count for navigation nor the probability of issuing a correct turn.</p></div><div><h4>Next test</h4><p>Build reference sets with zero, one, two and three independent passes. Replay the same held-out deliveries against each set. Compare confirmed correct turns before each junction, wrong cues and abstentions.</p></div></div></article><a href="https://github.com/zoeyyyyyyyyyyy/spatial-duo-last-100-meters/tree/main/data">Experiment data and source recordings ↗</a></section>
-<section id="results"><div class="eyebrow">Experimental findings</div><h2>What did the second view change?</h2><div class="feature"><div><strong class="big">18.31 s</strong><h3>Earlier use of Lisa’s depth</h3><p>On the 30° / 130 mm walk, the experimental replay used Lisa at 8.09 s instead of 26.40 s. Median position error increased from 24.2 to 50.3 m. Early fusion remains a replay experiment.</p></div><figure><img src="ll2-assets/studies/repeat-dec04/controlled-map.jpg" alt="Whole-floor position estimates for two LL2 walks"><figcaption>Green outlines the reference hall. Orange and blue show successive location estimates. A jump between candidates can cross the drawing.</figcaption></figure></div>
-<div id="findings"></div></section>
-<section id="models"><div class="eyebrow">Field recordings</div><h2>Field recording atlas</h2><div class="atlas-tools"><label>Scene<select id="collection"></select></label><label>Recording<select id="run"></select></label><div class="walk-nav"><button id="previous" aria-label="Previous recording">←</button><output id="counter"></output><button id="next" aria-label="Next recording">→</button></div></div><iframe title="Interactive color point cloud and walking trajectories" id="cloud"></iframe><div id="metrics" aria-live="polite"></div><div id="replay"></div><div id="scene-results"></div></section>
-<footer><strong>Spatial Duo / Spatial Arrival</strong><div><a href="https://www.figma.com/slides/DVPxwJLMneLTkhCsvrKq0H">Project presentation ↗</a> · <a href="https://github.com/zoeyyyyyyyyyyy/spatial-duo-portal">Website source ↗</a></div></footer></main><script type="module" src="portal.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>The Last 100 Meters — Spatial Duo research portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap">
+  <link rel="stylesheet" href="site.css">
+  <script defer src="site.js"></script>
+  <script defer src="benchmark.js"></script>
+</head>
+<body>
+<div class="scrollbar" aria-hidden="true"><i></i></div>
+
+<header class="nav">
+  <a class="brand" href="#top">Spatial Duo</a>
+  <nav aria-label="On this page">
+    <a href="#why">Why</a>
+    <a href="#progress">Progress</a>
+    <a href="#results">Findings</a>
+    <a href="#models">Recordings</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="meta">Harvard MDE · IDEP</div>
+      <h1>The last<br>100 meters.</h1>
+      <p class="lede">A crowdsourced semi-indoor map, built one delivery at a time.</p>
+      <div class="ctas"><a class="cta" href="#why">Why the last 100 meters <span aria-hidden="true">↓</span></a><a class="cta ghost-cta" href="#models">Explore field recordings</a></div>
+    </div>
+    <figure class="hero-art">
+      <img src="cover-scan.png" alt="Isometric scan of the building from the project presentation">
+    </figure>
+    <dl class="stats">
+      <div><dt>Research questions</dt><dd data-count="3">3</dd></div>
+      <div><dt>Rig configurations</dt><dd data-count="8">8</dd></div>
+      <div><dt>Field recordings</dt><dd data-count="10">10</dd></div>
+      <div><dt>Site</dt><dd class="small">Harvard Science and Engineering Complex</dd></div>
+    </dl>
+    <div class="byline">Zoe Zhang &amp; Lisa Fan</div>
+  </section>
+
+
+  <section id="why" class="story" aria-label="Why the last 100 meters">
+    <div class="story-visual" aria-hidden="true">
+      <div class="frame">
+        <img class="layer on" data-step="0" src="story/street.svg" alt="">
+        <img class="layer" data-step="1" src="story/gps.svg" alt="">
+        <img class="layer" data-step="2" src="story/install.svg" alt="">
+        <img class="layer" data-step="3" src="story/walk.svg" alt="">
+      </div>
+      <ol class="dots"><li class="on"></li><li></li><li></li><li></li></ol>
+    </div>
+    <div class="story-steps">
+      <article class="beat" data-step="0">
+        <small>01 · The gap</small>
+        <h3>Navigation ends at the street.</h3>
+        <p>Maps route a courier to the curb and stop. In one Gilbert, Arizona community, the nearest mapped footway sits about 33 m from the unit door.</p>
+        <figure class="beat-art"><img src="story/street.svg" alt="Isometric street of identical townhouses. The mapped route ends short of door 108."></figure>
+        <span class="source">Mo Sarwat, Wherobots, September 2026 · schematic, not to scale</span>
+      </article>
+      <article class="beat" data-step="1">
+        <small>02 · The signal</small>
+        <h3>Near walls, GPS drifts.</h3>
+        <p>Signals bounce off the facade, so the blue dot wanders within roughly 5 m of the courier — about the distance between neighbouring doors.</p>
+        <figure class="beat-art"><img src="story/gps.svg" alt="Isometric building with a GPS signal bouncing off the facade and a 5 m drift zone."></figure>
+      </article>
+      <article class="beat" data-step="2">
+        <small>03 · The usual fix</small>
+        <h3>Indoor maps need someone on site.</h3>
+        <p>Beacons in every room, or a trained operator scanning every floor. Each building needs its own partnership, installation and upkeep.</p>
+        <figure class="beat-art"><img src="story/install.svg" alt="Section-cut building with a beacon in every room and a worker on a ladder installing one."></figure>
+      </article>
+      <article class="beat" data-step="3">
+        <small>04 · Our approach</small>
+        <h3>Couriers already walk there.</h3>
+        <p>Every delivery passes the same entrance, lobby and corridor. Spatial Duo captures that walk, so each delivery adds to a shared semi-indoor map.</p>
+        <figure class="beat-art"><img src="story/walk.svg" alt="A courier walks into a building; the corridor they pass is highlighted as scanned."></figure>
+      </article>
+    </div>
+  </section>
+
+  <section class="pulse" aria-label="How often deliveries happen">
+    <div class="pulse-copy">
+      <small>How often does it happen?</small>
+      <p class="pulse-big"><span id="pulse-count">0</span></p>
+      <p class="pulse-label">DoorDash deliveries since you opened this page</p>
+      <p class="pulse-note">About 100 every second: 3.17 billion orders in 2025, summed from DoorDash’s four quarterly earnings releases. Each one ends with a last 100 meters.</p>
+    </div>
+    <div class="pulse-grid" id="pulse-grid" aria-hidden="true"></div>
+  </section>
+
+  <section id="progress" class="section">
+    <div class="eyebrow"><span>Research progress</span><time datetime="2026-12-05">December 5, 2026</time></div>
+    <h2>From a walking scan to a useful direction</h2>
+
+    <div class="tabs" role="tablist" aria-label="Research questions">
+      <button role="tab" id="tab-rq1" aria-controls="rq1" aria-selected="true"><b>01</b> Sensing</button>
+      <button role="tab" id="tab-rq2" aria-controls="rq2" aria-selected="false" tabindex="-1"><b>02</b> First visit</button>
+      <button role="tab" id="tab-rq3" aria-controls="rq3" aria-selected="false" tabindex="-1"><b>03</b> Repeat visits</button>
+    </div>
+
+    <article class="question" id="rq1" role="tabpanel" aria-labelledby="tab-rq1">
+      <small>Research question 1</small>
+      <h3>Which sensor setup captures useful geometry at walking speed?</h3>
+      <div class="rqgrid">
+        <div class="steps">
+          <div class="step"><h4>Experiment</h4><p>We walked LL2 with two RGB–LiDAR phones at eight combinations of camera angle and spacing. We compared the extra occupied cells from the second view and checked alignment against shared visual details.</p></div>
+          <div class="step"><h4>What we measured</h4><p>The 30° / 170 mm walk added 152.5% occupied cells with 21.1 cm of visual mismatch. The 60° / 75 mm walk added 80.3% with 4.1 cm of mismatch.</p></div>
+        </div>
+        <div class="rig" id="rig">
+          <figure><img src="rig-comparison.svg" loading="lazy" alt="Eight mount configurations. Missing mismatch values indicate insufficient validation evidence."><figcaption>Eight mount configurations. Missing mismatch values indicate insufficient validation evidence.</figcaption></figure>
+        </div>
+      </div>
+      <div class="rqfoot">
+        <div><h4>What we can conclude</h4><p>A wider scan can include duplicated surfaces. These single runs support using two views, but cannot rank spacing or isolate LiDAR from the cameras and IMUs.</p></div>
+        <div class="next"><h4>Next test</h4><p>Repeat both mounts on the same route, in the same direction and speed range. Count extra doorways and corners whose positions can be independently verified.</p></div>
+      </div>
+    </article>
+
+    <article class="question" id="rq2" role="tabpanel" aria-labelledby="tab-rq2" hidden>
+      <small>Research question 2</small>
+      <h3>How can we guide a first visit without a prior scan?</h3>
+      <div class="rqgrid">
+        <div class="steps">
+          <div class="step"><h4>Experiment</h4><p>On November 29 we walked around the building, entered through an unannounced door and continued indoors. We replayed GPS, camera cues and visual-inertial motion against the existing floor plan.</p></div>
+          <div class="step"><h4>What we measured</h4><p>The replay selected the south entrance at 450.91 s, about 1.2–2.7 s after the outer-door transition visible on video.</p></div>
+        </div>
+        <figure><img src="ll2-assets/outdoor-20261129/evidence/outer-door.jpg" loading="lazy" alt="November 29 · The video frame used to review the outer threshold."><figcaption>November 29 · The video frame used to review the outer threshold.</figcaption></figure>
+      </div>
+      <div class="rqfoot">
+        <div><h4>What we can conclude</h4><p>The system can detect the outdoor-to-indoor transition on this walk. The video verifies crossing time; the mapped door ID lacks an independent field label. Reliable guidance at the first indoor junction is still open.</p></div>
+        <div class="next"><h4>Next test</h4><p>Give a courier a destination. Independently log the entrance, first junction, crossing times and actual branch. Score correct instructions, false instructions and seconds of notice.</p></div>
+      </div>
+    </article>
+
+    <article class="question" id="rq3" role="tabpanel" aria-labelledby="tab-rq3" hidden>
+      <small>Research question 3</small>
+      <h3>How many ordinary walking passes are enough for confident guidance?</h3>
+      <div class="rqgrid">
+        <div class="steps">
+          <div class="step"><h4>Experiment</h4><p>We used one earlier LL2 walk as a reference. On seven later walks, two different pairs of RGB images and their LiDAR depths had to agree before the system confirmed a place match.</p></div>
+          <div class="step"><h4>What we measured</h4><p>One reference pass supported recognition on 6 of 7 return walks in 2–8 s. The 60° / 90 mm return never confirmed.</p></div>
+        </div>
+        <figure><img src="ll2-assets/studies/revisit-matches.jpg" loading="lazy" alt="Cross-walk image correspondences. Same-numbered points identify features checked against depth."><figcaption>Cross-walk image correspondences. Same-numbered points identify features checked against depth.</figcaption></figure>
+      </div>
+      <div class="rqfoot">
+        <div><h4>What we can conclude</h4><p>One prior pass can help recover a familiar place in this hall. These walks establish neither the minimum pass count for navigation nor the probability of issuing a correct turn.</p></div>
+        <div class="next"><h4>Next test</h4><p>Build reference sets with zero, one, two and three independent passes. Replay the same held-out deliveries against each set. Compare confirmed correct turns before each junction, wrong cues and abstentions.</p></div>
+      </div>
+    </article>
+
+    <a class="textlink" href="https://github.com/zoeyyyyyyyyyyy/spatial-duo-last-100-meters/tree/main/data">Experiment data and source recordings ↗</a>
+  </section>
+
+  <section id="results" class="section">
+    <div class="eyebrow"><span>Experimental findings</span></div>
+    <h2>What did the second view change?</h2>
+    <div class="feature">
+      <div>
+        <strong class="big">18.31 s</strong>
+        <h3>Earlier use of Lisa’s depth</h3>
+        <p>On the 30° / 130 mm walk, the experimental replay used Lisa at 8.09 s instead of 26.40 s. Median position error increased from 24.2 to 50.3 m. Early fusion remains a replay experiment.</p>
+      </div>
+      <figure><img src="ll2-assets/studies/repeat-dec04/controlled-map.jpg" alt="Whole-floor position estimates for two LL2 walks"><figcaption>Green outlines the reference hall. Orange and blue show successive location estimates. A jump between candidates can cross the drawing.</figcaption></figure>
+    </div>
+    <div class="accordion-head"><h3>Every study</h3><button type="button" class="ghost" id="toggle-all">Expand all</button></div>
+    <div id="findings"></div>
+  </section>
+
+  <section id="models" class="section">
+    <div class="eyebrow"><span>Field recordings</span></div>
+    <h2>Field recording atlas</h2>
+    <div class="atlas-tools">
+      <label>Scene<select id="collection"></select></label>
+      <label>Recording<select id="run"></select></label>
+      <div class="walk-nav"><button id="previous" aria-label="Previous recording">←</button><output id="counter"></output><button id="next" aria-label="Next recording">→</button></div>
+    </div>
+    <div class="viewer"><iframe title="Interactive color point cloud and walking trajectories" id="cloud"></iframe></div>
+    <div id="metrics" aria-live="polite"></div>
+    <div id="replay"></div>
+    <div id="scene-results"></div>
+  </section>
+
+  <footer>
+    <strong>Spatial Duo / Spatial Arrival</strong>
+    <div><a href="https://www.figma.com/slides/DVPxwJLMneLTkhCsvrKq0H">Project presentation ↗</a><a href="https://github.com/zoeyyyyyyyyyyy/spatial-duo-last-100-meters">Team repository ↗</a></div>
+  </footer>
+</main>
+<script type="module" src="portal.js"></script>
+</body>
+</html>
