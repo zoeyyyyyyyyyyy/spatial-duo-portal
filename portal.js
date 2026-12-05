@@ -1,5 +1,5 @@
-import {mountReplay} from './replay.js?v=20261205b';
-import {compare,delta,bars,stats,timeline,chip} from './viz.js?v=20261205b';
+import {mountReplay} from './replay.js?v=20261205c';
+import {compare,delta,bars,stats,timeline,chip} from './viz.js?v=20261205c';
 const $=s=>document.querySelector(s);
 const base='ll2-assets/';
 const get=async path=>{const r=await fetch(base+path);if(!r.ok)throw Error(path);return r.json()};
@@ -135,7 +135,7 @@ async function change(){
  $('#metrics').insertAdjacentHTML('beforeend',study('Sensor traces and registration evidence','<label>Signal <select id="signal"><option value="4">Walking speed (m/s)</option><option value="1">Pitch (degrees)</option><option value="2">Roll (degrees)</option><option value="3">Heading (degrees)</option></select></label><div id="trace"></div><p><i class="dev zoe"></i>Zoe <i class="dev lisa"></i>Lisa · Horizontal axis: recording time in seconds. Gaps indicate unavailable measurements.</p>'+(row.audit?'<p>Held-out visual mismatch: '+(row.audit.before??'—')+' → '+(row.audit.after??'—')+' cm. Matched test frames: '+(row.audit.test??0)+'.</p>':'')));
  const chart=()=>{const ch=Number($('#signal').value),points=row.pose.flat().filter(p=>Number.isFinite(p[ch]));if(!points.length){$('#trace').textContent='No samples.';return}
  const lo=Math.min(...points.map(p=>p[ch])),hi=Math.max(...points.map(p=>p[ch])),end=Math.max(...points.map(p=>p[0]));
- const paths=row.pose.map((series,i)=>{let path='',move=true;for(const p of series){if(!Number.isFinite(p[ch])){move=true;continue}path+=(move?'M':'L')+(45+620*p[0]/end).toFixed(1)+' '+(135-115*(p[ch]-lo)/(hi-lo||1)).toFixed(1);move=false}return '<path d="'+path+'" fill="none" stroke="'+['#f2762e','#e0438f'][i]+'" stroke-width="2"/>'});
+ const paths=row.pose.map((series,i)=>{let path='',move=true;for(const p of series){if(!Number.isFinite(p[ch])){move=true;continue}path+=(move?'M':'L')+(45+620*p[0]/end).toFixed(1)+' '+(135-115*(p[ch]-lo)/(hi-lo||1)).toFixed(1);move=false}return '<path d="'+path+'" fill="none" style="stroke:'+['var(--zoe)','var(--lisa)'][i]+'" stroke-width="2"/>'});
  $('#trace').innerHTML='<svg viewBox="0 0 690 166" style="width:100%;max-height:240px" role="img" aria-label="Signal versus elapsed time"><text x="2" y="24">'+hi.toFixed(1)+'</text><text x="2" y="136">'+lo.toFixed(1)+'</text><text x="44" y="160">0 s</text><text x="628" y="160">'+end.toFixed(1)+' s</text>'+paths.join('')+'</svg>'};chart();$('#signal').onchange=chart;
  }
  if(row){

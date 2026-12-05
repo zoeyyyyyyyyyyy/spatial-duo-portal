@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import {OrbitControls} from '../../vendor/OrbitControls.js';
 import {prepareSamples,drawCount} from './samples.js';
-import {stage,addGround} from '../../viewer-kit.js?v=20261205b';
+import {stage,addGround} from '../../viewer-kit.js?v=20261205c';
 const mode = document.querySelector('#mode'), panels = document.querySelector('#panels');
 const status = document.querySelector('#status'), trail = document.querySelector('#trail'), tint = document.querySelector('#tint');
 const key = new URLSearchParams(location.search).get('run');
@@ -17,7 +17,8 @@ let detailState='Loading high-density measurements';
 const samples=new WeakMap();
 let devices, views = [];
 const alignments=new Map();
-const tones = {Zoe:0xf2762e,Lisa:0xe0438f};
+const token=(n,f)=>parseInt((getComputedStyle(document.documentElement).getPropertyValue(n).trim()||f).slice(1),16);
+const tones = {Zoe:token('--zoe','#f2762e'),Lisa:token('--lisa','#e0438f')}; // from tokens.css
 const hex = n => '#'+n.toString(16).padStart(6,'0');
 const resize = () => parent.postMessage({topic:'spatial-cloud-height',height:document.body.scrollHeight + 6},location.origin);
 new ResizeObserver(resize).observe(document.body);

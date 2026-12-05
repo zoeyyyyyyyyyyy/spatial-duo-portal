@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Design system — Spatial Duo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap">
+  <link rel="stylesheet" href="tokens.css?v=20261205c">
+  <link rel="stylesheet" href="site.css?v=20261205c">
+  <link rel="stylesheet" href="viewer.css?v=20261205c">
+  <style>
+    /* page-only layout; every component below uses the production classes */
+    .ds-wrap { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 56px; }
+    .ds-toc { position: sticky; top: 84px; align-self: start; display: grid; gap: 2px; margin-top: var(--section); font-size: var(--fs-small); }
+    .ds-toc a { text-decoration: none; color: var(--muted); padding: 6px 10px; border-radius: var(--r-xs); }
+    .ds-toc a:hover { background: var(--surface); color: var(--ink); }
+    .ds-hero { padding: var(--section) 0 var(--space-7); }
+    .ds-hero h1 { font-size: clamp(48px, 6vw, 88px); line-height: .95; letter-spacing: -.05em; font-weight: 500; margin: 16px 0; }
+    .ds-hero p { font-size: 20px; color: var(--muted); max-width: 52ch; }
+    .ds-sec { padding: var(--space-8) 0; border-top: 1px solid var(--line); }
+    .ds-sec > h2 { font-size: clamp(30px, 3.4vw, 46px); margin: 8px 0 12px; }
+    .ds-sec > p.lead { color: var(--muted); max-width: 70ch; margin-bottom: var(--space-6); }
+    .ds-block { margin: var(--space-6) 0; }
+    .ds-block > h3 { font-size: 20px; margin: 0 0 4px; }
+    .ds-block > p { font-size: var(--fs-small); color: var(--muted); margin: 0 0 var(--space-4); }
+    code, .ds-code { font: 500 12.5px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--surface); padding: 2px 6px; border-radius: 6px; color: var(--ink); }
+    .ds-demo { padding: var(--space-5); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--paper); }
+    .ds-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .ds-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+    .ds-swatch { border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; }
+    .ds-swatch i { display: block; height: 72px; }
+    .ds-swatch div { padding: 10px 12px; font-size: 13px; }
+    .ds-swatch b { display: block; font-weight: 600; }
+    .ds-swatch span { color: var(--muted); font-size: 12px; display: block; }
+    .ds-swatch code { display: inline-block; margin-top: 4px; font-size: 11.5px; }
+    .ds-type { display: grid; grid-template-columns: 170px 1fr; gap: 8px 24px; align-items: baseline; }
+    .ds-type > code { justify-self: start; }
+    .ds-type > div { border-bottom: 1px solid var(--line); padding: 8px 0 14px; }
+    .ds-scale { display: flex; flex-wrap: wrap; gap: 18px; align-items: end; }
+    .ds-scale > div { display: grid; gap: 6px; justify-items: center; font-size: 12px; color: var(--muted); }
+    .ds-box { background: var(--blue-soft); border: 1px solid var(--blue); }
+    .ds-rule { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .ds-rule > div { padding: 18px 20px; border-radius: var(--r-md); }
+    .ds-rule .do { background: var(--green-soft); } .ds-rule .dont { background: var(--red-soft); }
+    .ds-rule h4 { margin-bottom: 8px; } .ds-rule .do h4 { color: var(--green); } .ds-rule .dont h4 { color: var(--red); }
+    .ds-rule ul { margin: 0; padding-left: 18px; font-size: var(--fs-small); }
+    .ds-rule li { margin: 4px 0; }
+    .ds-principles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .ds-principles div { padding: 20px; border-radius: var(--r-lg); background: var(--surface); }
+    .ds-principles b { display: block; font-size: 17px; margin-bottom: 6px; }
+    .ds-principles p { margin: 0; font-size: var(--fs-small); color: var(--muted); }
+    .ds-stage { position: relative; height: 320px; }
+    .ds-stage .vk-hint { pointer-events: none; }
+    .ds-stage .fake { position: absolute; inset: 0; display: grid; place-items: center; color: var(--stage-muted); font-size: 13px; z-index: 0; }
+    @media (max-width: 900px) { .ds-wrap { grid-template-columns: 1fr; } .ds-toc { display: none; } .ds-type { grid-template-columns: 1fr; } .ds-rule { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<header class="nav scrolled">
+  <a class="brand" href="./">Spatial Duo</a>
+  <nav aria-label="Site"><a href="./">Portal</a><a class="active" href="#top">Design system</a></nav>
+</header>
+<main id="top">
+  <div class="ds-wrap">
+    <aside class="ds-toc" aria-label="Contents">
+      <a href="#principles">Principles</a><a href="#color">Color</a><a href="#type">Type</a><a href="#space">Space &amp; shape</a>
+      <a href="#controls">Controls</a><a href="#status">Status</a><a href="#data">Data</a><a href="#viewer">3D viewer</a><a href="#rules">Do / don’t</a>
+    </aside>
+    <div>
+      <section class="ds-hero">
+        <span class="meta">Spatial Duo · v1 · December 2026</span>
+        <h1>Design system</h1>
+        <p>White, ink and one blue, from the project deck. Every other color means something about the data. Tokens live in <code>tokens.css</code>, rules in <code>DESIGN.md</code>, and everything on this page is the production CSS.</p>
+      </section>
+
+      <section class="ds-sec" id="principles">
+        <span class="kicker">01</span><h2>Principles</h2>
+        <div class="ds-principles">
+          <div><b>One accent</b><p>Blue is our method and the active state. Nothing else is blue.</p></div>
+          <div><b>Color is data</b><p>Green best, red worse, amber partial. Never use them to decorate.</p></div>
+          <div><b>Every number has a direction</b><p>Say “lower is better” or “higher is better” next to each metric.</p></div>
+          <div><b>Show what is unverified</b><p>Missing data gets a dashed “Not measured” chip, never a blank or a zero.</p></div>
+        </div>
+      </section>
+
+      <section class="ds-sec" id="color">
+        <span class="kicker">02</span><h2>Color</h2>
+        <p class="lead">Swatches read their values from <code>tokens.css</code>, so this page cannot drift from the site.</p>
+        <div class="ds-block"><h3>Neutrals</h3><p>Text, borders and surfaces. Ink is also the primary button and slider fill.</p><div class="ds-grid" data-swatches="ink:Text, primary button|muted:Secondary text|faint:Tertiary, axis labels|idle:Inactive dots|bar:Neutral data bars|track:Bar and slider tracks|line:Borders, dividers|surface:Panels, table heads|surface-2:Map backdrop|paper:Page, cards"></div></div>
+        <div class="ds-block"><h3>Brand</h3><p>Our method, links, selected tabs, the “revised estimate”.</p><div class="ds-grid" data-swatches="blue:Our method, active|blue-soft:Selected row, next-step card"></div></div>
+        <div class="ds-block"><h3>Semantic</h3><p>Only for what the data says. Pair each with its soft tint for backgrounds.</p><div class="ds-grid" data-swatches="green:Best, improved, done|green-soft:Best cell, ok chip|amber:In progress, partial|amber-soft:Now, warn chip|amber-ink:Text on amber-soft|red:Worse, failed|red-soft:Bad chip|gray-est:Earlier estimate"></div></div>
+        <div class="ds-block"><h3>Devices</h3><p>The two phones. Same pair in point clouds, paths, traces, tables and the rig diagram.</p><div class="ds-grid" data-swatches="zoe:Zoe’s phone|lisa:Lisa’s phone"></div></div>
+        <div class="ds-block"><h3>3D stage</h3><p>Dark gradient behind point clouds only.</p><div class="ds-grid" data-swatches="stage-1:Gradient center|stage-2:Gradient middle|stage-3:Gradient edge|stage-text:Stage text|stage-muted:Stage captions|stage-grid:Floor grid"></div></div>
+      </section>
+
+      <section class="ds-sec" id="type">
+        <span class="kicker">03</span><h2>Type</h2>
+        <p class="lead">DM Sans, weights 400 / 500 / 600. Large headings are 500 with tight tracking; numbers use tabular figures.</p>
+        <div class="ds-type">
+          <code>--fs-display</code><div style="font-size:var(--fs-display);line-height:.92;letter-spacing:-.055em;font-weight:500">Last 100 m</div>
+          <code>--fs-h2</code><div style="font-size:var(--fs-h2);line-height:1.02;letter-spacing:var(--tracking-tight);font-weight:500">Section title</div>
+          <code>--fs-h3</code><div style="font-size:var(--fs-h3);letter-spacing:-.025em;font-weight:500">Card or study title</div>
+          <code>--fs-stat</code><div style="font-size:var(--fs-stat);letter-spacing:-.04em;font-weight:500;font-variant-numeric:tabular-nums">80.3%</div>
+          <code>--fs-body</code><div style="font-size:var(--fs-body)">Body copy for explanations and conclusions, 17 px on 1.55 line height.</div>
+          <code>--fs-ui</code><div style="font-size:var(--fs-ui)">Controls and table cells, 15 px.</div>
+          <code>--fs-caption</code><div style="font-size:var(--fs-caption);color:var(--muted)">Captions, sources and chart notes, 13 px muted.</div>
+          <code>--fs-label</code><div><h4 style="margin:0">Uppercase label · 12 px</h4></div>
+          <code>.meta / small</code><div><span class="meta">Blue eyebrow, 14 px semibold</span></div>
+        </div>
+      </section>
+
+      <section class="ds-sec" id="space">
+        <span class="kicker">04</span><h2>Space &amp; shape</h2>
+        <div class="ds-block"><h3>Spacing scale</h3><p><code>--space-1</code> … <code>--space-8</code>. Sections use <code>--section</code>, page gutters <code>--pad</code>.</p>
+          <div class="ds-scale" id="space-scale"></div></div>
+        <div class="ds-block"><h3>Radius</h3><p>Pills for anything you click or filter; rounded rectangles for containers.</p>
+          <div class="ds-scale" id="radius-scale"></div></div>
+        <div class="ds-block"><h3>Shadow &amp; motion</h3><p>Shadows only for the selected pill, popovers and slider thumbs. Easing <code>--ease</code>; 0.2 s for hovers, 0.45 s for panels, 0.8 s for reveals. All motion stops under reduced-motion.</p>
+          <div class="ds-row"><span class="ds-demo" style="box-shadow:var(--shadow-pill);border:0;border-radius:var(--r-pill);padding:8px 16px">--shadow-pill</span><span class="ds-demo" style="box-shadow:var(--shadow-pop);border:0">--shadow-pop</span></div></div>
+      </section>
+
+      <section class="ds-sec" id="controls">
+        <span class="kicker">05</span><h2>Controls</h2>
+        <div class="ds-block"><h3>Buttons</h3><p><code>.cta</code> primary (ink, blue on hover) · <code>.cta.ghost-cta</code> secondary · <code>.ghost</code> small utility · <code>.vk-btn</code> / <code>.vk-btn.dark</code> in toolbars.</p>
+          <div class="ds-demo ds-row"><a class="cta" href="#controls">Primary action <span aria-hidden="true">↓</span></a><a class="cta ghost-cta" href="#controls">Secondary</a><button class="ghost" type="button">Expand all</button><button class="vk-btn" type="button">Display</button><button class="vk-btn dark" type="button">Merged PLY</button></div></div>
+        <div class="ds-block"><h3>Segmented control &amp; tabs</h3><p><code>.seg</code> / <code>.vk-seg</code> pick one of a few options. <code>.tabs</code> switch research questions with a sliding pill.</p>
+          <div class="ds-demo ds-row"><div class="seg"><button type="button" aria-pressed="true">30°</button><button type="button" aria-pressed="false">60°</button></div>
+          <div class="vk-seg" role="radiogroup"><button type="button" role="radio" aria-checked="true">Separate devices</button><button type="button" role="radio" aria-checked="false">Merged: shared motion</button></div></div></div>
+        <div class="ds-block"><h3>Toggles &amp; layers</h3><p><code>.vk-chip</code> shows or hides something on the canvas; <code>.rp-layer</code> toggles a line with its swatch.</p>
+          <div class="ds-demo ds-row"><label class="vk-chip"><input type="checkbox" checked><i class="vk-swatch path"></i>Walking path</label><label class="vk-chip"><input type="checkbox"><i class="vk-swatch devices"></i>Color by phone</label>
+          <button type="button" class="rp-layer" aria-pressed="true" style="--c:var(--gray-est)"><i class="sw old"></i>Earlier estimate</button><button type="button" class="rp-layer" aria-pressed="true" style="--c:var(--blue)"><i class="sw new"></i>Revised estimate</button><button type="button" class="rp-layer" aria-pressed="false" style="--c:var(--green)"><i class="sw ref"></i>Offline reference</button></div></div>
+        <div class="ds-block"><h3>Select &amp; slider</h3><p>Native <code>select</code> with a custom arrow; sliders fill in ink up to the thumb (<code>--fill</code>).</p>
+          <div class="ds-demo ds-row"><select aria-label="Recording"><option>30° / 130 mm</option><option>60° / 75 mm</option></select><input type="range" value="70" style="--fill:70%;max-width:240px" aria-label="Example slider"></div></div>
+      </section>
+
+      <section class="ds-sec" id="status">
+        <span class="kicker">06</span><h2>Status</h2>
+        <div class="ds-block"><h3>Chips</h3><p><code>chip(text, tone)</code> in <code>viz.js</code>. Used in study headers to state the key result.</p><div class="ds-demo ds-row" id="chips"></div></div>
+        <div class="ds-block"><h3>Progress</h3><p><code>.seg-bar</code>, workflow <code>.flow</code> pills and the <code>.tline</code> timeline share three states: done (green), now (amber, pulsing), next (outline).</p>
+          <div class="ds-demo">
+            <div class="seg-bar" style="max-width:360px"><i class="done"></i><i class="done"></i><i class="done"></i><i class="now"></i><i></i><i></i></div>
+            <ol class="flow" style="margin:16px 0"><li class="done">Capture</li><li class="now">Entrance</li><li class="next">Guide</li></ol>
+            <ol class="tline" style="max-width:320px"><li class="done"><time>Nov 27</time><b>Done step</b><span>One-line result</span></li><li class="now"><time>Now</time><b>Current step</b><span>What is still open</span></li><li class="next"><time>Next</time><b>Next test</b><span>What it will measure</span></li></ol>
+          </div></div>
+        <div class="ds-block"><h3>Conclusion cards</h3><p><code>.rqfoot</code>: what we can conclude (surface) and the next test (blue).</p>
+          <div class="rqfoot"><div><h4>What we can conclude</h4><p>One sentence of evidence, one of its limit.</p></div><div class="next"><h4>Next test</h4><p>What we will run and how it is scored.</p></div></div></div>
+        <div class="ds-block"><h3>Verdicts</h3><p><code>.verdict</code> for qualitative outcomes, colored on the left edge.</p>
+          <div class="verdicts"><div class="verdict bad"><b>Model A</b><span>Selected the wrong hall</span></div><div class="verdict warn"><b>Model B</b><span>Kept both candidates</span></div><div class="verdict ok"><b>Model C</b><span>Correct and attributable</span></div></div></div>
+      </section>
+
+      <section class="ds-sec" id="data">
+        <span class="kicker">07</span><h2>Data</h2>
+        <p class="lead">All helpers live in <code>viz.js</code> and return HTML. Each highlights the best value in green and labels the metric direction.</p>
+        <div class="ds-block"><h3>Comparison table · <code>compare()</code></h3><p>Inline bars per numeric column, best cell tinted and tagged, missing values as a dashed chip.</p><div id="demo-compare"></div></div>
+        <div class="ds-block"><h3>Change · <code>delta()</code></h3><p>Old → new with a green (improved), red (worse) or gray (no change) badge.</p><div class="ds-demo ds-row" id="demo-delta"></div></div>
+        <div class="ds-block"><h3>Bars · <code>bars()</code></h3><p>One metric across methods. Neutral gray, best in green.</p><div id="demo-bars"></div></div>
+        <div class="ds-block"><h3>Before / after · <code>stats()</code></h3><p>Headline numbers with the relative change.</p><div id="demo-stats"></div></div>
+        <div class="ds-block"><h3>Time window · <code>timeline()</code></h3><p>A ground-truth span (green) against a system event (blue).</p><div id="demo-timeline"></div></div>
+        <div class="ds-block"><h3>Ranked rows · <code>.benchrow</code></h3><p>Live benchmarks: best green, worst red, unmeasured gray.</p>
+          <div class="ds-demo"><div class="benchrow best"><span>60° / 75 mm</span><span><i style="width:18%"></i></span><strong>4.1 cm<em>Closest</em></strong></div><div class="benchrow"><span>30° / 130 mm</span><span><i style="width:35%"></i></span><strong>8.1 cm</strong></div><div class="benchrow worst"><span>30° / 110 mm</span><span><i style="width:100%"></i></span><strong>23.3 cm</strong></div><div class="benchrow na"><span>60° / 90 mm</span><span><i style="width:1.5%"></i></span><strong>Not measured</strong></div></div></div>
+      </section>
+
+      <section class="ds-sec" id="viewer">
+        <span class="kicker">08</span><h2>3D viewer</h2>
+        <p class="lead">Point clouds sit on a dark stage (<code>.vk-stage</code>) with a title chip, a tool column, a legend and a one-time gesture hint. Built by <code>stage()</code> in <code>viewer-kit.js</code>; styles in <code>viewer.css</code>.</p>
+        <div class="vk-stage ds-stage" aria-label="Viewer chrome example">
+          <div class="fake">point cloud renders here</div>
+          <h3 class="vk-title">Merged · shared motion</h3>
+          <div class="vk-tools"><button class="vk-tool" type="button" data-tip="Reset view" aria-label="Reset view"><svg viewBox="0 0 20 20"><path d="M4.5 10a5.5 5.5 0 1 0 1.8-4.1"/><path d="M4.5 3.5v3h3"/></svg></button><button class="vk-tool" type="button" data-tip="Zoom in" aria-label="Zoom in"><svg viewBox="0 0 20 20"><path d="M10 4.5v11M4.5 10h11"/></svg></button><button class="vk-tool" type="button" aria-pressed="true" data-tip="Pan mode" aria-label="Pan mode"><svg viewBox="0 0 20 20"><path d="M10 2.5v15M2.5 10h15"/></svg></button></div>
+          <div class="vk-hint"><div><b>⇱</b><span>Drag<br><em>rotate</em></span></div><div><b>⇆</b><span>Right-drag<br><em>pan</em></span></div><div><b>⇕</b><span>Scroll<br><em>zoom</em></span></div></div>
+          <p class="vk-legend"><span style="--c:var(--zoe)"><i></i>Zoe · 132,400 pts</span><span style="--c:var(--lisa)"><i></i>Lisa · 169,054 pts</span><span class="grid"><i></i>1 m grid</span></p>
+        </div>
+      </section>
+
+      <section class="ds-sec" id="rules">
+        <span class="kicker">09</span><h2>Do / don’t</h2>
+        <div class="ds-rule">
+          <div class="do"><h4>Do</h4><ul>
+            <li>Mark one best value per metric, and say which direction is better.</li>
+            <li>Use Zoe orange and Lisa pink for anything per phone.</li>
+            <li>Write units next to every number (s, m, cm, %).</li>
+            <li>Keep illustrations varied: charts, photos, scans. Not only streets and buildings.</li>
+            <li>Reference tokens (<code>var(--green)</code>), never raw hex.</li>
+          </ul></div>
+          <div class="dont"><h4>Don’t</h4><ul>
+            <li>Color a bar green because it looks nice. Green means best.</li>
+            <li>Add a second brand color or a gradient outside the 3D stage.</li>
+            <li>Hide missing measurements or show them as 0.</li>
+            <li>Let a sidebar or table scroll sideways on desktop.</li>
+            <li>Put raw Chinese status strings from data files on the page; map them to English labels.</li>
+          </ul></div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <footer><strong>Spatial Duo design system</strong><div><a href="./">Back to the Portal</a><a href="https://github.com/zoeyyyyyyyyyyy/spatial-duo-portal/blob/main/DESIGN.md">DESIGN.md ↗</a></div></footer>
+</main>
+<script type="module">
+  import { compare, delta, bars, stats, timeline, chip } from './viz.js?v=20261205c';
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue('--' + n).trim();
+  document.querySelectorAll('[data-swatches]').forEach(g => {
+    g.innerHTML = g.dataset.swatches.split('|').map(x => {
+      const [name, use] = x.split(':');
+      return `<div class="ds-swatch"><i style="background:var(--${name})"></i><div><b>${name}</b><span>${use}</span><code>${css(name)}</code></div></div>`;
+    }).join('');
+  });
+  document.getElementById('space-scale').innerHTML = [1,2,3,4,5,6,7,8].map(i => `<div><i class="ds-box" style="width:var(--space-${i});height:var(--space-${i})"></i>--space-${i}<br>${css('space-' + i)}</div>`).join('');
+  document.getElementById('radius-scale').innerHTML = ['xs','sm','md','lg','xl','pill'].map(r => `<div><i class="ds-box" style="width:72px;height:48px;border-radius:var(--r-${r})"></i>--r-${r}<br>${css('r-' + r)}</div>`).join('');
+  document.getElementById('chips').innerHTML = chip('6 of 7 walks recognized', 'ok') + chip('Side depth sooner, error doubled', 'warn') + chip('No model attributable', 'bad') + chip('Neutral note');
+  document.getElementById('demo-compare').innerHTML = compare(
+    [{ label: 'Mount setting' }, { label: 'Added cells', better: 'high' }, { label: 'Visual mismatch', better: 'low' }],
+    [['30° / 75 mm', { v: 73.1, text: '+73.1%' }, { v: 15.1, text: '15.1 cm' }], ['30° / 130 mm', { v: 78.9, text: '+78.9%' }, { v: 8.1, text: '8.1 cm' }], ['30° / 170 mm', { v: 152.5, text: '+152.5%' }, null]],
+    { naText: 'Unverified', caption: 'Caption sits under the table in 13 px muted.' });
+  document.getElementById('demo-delta').innerHTML = delta(26.4, 8.09, { unit: 's', digits: 2 }) + delta(24.2, 50.3, { unit: 'm' }) + delta(17.92, 17.92, { unit: 's', digits: 2 });
+  document.getElementById('demo-bars').innerHTML = bars([['Corridor-only search', 17.15], ['Walkable-area search', 4.11], ['3 m correction limit', 3.97]], { unit: 'm', caption: 'Lower is better.' });
+  document.getElementById('demo-stats').innerHTML = stats([{ label: 'Visual mismatch', a: 19.0, b: 4.25, unit: 'cm' }, { label: 'Stored bytes per batch', a: 554721, b: 446116, unit: 'bytes', digits: 0 }]);
+  document.getElementById('demo-timeline').innerHTML = timeline({ from: 447, to: 452, spans: [{ a: 448.25, b: 449.75, label: 'Ground truth', tone: 'ref' }], points: [{ t: 450.91, label: 'System event', tone: 'blue' }] });
+</script>
+</body>
+</html>

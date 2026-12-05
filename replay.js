@@ -1,6 +1,8 @@
 // Location replay: the estimated position over time on the floor plan,
 // earlier vs revised estimate, with the offline reference where one exists.
-const COLORS = { old: '#8a8f99', new: '#0066dd', ref: '#14945a' };
+const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+// Colors come from tokens.css so the replay matches the rest of the site.
+const COLORS = { old: css('--gray-est') || '#8a8f99', new: css('--blue') || '#0066dd', ref: css('--green') || '#14945a' };
 const LABELS = { old: 'Earlier estimate', new: 'Revised estimate', ref: 'Offline reference' };
 const fmt = t => t.toFixed(1) + ' s';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));

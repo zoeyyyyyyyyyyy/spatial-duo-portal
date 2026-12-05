@@ -177,7 +177,7 @@
         <text x="50" y="44" font-size="11" fill="#6b6b70">walking</text>
         ${['zoe', 'lisa'].map((who, i) => `
         <g class="phone" data-who="${who}">
-          <path class="cone" d="M0 0 L-46 -96 A104 104 0 0 1 46 -96 Z" fill="${i ? '#e0438f' : '#f2762e'}" fill-opacity=".12" stroke="${i ? '#e0438f' : '#f2762e'}" stroke-opacity=".5" stroke-dasharray="3 4"/>
+          <path class="cone" d="M0 0 L-46 -96 A104 104 0 0 1 46 -96 Z" style="fill:var(${i ? '--lisa' : '--zoe'});stroke:var(${i ? '--lisa' : '--zoe'})" fill-opacity=".12" stroke-opacity=".5" stroke-dasharray="3 4"/>
           <rect x="-8" y="-4" width="16" height="26" rx="4" fill="#0b0b0c"/>
           <text y="40" font-size="11" text-anchor="middle" fill="#6b6b70">${i ? 'Lisa' : 'Zoe'}</text>
         </g>`).join('')}
@@ -233,7 +233,4 @@
   }));
   document.querySelectorAll('[role=tab]').forEach(t => t.addEventListener('click', () => mark(t.getAttribute('aria-controls').slice(2))));
   mark(new URLSearchParams(location.search).get('rq') || '1');
-  // on narrow screens the timeline scrolls sideways: start at the current step
-  const line = document.querySelector('.tline'), now = line?.querySelector('li.now');
-  if (line && now && line.scrollWidth > line.clientWidth) line.scrollLeft = now.offsetLeft - line.offsetLeft - 220;
 })();

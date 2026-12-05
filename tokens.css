@@ -1,0 +1,88 @@
+/* ==========================================================================
+   Spatial Duo design tokens
+   Single source for colors, type, space, radius, shadow and motion.
+   Loaded before site.css (portal) and viewer.css (3D viewers).
+   Documentation: DESIGN.md · live reference: design-system.html
+   ========================================================================== */
+:root {
+  /* ---- Neutrals ---------------------------------------------------------- */
+  --ink: #0b0b0c;          /* text, primary buttons, slider fill */
+  --muted: #6b6b70;        /* secondary text, captions */
+  --faint: #9a9aa0;        /* tertiary text, axis labels, placeholders */
+  --idle: #c9cbd1;         /* inactive status dots */
+  --bar: #b6bac3;          /* neutral data bars (not the highlighted value) */
+  --track: #dcdde1;        /* slider and bar tracks */
+  --line: #e7e7ea;         /* borders, dividers */
+  --surface: #f5f6f8;      /* panels, segmented controls, table heads */
+  --surface-2: #fafafa;    /* map and image backdrops */
+  --paper: #fff;           /* page and card background */
+
+  /* ---- Brand ------------------------------------------------------------- */
+  --blue: #0066dd;         /* our method, links, active state, "revised" */
+  --blue-soft: #e8f0fc;
+
+  /* ---- Semantic (data meaning, never decoration) ------------------------- */
+  --green: #14945a;        /* best value, improved, done, verified */
+  --green-soft: #e6f5ed;
+  --amber: #d98a04;        /* in progress, partial, unverified */
+  --amber-soft: #fdf3e0;
+  --amber-ink: #a86800;    /* amber text on amber-soft */
+  --amber-muted: #d9a441;  /* cost bars */
+  --red: #d64545;          /* worse, failed, wrong */
+  --red-soft: #fcebeb;
+  --gray-est: #8a8f99;     /* "earlier estimate" lines */
+
+  /* ---- Devices (the two phones; same everywhere) ------------------------- */
+  --zoe: #f2762e;
+  --lisa: #e0438f;
+  --orange: #bd6528;       /* legacy accent from the deck, figures only */
+
+  /* ---- 3D stage (dark) --------------------------------------------------- */
+  --stage-1: #2b2f37;      /* gradient center */
+  --stage-2: #181a1f;
+  --stage-3: #0c0d10;      /* gradient edge */
+  --stage-text: #f4f4f5;
+  --stage-muted: #b9bbc2;
+  --stage-icon: #d7d8dc;
+  --stage-grid: #6b7280;
+
+  /* ---- Type -------------------------------------------------------------- */
+  --font: "DM Sans", system-ui, -apple-system, sans-serif;
+  --fs-display: clamp(56px, 7.4vw, 112px);   /* hero h1 */
+  --fs-h2: clamp(36px, 5vw, 72px);           /* section titles */
+  --fs-h3: clamp(22px, 2.2vw, 30px);
+  --fs-stat: clamp(32px, 3.6vw, 52px);       /* big numbers */
+  --fs-body: 17px;
+  --fs-ui: 15px;                              /* controls, table cells */
+  --fs-small: 14px;
+  --fs-caption: 13px;
+  --fs-label: 12px;                           /* uppercase labels */
+  --tracking-tight: -.045em;                  /* large headings */
+
+  /* ---- Space & layout ---------------------------------------------------- */
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;
+  --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 64px;
+  --pad: clamp(20px, 5vw, 72px);              /* page gutter */
+  --section: clamp(64px, 9vw, 128px);         /* section padding */
+  --max: 1280px;
+
+  /* ---- Radius ------------------------------------------------------------ */
+  --r-xs: 10px;   /* small buttons inside dark toolbars */
+  --r-sm: 12px;   /* images, inputs */
+  --r-md: 14px;   /* inner panels, tables */
+  --r-lg: 16px;   /* cards */
+  --r-xl: 18px;   /* section cards, viewers */
+  --radius: var(--r-xl);
+  --r-pill: 999px;
+
+  /* ---- Shadow ------------------------------------------------------------ */
+  --shadow-pill: 0 1px 2px rgba(0,0,0,.06), 0 0 0 1px var(--line);  /* selected pill */
+  --shadow-pop: 0 12px 32px rgba(11,11,12,.12);                      /* popovers */
+  --shadow-thumb: 0 1px 4px rgba(0,0,0,.18);                         /* slider thumb */
+
+  /* ---- Motion ------------------------------------------------------------ */
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --t-fast: .2s;
+  --t-med: .45s;
+  --t-slow: .8s;
+}
