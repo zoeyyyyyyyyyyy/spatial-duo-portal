@@ -259,6 +259,9 @@ footer a:hover { color: var(--blue); }
 @media (max-width: 520px) {
   .brand { display: none; }
   .nav { justify-content: center; }
+  /* Six links do not fit a phone: scroll them inside the pill instead of widening the page. */
+  .nav nav { min-width: 0; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .nav nav::-webkit-scrollbar { display: none; }
   .nav nav a { padding: 6px 12px; white-space: nowrap; }
   th, td { padding: 10px; font-size: 13px; }
 }

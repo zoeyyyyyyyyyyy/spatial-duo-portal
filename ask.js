@@ -42,27 +42,25 @@
     bubble.style.left = Math.max(8, Math.min(innerWidth-bubble.offsetWidth-8,rect.left+(rect.width-bubble.offsetWidth)/2))+'px';
     bubble.style.top = Math.max(8, Math.min(innerHeight-82,rect.top>50?rect.top-44:rect.bottom+5))+'px';
   }
+  // Opening and closing (liquid motion, hover, pin, fold) live in ask-liquid.js.
   function openPanel(open) {
-    el('panel').hidden = !open;
-    el('toggle').textContent = open ? 'Close' : 'Ask AI';
-    el('toggle').setAttribute('aria-expanded',String(open));
+    if (window.AskLiquid) open ? AskLiquid.show() : AskLiquid.hide();
+    else { el('panel').hidden = !open; el('toggle').setAttribute('aria-expanded',String(open)); }
     el('bubble').hidden = true;
-    
   }
-  el('toggle').onclick = () => {stopPicking();openPanel(el('panel').hidden);};
+  const label = text => { (el('toggle').querySelector('.ask-word') || el('toggle')).textContent = text; };
   el('bubble').onpointerdown = e => e.preventDefault();
   el('bubble').onclick = () => openPanel(true);
   addEventListener('scroll',()=>{el('bubble').hidden=true;},{passive:true});
-  let picking=false, points=[], closeTimer;
+  let picking=false, points=[];
   const bar=el('bar'), box=el('box');
-  const hover=matchMedia('(hover:hover) and (pointer:fine)');
-  bar.onpointerenter=()=>{clearTimeout(closeTimer);if(hover.matches&&!picking)openPanel(true);};
-  bar.onpointerleave=()=>{if(hover.matches&&!picking)closeTimer=setTimeout(()=>openPanel(false),550);};
-  function stopPicking(){picking=false;points=[];box.hidden=true;document.body.classList.remove('pick-figure');}
+  function stopPicking(){if(picking)label('Ask AI');picking=false;points=[];box.hidden=true;document.body.classList.remove('pick-figure');}
+  // Pressing the bar while circling cancels the selection; ask-liquid.js then opens the panel.
+  document.addEventListener('ask:trigger',stopPicking);
   el('region').onclick=()=>{
-    clearTimeout(closeTimer);openPanel(false);picking=true;box.hidden=false;
+    openPanel(false);picking=true;box.hidden=false;
     box.width=innerWidth;box.height=innerHeight;document.body.classList.add('pick-figure');
-    el('toggle').textContent='Cancel selection';
+    label('Cancel selection');
   };
   addEventListener('keydown',e=>{if(e.key==='Escape'){stopPicking();openPanel(false);el('spot').hidden=true;}});
   box.onpointerdown=e=>{box.setPointerCapture(e.pointerId);points=[[e.clientX,e.clientY]];};
