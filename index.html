@@ -12,10 +12,10 @@
   <script defer src="site.js?v=20261205j"></script>
   <script type="module" src="benchmark.js?v=20261205j"></script>
   <script defer src="device-labels.js?v=20261205j"></script>
-<link rel="stylesheet" href="ask.css?v=liquid1">
+<link rel="stylesheet" href="ask.css?v=liquid2">
 <script defer src="vendor/html2canvas.min.js?v=2"></script>
 <script defer src="ask-liquid.js?v=liquid1"></script>
-<script defer src="ask.js?v=liquid1"></script>
+<script defer src="ask.js?v=liquid2"></script>
 <meta name="portal-ask-endpoint" content="https://spatial-duo-ask.zoeartcenter.workers.dev/ask">
 </head>
 <body>
@@ -424,12 +424,13 @@
 <button id="ask-bubble" hidden>Ask AI ↗</button><canvas id="ask-box" hidden></canvas><div id="ask-spot" hidden aria-hidden="true"></div>
 <aside id="ask-bar" aria-label="Ask AI">
 <div id="ask-dock"><div id="ask-squash"><svg class="ask-dock-surface" aria-hidden="true"><path/></svg><button id="ask-toggle" type="button" aria-expanded="false" aria-controls="ask-panel" aria-haspopup="dialog"><span class="ask-mark" aria-hidden="true"></span><span class="ask-word">Ask AI</span></button></div></div>
-<section id="ask-panel" hidden role="dialog" aria-label="Research assistant"><div class="ask-content">
-<div id="ask-light" aria-hidden="true"></div><header><span id="ask-location">Spatial Duo</span><button type="button" id="ask-region">Circle an area</button><button type="button" id="ask-close" aria-label="Close Ask AI">×</button></header>
-<details id="ask-source" hidden><summary>Selected evidence</summary><textarea id="ask-context" rows="2" aria-label="Selected evidence"></textarea><img id="ask-preview" hidden alt="Selected figure area"></details>
-<div id="ask-thread" role="log" aria-label="Conversation"><div id="ask-welcome"><h2>How can I help?</h2><div id="ask-prompts"><button>Why two phones?</button><button>What did Phone B reveal?</button><button>Why skip door matching?</button></div></div></div>
+<section id="ask-panel" hidden role="dialog" aria-label="Ask AI about this research"><div class="ask-content">
+<div id="ask-light" aria-hidden="true"></div>
+<header class="ask-head"><div class="ask-title"><b>Ask AI</b><span id="ask-location">Spatial Duo research</span></div><button type="button" class="ask-ghost" id="ask-new" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9"/></svg>New chat</button><button type="button" class="ask-icon" id="ask-close" aria-label="Close Ask AI" title="Close (Esc)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg></button></header>
+<div id="ask-thread" role="log" aria-label="Conversation"><div id="ask-welcome"><h2>Ask about this research</h2><p>Answers draw on the portal's experiments. Select text, or circle a figure with the lasso, to ask about it.</p><div id="ask-prompts"><button type="button">Why two phones?</button><button type="button">What did Phone B reveal?</button><button type="button">Why skip door matching?</button></div></div></div>
 <p id="ask-status" role="status"></p>
-<form id="ask-form"><input id="ask-question" aria-label="Your question" placeholder="Ask about this research…" maxlength="1800" autocomplete="off"><button id="ask-run" type="submit">Ask ↗</button></form></div></section></aside>
+<form id="ask-form"><div id="ask-source" hidden><img id="ask-preview" hidden alt=""><span class="ask-quote"><span id="ask-excerpt"></span><small id="ask-from"></small></span><button type="button" class="ask-icon" id="ask-unattach" aria-label="Remove selected evidence" title="Remove"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 5l6 6M11 5l-6 6"/></svg></button></div><div class="ask-row"><button type="button" class="ask-icon" id="ask-region" aria-label="Circle an area on the page" title="Circle an area on the page"><svg viewBox="0 0 16 16" aria-hidden="true"><ellipse cx="8" cy="7" rx="5.5" ry="4.25" stroke-dasharray="2.4 2"/><path d="M5.3 10.5c-.7 1.2-.5 2.4.5 3.1"/></svg></button><textarea id="ask-question" rows="1" enterkeyhint="send" aria-label="Your question" placeholder="Ask about this research…" maxlength="1800"></textarea><button id="ask-run" type="submit" aria-label="Send" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 12.5v-9M4 7.5l4-4 4 4"/></svg></button></div></form>
+</div></section></aside>
 <script type="module" src="portal.js?v=20261205j"></script>
 <script type="module" src="depth-benchmark.js?v=20261205j"></script>
 <script type="module" src="algorithm.js?v=20261205j"></script>
