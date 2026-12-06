@@ -80,14 +80,13 @@
     const live = !reduced.matches && !folded;
     const x = dock.touchX ?? dock.pointerX;
     const at = x !== null ? x - dock.left : dock.focused ? dock.w / 2 : null;
-    bumpTo.lift = live && at !== null ? (dock.touchX !== null ? 6 : 8) : 0;
+    bumpTo.lift = 0; // the bar stays a plain pill: no hill rises out of its top edge on hover
     if (at !== null) bumpTo.x = clamp(at, 0, dock.w);
-    // Cosine falloff around the pointer; touch gets the bulge only.
+    // Cosine falloff around the pointer (mouse and keyboard focus only): a gentle magnification in place.
     const near = live && (fine.matches || dock.focused) && dock.touchX === null ? at : null;
     [mark, word].forEach((item, i) => {
       const d = near === null ? Infinity : Math.abs(dock.centers[i] - near) / 53;
       const k = d >= 2.6 ? 0 : (1 + Math.cos(Math.PI * d / 2.6)) / 2;
-      item.style.setProperty('--dock-lift', `${(-5 * k).toFixed(3)}px`);
       item.style.setProperty('--dock-scale', (1 + (i ? .09 : .12) * k).toFixed(4));
     });
   }
