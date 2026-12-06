@@ -7,11 +7,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap">
-  <link rel="stylesheet" href="tokens.css?v=20261205h">
-  <link rel="stylesheet" href="site.css?v=20261205h">
-  <script defer src="site.js?v=20261205h"></script>
-  <script type="module" src="benchmark.js?v=20261205h"></script>
-  <script defer src="device-labels.js?v=20261205h"></script>
+  <link rel="stylesheet" href="tokens.css?v=20261205j">
+  <link rel="stylesheet" href="site.css?v=20261205j">
+  <script defer src="site.js?v=20261205j"></script>
+  <script type="module" src="benchmark.js?v=20261205j"></script>
+  <script defer src="device-labels.js?v=20261205j"></script>
 <link rel="stylesheet" href="ask.css?v=listen8">
 <script defer src="vendor/html2canvas.min.js?v=2"></script>
 <script defer src="ask.js?v=listen8"></script>
@@ -268,19 +268,42 @@
   <p>Phone B rode the same rig as Phone A, turned 30–60° away, with its own ARKit session. None of its data was used to build the matcher. Its reference is its path time-aligned to Phone A's and fitted to Phone A's reference path (0.16–0.18 m residual).</p>
   <div class="bigstats">
     <div class="warn"><strong>38 / 96</strong><span>Phone B trials that lock on with straight walls only. Phone A: 96 / 96.</span></div>
-    <div class="warn"><strong>73 / 96</strong><span>Phone B trials that lock on with straight walls plus free space. Phone A: 38 / 96.</span></div>
-    <div class="bad"><strong>2 / 192</strong><span>Trials that lock on using every raw ARKit wall face, across both phones and walks.</span></div>
+    <div class="warn"><strong>81 / 96</strong><span>Both phones' straight walls merged into one frame. The phones are aligned by their paths alone, without the plan.</span></div>
+    <div class="bad"><strong>19–77 m</strong><span>Whole-floor error with both phones merged. Still unusable without the entrance.</span></div>
   </div>
   <div class="verdicts">
     <div class="verdict bad"><b>Tuned to one phone</b><span>Straight walls fall from 96 / 96 to 38 / 96. On the 30° / 130 mm walk, Phone B settles 1.5 m from the reference from every start.</span></div>
-    <div class="verdict warn"><b>Free space flips</b><span>It helps Phone B and hurts Phone A. Which walls a phone happened to face decides which evidence works.</span></div>
-    <div class="verdict ok"><b>Tested: use both phones</b><span>The rig sees two directions at once. Align the two phones by their paths (no plan needed), merge their walls into one frame, and match once.</span></div>
+    <div class="verdict warn"><b>Free space flips</b><span>It helps Phone B (73 / 96) and hurts Phone A (38 / 96). Which walls a phone happened to face decides which evidence works.</span></div>
+    <div class="verdict warn"><b>Merging rescues the weak walk, not the strong one</b><span>Both phones together lift the failing 30° / 130 mm walk from 0 to 40 of 48, but lock less often than Phone A alone. Extra walls can also fit a wrong place on a repetitive plan.</span></div>
   </div>
-  <section id="paired-wall-results"><h3>Do two wall scans locate the rig more reliably?</h3>
-<figure><img src="ll2-assets/algorithm/paired-walls.png" loading="lazy" alt="Measured wall samples from both phones in the local frame of Phone A, for each LL2 walk"><figcaption>Each dot is a sampled wall position. The two local trajectories determine the alignment before the floor plan is introduced. Each panel fits its walk.</figcaption></figure>
-<table><thead><tr><th>Mount</th><th>Phone A</th><th>Phone B</th><th>Pooled walls</th><th>Pooled whole-floor error</th></tr></thead><tbody><tr><th>60° / 75 mm</th><td>48 / 48</td><td>38 / 48</td><td>41 / 48</td><td>76.9 m</td></tr><tr><th>30° / 130 mm</th><td>48 / 48</td><td>0 / 48</td><td>40 / 48</td><td>19.1 m</td></tr></tbody></table>
-<p>Local lock means median distance to the offline reference below 1 m. Each walk contributes 16 perturbed starts at each of three offset ranges (up to 2, 4 and 6 m). The whole-floor search receives no starting pose. These full-walk replays cannot measure time to first guidance.</p><p><b>60/75</b> · 109 of 175 Phone B samples landed more than 35 cm from the nearest Phone A wall sample. Median disagreement after aligning the walking paths was 0.18 m. This measures separation between samples, not verified new wall length.</p><p><b>30/130</b> · 50 of 95 Phone B samples landed more than 35 cm from the nearest Phone A wall sample. Median disagreement after aligning the walking paths was 0.16 m. This measures separation between samples, not verified new wall length.</p><p>Phone A alone retained the strongest local lock count. Additional walls can support a different placement on a repetitive plan. The whole-walk trajectory fit also absorbs the rig’s offset and cannot serve as an independent mount calibration.</p></section>
-<div id="heldout-results"><p class="viz-cap">Loading results…</p></div>
+  <figure class="fig1"><img src="ll2-assets/algorithm/paired-walls.png" loading="lazy" alt="Straight-wall samples from both phones in Phone A's local frame, for each LL2 walk"><figcaption><b>What each phone adds.</b> Straight-wall samples from Phone A (blue) and Phone B (orange) after aligning the two walking paths, before the plan is used. 109 of 175 Phone B samples on 60° / 75 mm, and 50 of 95 on 30° / 130 mm, lie more than 35 cm from any Phone A sample.</figcaption></figure>
+  <div id="paired-results"><p class="viz-cap">Loading results…</p></div>
+  <details><summary>Every evidence variant on Phone B</summary><div id="heldout-results"><p class="viz-cap">Loading results…</p></div></details>
+</div>
+
+<div class="alg-block" id="side-wall-gate">
+  <span class="kicker">Tested · no effect</span>
+  <h3>Can Phone B break a tie between two placements?</h3>
+  <p>When the old matcher's top two placements scored within 0.25 of each other, we checked both against the longest high wall Phone B had seen so far. The two phones were aligned using only poses captured up to that moment.</p>
+  <div class="bigstats">
+    <div class="warn"><strong>4</strong><span>Moments where the check could run: three on 60° / 75 mm, one on 30° / 130 mm.</span></div>
+    <div class="bad"><strong>0</strong><span>Placements ruled out, right or wrong. Every check kept both.</span></div>
+    <div class="bad"><strong>2 / 29 · 2 / 16</strong><span>Updates that put the walker in the hall, with or without the check.</span></div>
+  </div>
+  <div class="fig2">
+    <figure><img src="ll2-assets/algorithm/side-gate-60-75-map.jpg" loading="lazy" alt="Old matcher estimates in the offices east of the atrium, with the two compared placements ringed"><figcaption><b>Both placements were in the wrong place.</b> Red: the old matcher's estimates on the 60° / 75 mm walk. Rings: the two placements compared at 31.92 s, both in the offices east of the atrium. Blue: the hand-drawn route. The estimates average 11.7 m from it.</figcaption></figure>
+    <figure><img src="ll2-assets/algorithm/side-gate-60-75.jpg" loading="lazy" alt="Phone B view of the glass railing used for the check"><figcaption><b>The wall Phone B used.</b> Phone B at 30.09 s, facing the glass railing. Its longest high wall (1.5–2.6 m above the floor) ran 2.8 m. The two placements misfit it by 0.43 m and 0.69 m.</figcaption></figure>
+  </div>
+  <div class="verdicts">
+    <div class="verdict bad"><b>The right place was never a candidate</b><span>The check only reorders the old matcher's top two placements. On 60° / 75 mm, neither was in the atrium.</span></div>
+    <div class="verdict warn"><b>The pass bar was out of reach</b><span>Confirming needed a misfit of 0.25 m or less. Even at the reference pose, only about 40% of ARKit wall points fall within 0.3 m of a drawn wall. On 30° / 130 mm a 1.2 m wall fit both placements (0.00 and 0.22 m).</span></div>
+    <div class="verdict ok"><b>Next</b><span>Run the same check on the entrance-prior matcher's placements, with a pass bar set from the misfit at the reference pose.</span></div>
+  </div>
+  <details><summary>30° / 130 mm walk</summary><div class="fig2">
+    <figure><img src="ll2-assets/algorithm/side-gate-30-130-map.jpg" loading="lazy" alt="Old matcher estimates on the 30° / 130 mm walk with the two compared placements ringed"><figcaption>Red: the old matcher's estimates. Rings: the two placements compared at 30.49 s (misfit 0.00 and 0.22 m). No hand-drawn route exists for this walk.</figcaption></figure>
+    <figure><img src="ll2-assets/algorithm/side-gate-30-130.jpg" loading="lazy" alt="Phone B view used for the 30° / 130 mm check"><figcaption>Phone B at 29.92 s. Its longest high wall ran 1.2 m.</figcaption></figure>
+  </div></details>
+  <details><summary>Decision and scoring rules</summary><p><p>Use the first two archived Phone A proposals if their scores differ by at most 0.25. Fit the local trajectories from overlapping observations available by that instant. Test the longest contiguous line in the latest valid Phone B high-wall slice (1.5–2.6 m above floor). Accept one proposal only when median plan discrepancy is at most 0.25 m there and at least 0.65 m at the alternative. Abstentions keep Phone A’s ordering. Stable means inside the hall through the end for at least four seconds. Hall bounds and the hand-drawn route enter only after predictions are frozen. These previously studied walks test a new rule retrospectively.</p></p></details>
 </div>
 
 <div class="alg-block" id="door-check">
@@ -299,7 +322,7 @@
 </div>
 
 <div class="alg-block" id="method-benchmarks">
-  <span class="kicker">Scoreboard</span><section id="side-wall-gate"><h3>Can a side wall break a tie?</h3><p>Neither walk reached a stable hall selection. Four eligible comparisons produced zero exclusions, including zero mistaken exclusions. Both methods selected the hall on 2 of 29 updates (60/75) and 2 of 16 (30/130). Time gained is undefined.</p><h4>60/75 · 3 side-wall checks</h4><div class="fig2"><figure><img loading="lazy" src="ll2-assets/algorithm/side-gate-60-75.jpg" alt="Phone B frame used for the strongest contrast"><figcaption>Phone B at 30.09 s. Horizontal endpoints of the high-wall segment in its local frame (m): [[-1.85, 9.29], [-1.28, 12.0]].</figcaption></figure><figure><img loading="lazy" src="ll2-assets/algorithm/side-gate-60-75-map.jpg" alt="Coincident baseline and gated position estimates"><figcaption>Red dots are successive estimates for both methods. Rings mark the two proposals at 31.92 s. Their median wall discrepancies were 0.43 and 0.69 m. Mean distance to the untimed blue sketch: 11.7 m for both.</figcaption></figure></div><h4>30/130 · 1 side-wall checks</h4><div class="fig2"><figure><img loading="lazy" src="ll2-assets/algorithm/side-gate-30-130.jpg" alt="Phone B frame used for the strongest contrast"><figcaption>Phone B at 29.92 s. Horizontal endpoints of the high-wall segment in its local frame (m): [[-1.7, -3.39], [-0.49, -3.51]].</figcaption></figure><figure><img loading="lazy" src="ll2-assets/algorithm/side-gate-30-130-map.jpg" alt="Coincident baseline and gated position estimates"><figcaption>Red dots are successive estimates for both methods. Rings mark the two proposals at 30.49 s. Their median wall discrepancies were 0.00 and 0.22 m. No blue sketch was supplied for this walk.</figcaption></figure></div><details><summary>Decision and scoring rules</summary><p>Use the first two archived Phone A proposals if their scores differ by at most 0.25. Fit the local trajectories from overlapping observations available by that instant. Test the longest contiguous line in the latest valid Phone B high-wall slice (1.5–2.6 m above floor). Accept one proposal only when median plan discrepancy is at most 0.25 m there and at least 0.65 m at the alternative. Abstentions keep Phone A’s ordering. Stable means inside the hall through the end for at least four seconds. Hall bounds and the hand-drawn route enter only after predictions are frozen. These previously studied walks test a new rule retrospectively.</p></details></section>
+  <span class="kicker">Scoreboard</span>
   <h3>Which earlier method found the right hall?</h3>
   <div id="scoreboard"></div>
 </div>
@@ -406,9 +429,9 @@
 <div id="ask-thread" role="log" aria-label="Conversation"><div id="ask-welcome"><h2>How can I help?</h2><div id="ask-prompts"><button>Why two phones?</button><button>What did Phone B reveal?</button><button>Why skip door matching?</button></div></div></div>
 <p id="ask-status" role="status"></p>
 <form id="ask-form"><input id="ask-question" aria-label="Your question" placeholder="Ask about this research…" maxlength="1800" autocomplete="off"><button id="ask-run" type="submit">Ask ↗</button></form></section></aside>
-<script type="module" src="portal.js?v=20261205h"></script>
-<script type="module" src="depth-benchmark.js?v=20261205h"></script>
-<script type="module" src="algorithm.js?v=20261205h"></script>
+<script type="module" src="portal.js?v=20261205j"></script>
+<script type="module" src="depth-benchmark.js?v=20261205j"></script>
+<script type="module" src="algorithm.js?v=20261205j"></script>
 <script defer src="vendor/listen-beam.js?v=1"></script>
 </body>
 </html>

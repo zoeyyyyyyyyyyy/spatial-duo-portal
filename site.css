@@ -1,4 +1,4 @@
-@import url("tokens.css?v=20261205h");
+@import url("tokens.css?v=20261205j");
 /* Spatial Duo portal — matches the project deck: white, black, one blue, DM Sans. */
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 84px; }
@@ -302,8 +302,8 @@ footer a:hover { color: var(--blue); }
 .pulse-label { font-size: clamp(20px, 2vw, 26px); letter-spacing: -.02em; margin: 0 0 20px; }
 .pulse-note { font-size: 14px; color: var(--muted); max-width: 46ch; }
 .pulse-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: clamp(10px, 1.6vw, 22px); max-width: 520px; justify-self: center; width: 100%; }
-.pulse-grid i { aspect-ratio: 1; border-radius: 50%; background: var(--line); transition: background .25s, transform .25s var(--ease); }
-.pulse-grid i.lit { background: var(--blue); transform: scale(1.08); }
+.pulse-grid i { aspect-ratio: 1; border-radius: 50%; background: var(--line); transition: background .7s var(--ease); }
+.pulse-grid i.lit { background: var(--blue); }
 
 /* ---------- rig explorer ---------- */
 .rig { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 18px; }
@@ -668,3 +668,7 @@ i.dev.zoe { background: var(--zoe); } i.dev.lisa { background: var(--lisa); }
 
 .bigstats .ok strong { color: var(--green); }
 .fig2 > .verdicts { grid-template-columns: 1fr; align-content: start; margin: 0; }
+.fig1 { margin: 22px 0 8px; }
+.fig1 img { display: block; width: 100%; height: auto; border-radius: var(--r-sm); background: var(--surface-2); border: 1px solid var(--line); }
+.alg-block > details { margin-top: 8px; }
+.alg-block > details figure img { max-height: none; width: 100%; }

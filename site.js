@@ -135,25 +135,25 @@
   beats.forEach(b => storyIO.observe(b));
   show(0);
 
-  /* delivery pulse: ~100 DoorDash orders per second (3.17 B in 2025) */
+  /* delivery pulse: ~100 DoorDash orders per second (3.17 B in 2025).
+     The grid is one second of orders: it fills once, in a slow diagonal wave, then stays still.
+     The counter steps by 100 once a second rather than racing every frame. */
   const grid = $('#pulse-grid'), count = $('#pulse-count');
   if (grid && count) {
-    const cells = Array.from({ length: 100 }, () => grid.appendChild(document.createElement('i')));
+    const cells = Array.from({ length: 100 }, (_, i) => {
+      const c = grid.appendChild(document.createElement('i'));
+      if (!calm) c.style.transitionDelay = `${(i % 10 + Math.floor(i / 10)) * 55}ms`;
+      return c;
+    });
     const t0 = performance.now();
-    let visible = false, last = -1;
-    new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) requestAnimationFrame(tick); }).observe(grid.parentElement);
-    function tick(now) {
-      const ms = now - t0;
-      count.textContent = Math.floor(ms / 10).toLocaleString('en-US');
-      if (calm) cells.forEach(c => c.classList.add('lit'));
-      else {
-        const lit = Math.floor((ms % 1000) / 10);
-        if (lit < last) { cells.forEach(c => c.classList.remove('lit')); last = -1; }
-        for (let i = last + 1; i <= lit; i++) cells[i].classList.add('lit');
-        last = lit;
-      }
-      if (visible) calm ? setTimeout(() => requestAnimationFrame(tick), 1000) : requestAnimationFrame(tick);
-    }
+    const update = () => { count.textContent = (Math.floor((performance.now() - t0) / 1000) * 100).toLocaleString('en-US'); };
+    update();
+    setInterval(update, 1000);
+    new IntersectionObserver(([e], io) => {
+      if (!e.isIntersecting) return;
+      cells.forEach(c => c.classList.add('lit'));
+      io.disconnect();
+    }, { threshold: 0.35 }).observe(grid);
   }
 
   /* rig explorer: pick a relative camera angle and spacing, see what that walk measured */

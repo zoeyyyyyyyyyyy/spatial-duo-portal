@@ -1,0 +1,34 @@
+{
+  "60/75": {
+    "offsetSeconds": -0.1,
+    "medianTrajectoryResidualM": 0.184,
+    "wallSamples": [
+      64,
+      175,
+      227
+    ],
+    "newBSamplesBeyond35cm": 109,
+    "localLocks": [
+      16,
+      15,
+      10
+    ],
+    "globalErrorM": 76.87
+  },
+  "30/130": {
+    "offsetSeconds": 0.05,
+    "medianTrajectoryResidualM": 0.157,
+    "wallSamples": [
+      94,
+      95,
+      172
+    ],
+    "newBSamplesBeyond35cm": 50,
+    "localLocks": [
+      16,
+      15,
+      9
+    ],
+    "globalErrorM": 19.14
+  }
+}

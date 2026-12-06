@@ -57,9 +57,37 @@ async function render(sel, url, phone, note) {
   }
 }
 
+// Phone A alone vs Phone B alone vs both phones merged (straight walls only).
+async function paired() {
+  const get = async f => (await fetch(`ll2-assets/algorithm/${f}?v=20261205j`)).json();
+  try {
+    const [a, b, both] = await Promise.all([get('tracking.json'), get('heldout.json'), get('paired-walls.json')]);
+    const sum = r => Object.values(r.prior).reduce((n, c) => n + c.locked, 0);
+    const runs = Object.keys(both);
+    const total = (counts, n) => pct(counts.reduce((x, y) => x + y, 0), n);
+    const row = (name, count) => {
+      const c = runs.map(count);
+      return [name, ...c.map(k => pct(k, 48)), total(c, 48 * runs.length)];
+    };
+    const rows = [
+      row('Phone A alone', run => sum(a[run]['Straight walls only'])),
+      row('Phone B alone', run => sum(b[run]['Straight walls only'])),
+      row('Both phones merged', run => both[run].localLocks.reduce((x, y) => x + y, 0)),
+    ];
+    $('#paired-results').innerHTML = compare([
+      { label: 'Straight-wall evidence from' },
+      ...runs.map(run => ({ label: `${run.replace('/', '° / ')} mm walk`, better: 'high', bar: false })),
+      { label: 'Both walks', better: 'high', bar: false },
+    ], rows, { caption: 'Trials that lock on, out of 48 per walk (16 starts each at up to 2, 4 and 6 m off). Phone A was used to build the matcher; Phone B was not. Merging aligns the phones by their walking paths only (0.18 and 0.16 m residual).' });
+  } catch (e) {
+    $('#paired-results').innerHTML = `<p class="viz-cap">${chip('Unavailable', 'warn')} These results did not load.</p>`;
+  }
+}
+
 await Promise.all([
-  render('#tracking-results', 'll2-assets/algorithm/tracking.json?v=20261205h', 'Phone A',
+  paired(),
+  render('#tracking-results', 'll2-assets/algorithm/tracking.json?v=20261205j', 'Phone A',
     'Errors are measured against a fitted reference, not surveyed points, and both walks were used to develop the method.'),
-  render('#heldout-results', 'll2-assets/algorithm/heldout.json?v=20261205h', 'Phone B',
+  render('#heldout-results', 'll2-assets/algorithm/heldout.json?v=20261205j', 'Phone B',
     'Phone B\'s reference is its path time-aligned and fitted to Phone A\'s reference path, so it carries the same reference error.'),
 ]);
