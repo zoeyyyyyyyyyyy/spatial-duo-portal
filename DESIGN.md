@@ -41,6 +41,8 @@ The Portal follows the project deck: white, ink and one blue, set in DM Sans. Ev
 | `--blue` | #0066dd | Our method, links, active tab, revised estimate |
 | `--blue-soft` | #e8f0fc | Selected timeline row, "Next test" card |
 
+The site icon (`favicon.svg`, with `favicon.ico` and `apple-touch-icon.png` exported from it) is two phones angled apart, the dual-phone rig, in white on a `--blue` tile. The second phone is 72% white. Keep it as the tab icon only; it is not a logo for figures or slides.
+
 ### Semantic
 
 These are only for what the data says.
