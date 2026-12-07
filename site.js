@@ -235,7 +235,7 @@
   mark(new URLSearchParams(location.search).get('rq') || '1');
 })();
 
-// ---------- status rail: jump to a section; phone-free rig: open / closed loop ----------
+// ---------- status rail: jump to a section; hardware prototype: open / closed loop ----------
 (() => {
   const smooth = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
   document.querySelectorAll('.rail [data-go]').forEach(b => b.addEventListener('click', () => {

@@ -676,7 +676,7 @@ i.dev.zoe { background: var(--zoe); } i.dev.lisa { background: var(--lisa); }
 .alg-block > details { margin-top: 8px; }
 .alg-block > details figure img { max-height: none; width: 100%; }
 
-/* phone-free sensor rig: exploded drawing, parts list, illustrated steps, loop map */
+/* hardware prototype: exploded drawing, parts list, illustrated steps, loop map */
 .rig-hero { display: grid; gap: var(--space-5); margin-top: var(--space-6); }
 .rig-draw img { display: block; width: 100%; height: auto; }
 .parts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px 24px; counter-reset: part; }
@@ -724,3 +724,6 @@ i.dev.zoe { background: var(--zoe); } i.dev.lisa { background: var(--lisa); }
   .share-row { grid-template-columns: minmax(0, 1fr) auto; }
   .share-row > span { grid-column: 1 / -1; margin-bottom: -4px; }
 }
+.rig-compare { margin: calc(-1 * var(--space-5)) 0 var(--space-6); }
+.rig-compare td { font-size: 14.5px; }
+.table.viz.rig-compare tbody th, .table.viz.rig-compare td { vertical-align: top; }
