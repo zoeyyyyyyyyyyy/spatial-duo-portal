@@ -41,7 +41,7 @@ The Portal follows the project deck: white, ink and one blue, set in DM Sans. Ev
 | `--blue` | #0066dd | Our method, links, active tab, revised estimate |
 | `--blue-soft` | #e8f0fc | Selected timeline row, "Next test" card |
 
-The site icon (`favicon.svg`, with `favicon.ico` and `apple-touch-icon.png` exported from it) is a walked route: a blue path (`#3d8bff`) curving up to a white destination dot, on a near-black tile (`#0b0b0c`). It stands for the last 100 meters, the walk from the entrance to the door. Keep it as the tab icon only; it is not a logo for figures or slides.
+The site icon (`favicon.svg`, with `favicon.ico` and `apple-touch-icon.png` exported from it) is a walked route: a blue path (`#3d8bff`) curving up to a white destination dot, on a near-black tile (`#0b0b0c`). It stands for the last mile, the walk that ends at the right door. Keep it as the tab icon only; it is not a logo for figures or slides.
 
 ### Semantic
 
