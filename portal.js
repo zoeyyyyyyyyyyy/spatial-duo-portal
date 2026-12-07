@@ -1,4 +1,4 @@
-import {mountReplay} from './replay.js?v=20261205j';
+import {mountReplay} from './replay.js?v=perimeter1';
 import {compare,delta,bars,stats,timeline,chip} from './viz.js?v=20261205j';
 const $=s=>document.querySelector(s);
 const base='ll2-assets/';
@@ -147,7 +147,9 @@ async function change(){
  }
  if(!out&&!['60/75','30/130'].includes(k))return;
  const dataset=out?await get(k+'/version-comparison.json'):(await get('hall-replay.json')).runs[k];if(id!==revision)return;
- mountReplay(replay,{out,dataset,base});
+ const gps=k==='outdoor-20261129'?await get(k+'/perimeter-gps.json'):null;
+ if(id!==revision)return;
+ mountReplay(replay,{out,dataset,base,gps});
  }catch{if(id===revision)$('#metrics').textContent='Recording data could not load. Refresh to retry.'}
 }
 picker.onchange=change;window.addEventListener('message',e=>{if(e.origin===location.origin&&e.source===frame.contentWindow&&e.data?.topic==='spatial-cloud-height')frame.style.height=Math.max(320,Math.min(1300,e.data.height))+'px'});initialize();

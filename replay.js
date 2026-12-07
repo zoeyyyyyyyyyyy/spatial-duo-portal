@@ -2,8 +2,8 @@
 // earlier vs revised estimate, with the offline reference where one exists.
 const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 // Colors come from tokens.css so the replay matches the rest of the site.
-const COLORS = { old: css('--gray-est') || '#8a8f99', new: css('--blue') || '#0066dd', ref: css('--green') || '#14945a' };
-const LABELS = { old: 'Earlier estimate', new: 'Revised estimate', ref: 'Offline reference' };
+const COLORS = { gps: '#a85419', old: css('--gray-est') || '#8a8f99', new: css('--blue') || '#0066dd', ref: css('--green') || '#14945a' };
+const LABELS = { gps: 'Outdoor GPS', old: 'Earlier estimate', new: 'Revised estimate', ref: 'Offline reference' };
 const fmt = t => t.toFixed(1) + ' s';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -48,6 +48,7 @@ function fitBox(d) {
   const aspect = 1.6;
   if ((x1 - x0) / (y1 - y0) < aspect) { const w = (y1 - y0) * aspect, cx = (x0 + x1) / 2; x0 = cx - w / 2; x1 = cx + w / 2; }
   else { const h = (x1 - x0) / aspect, cy = (y0 + y1) / 2; y0 = cy - h / 2; y1 = cy + h / 2; }
+  if (d.tracks.gps) return [x0,y0,x1-x0,y1-y0];
   const w = Math.min(d.map.w, Math.max(420, x1 - x0)), h = Math.min(d.map.h, w / aspect);
   const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
   const x = Math.max(0, Math.min(d.map.w - w, cx - w / 2)), y = Math.max(0, Math.min(d.map.h - h, cy - h / 2));
@@ -58,8 +59,9 @@ const entryText = e => !e || e.state === 'none' ? 'Searching for an entrance'
   : e.state === 'confirmed' ? `Entered via door ${e.door}` : `Candidate door ${e.door || (e.candidates || []).join(' / ') || '—'}`;
 const hintText = h => !h ? 'No junction cue yet' : h.state === 'issue' ? `Junction cue issued at ${fmt(h.t)}` : `Cue withdrawn at ${fmt(h.t)}`;
 
-export function mountReplay(root, { out, dataset, base }) {
+export function mountReplay(root, { out, dataset, base, gps }) {
   const d = normalize(out, dataset, base);
+  if (gps?.length) d.tracks.gps = gps;
   const layers = Object.keys(d.tracks).filter(k => d.tracks[k].length || k !== 'ref');
   const on = Object.fromEntries(layers.map(k => [k, true]));
   const [vx, vy, vw, vh] = fitBox(d);
@@ -141,6 +143,7 @@ export function mountReplay(root, { out, dataset, base }) {
         }
       }
       html += poly(k, done, dash(k));
+      if (k === 'gps' && t > tr.at(-1).t) continue;
       html += `<g transform="translate(${cur.x.toFixed(1)} ${cur.y.toFixed(1)})"><circle class="halo" r="${r * 1.6}" fill="${COLORS[k]}" opacity=".22"/><circle r="${r * .75}" fill="${COLORS[k]}" stroke="#fff" stroke-width="${sw * .55}"/></g>`;
     }
     live.innerHTML = html;
