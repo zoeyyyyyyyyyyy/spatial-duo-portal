@@ -238,7 +238,7 @@
     const thinking = setTimeout(() => { panel.dataset.phase = 'thinking'; }, Math.min(850, words.length * 70));
     let timedOut = false;
     const limit = setTimeout(() => { timedOut = true; controller.abort(); }, 60000);
-    const relevant = selectedNode || (/phone b|wall|墙/i.test(question) ? (/tie|side wall|侧墙/i.test(question) ? document.getElementById('side-wall-gate') : document.getElementById('held-out')) : document.getElementById('progress')) || main;
+    const relevant = selectedNode || (/\brig\b|hardware|tmf|esp32|raspberry|\bpi\b|gyro|tof|硬件|传感器|树莓派|陀螺/i.test(question) ? document.getElementById('sensor-rig') : null) || (/phone b|wall|墙/i.test(question) ? (/tie|side wall|侧墙/i.test(question) ? document.getElementById('side-wall-gate') : document.getElementById('held-out')) : document.getElementById('progress')) || main;
     const focusRect = selectedRect;
     try {
       const payload = { prompt: ['Answer in the question language. Give one short finding followed by at most three separate bullet lines: evidence, meaning, limitation. Use at most 100 words unless details are explicitly requested.', relevant.innerText?.slice(0, 1400), section || 'Research portal', evidence(), 'Previous exchange:', history.slice(-2).join('\n').slice(-2000), 'Question:', question].join('\n').slice(0, 13950) };

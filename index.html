@@ -3,20 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <link rel="icon" href="favicon.ico" sizes="32x32"><link rel="icon" href="favicon.svg?v=1" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="icon" href="favicon.ico?v=2" sizes="32x32"><link rel="icon" href="favicon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
   <title>The Last 100 Meters — Spatial Duo research portal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap">
   <link rel="stylesheet" href="tokens.css?v=20261205j">
-  <link rel="stylesheet" href="site.css?v=20261205k">
-  <script defer src="site.js?v=20261205j"></script>
+  <link rel="stylesheet" href="site.css?v=20261206a">
+  <script defer src="site.js?v=20261206a"></script>
   <script type="module" src="benchmark.js?v=20261205j"></script>
   <script defer src="device-labels.js?v=20261205j"></script>
 <link rel="stylesheet" href="ask.css?v=liquid2">
 <script defer src="vendor/html2canvas.min.js?v=2"></script>
 <script defer src="ask-liquid.js?v=liquid2"></script>
-<script defer src="ask.js?v=liquid2"></script>
+<script defer src="ask.js?v=liquid3"></script>
 <meta name="portal-ask-endpoint" content="https://spatial-duo-ask.zoeartcenter.workers.dev/ask">
 </head>
 <body>
@@ -27,6 +27,7 @@
   <nav aria-label="On this page">
     <a href="#why">Why</a>
     <a href="#progress">Progress</a>
+    <a href="#sensor-rig">Hardware</a>
     <a href="#algorithm">Algorithm</a>
     <a href="#results">Findings</a>
     <a href="#models">Recordings</a>
@@ -109,11 +110,11 @@
   <aside class="rail" aria-label="Project status">
     <div class="rail-head">
       <span class="kicker">Project status</span>
-      <time datetime="2026-12-05">Dec 5, 2026</time>
+      <time datetime="2026-12-06">Dec 6, 2026</time>
     </div>
-    <div class="rail-meter" role="img" aria-label="7 of 12 milestones done">
-      <div class="seg-bar"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="now"></i><i></i><i></i><i></i><i></i></div>
-      <p><strong>7 of 12</strong> milestones done · first-visit guidance in progress</p>
+    <div class="rail-meter" role="img" aria-label="7 of 13 milestones done">
+      <div class="seg-bar"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="now"></i><i class="now"></i><i></i><i></i><i></i><i></i></div>
+      <p><strong>7 of 13</strong> milestones done · first-visit guidance and the phone-free rig in progress</p>
     </div>
 
     <div class="loops">
@@ -136,6 +137,7 @@
       <li class="done"><button type="button" data-rq="2"><time>Nov 29</time><b>Street-to-entrance walk</b><span>South door found 1.2–2.7 s after crossing</span><em>RQ 02</em></button></li>
       <li class="done"><button type="button" data-rq="3"><time>Dec 4</time><b>Return-visit recognition</b><span>6 of 7 walks recognized in 2–8 s</span><em>RQ 03</em></button></li>
       <li class="now"><button type="button" data-rq="2"><time>Now</time><b>Guide a first visit</b><span>Entrance works; first indoor junction still open</span><em>RQ 02</em></button></li>
+      <li class="now"><button type="button" data-go="sensor-rig"><time>Now</time><b>Phone-free sensor rig</b><span>Two distance boards and a gyro close a 33 m walked loop</span><em>RQ 01</em></button></li>
       <li class="next"><button type="button" data-rq="1"><time>Next</time><b>Repeat both mounts, same route</b><span>Count verifiable doorways and corners</span><em>RQ 01</em></button></li>
       <li class="next"><button type="button" data-rq="2"><time>Next</time><b>Courier with a destination</b><span>Score correct, false and early cues</span><em>RQ 02</em></button></li>
       <li class="next"><button type="button" data-rq="3"><time>Next</time><b>0–3 pass reference sets</b><span>Correct turns before each junction</span><em>RQ 03</em></button></li>
@@ -205,6 +207,86 @@
     </article>
 
     <a class="textlink" href="https://github.com/zoeyyyyyyyyyyy/spatial-duo-last-100-meters/tree/main/data">Experiment data and source recordings ↗</a>
+  </section>
+
+  <section id="sensor-rig" class="section">
+    <div class="eyebrow"><span>Hardware prototype · in progress</span><time datetime="2026-12-06">December 6, 2026</time></div>
+    <h2>A scanning rig without the phone</h2>
+    <p class="lede alg-lede">Two distance boards, a motion sensor and three cameras on one hand-held bar. Two days of scans so far: Dec 5 with an ESP32 reading the sensors, the night of Dec 5–6 on a Raspberry Pi 5.</p>
+
+    <div class="rig-hero">
+      <figure class="rig-draw">
+        <img src="sensor-rig/rig.svg?v=1" width="820" height="580" alt="Exploded drawing of the rig: a bar with distance board A at the right end and board B at the left end turned 40 degrees outward, 13 cm apart; a colour camera between them; a motion sensor on the bar; a Raspberry Pi 5 behind it with two black-and-white cameras on ribbon cables; the ESP32 used on Dec 5 in gray. Blue pyramids show what each distance board measures.">
+        <figcaption>Exploded view, not to scale. Board and camera directions follow the Dec 5 evening calibration. Blue: what each distance board measures, a 32 × 32 grid drawn as 8 × 8.</figcaption>
+      </figure>
+      <ol class="parts" aria-label="Parts, numbered as in the drawing">
+        <li><b>Distance board A</b><span>TMF8829 time-of-flight sensor (MikroE LightRanger 14). A 32 × 32 grid of distances, a few metres far, every 250 ms.</span></li>
+        <li><b>Distance board B</b><span>The same board, 13 cm to the left, turned about 40° outward and upside down. Both boards share one address, so each has its own pair of wires.</span></li>
+        <li><b>Motion sensor</b><span>MPU-6500: which way the rig points. About 175 readings a second on the Pi.</span></li>
+        <li><b>Colour camera</b><span>Arducam 12 MP wide, on USB. A 1280 × 720 photo every 0.2 s.</span></li>
+        <li class="later"><b>Two black-and-white cameras</b><span>OV9281, on the Pi's ribbon sockets. Saved with each scan since Dec 6; nothing uses them yet.</span></li>
+        <li><b>Raspberry Pi 5</b><span>Reads every sensor and copies each finished scan to a laptop. On Dec 5 an ESP32 (gray) read the sensors and sent them to a laptop over USB.</span></li>
+      </ol>
+    </div>
+
+    <div class="alg-block" id="rig-method">
+      <span class="kicker">Algorithm</span>
+      <h3>From distance readings to a map, with no phone</h3>
+      <p>Nothing on the rig measures how far it has moved. The gyro gives the heading; the position comes from the readings themselves.</p>
+      <ol class="rig-steps">
+        <li class="ok"><img src="sensor-rig/step-read.svg?v=1" width="360" height="250" loading="lazy" alt="A person holds the rig in a room; one board's grid of readings lands as dots on two walls and the floor."><b>Read</b><span>Each board measures a 32 × 32 grid of distances. A reading no neighbour agrees with sits on an edge or is a stray, so it is dropped. Frames turned faster than 40° a second smear and are blanked.</span><em>Works on the ESP32 and the Pi</em></li>
+        <li class="warn"><img src="sensor-rig/step-turn.svg?v=1" width="360" height="250" loading="lazy" alt="Turning on the spot: the gyro's counted turn (gray dashed arc) falls short of the real turn (blue arc), so a wall seen twice lands in two places until the turn is stretched."><b>Fix the turn</b><span>The gyro counts turns short, by a different share on each axis: about 6% on one, 17–22% on another. Every stretch is tried until a wall seen twice lands in one place.</span><em>Same wall: 4.7 → 2.8 cm apart · estimated, not measured</em></li>
+        <li class="ok"><img src="sensor-rig/step-slide.svg?v=1" width="360" height="250" loading="lazy" alt="A corridor: gray dots on the wall are what the last six seconds saw; the new frame's readings (hollow blue) are slid onto that wall (solid blue)."><b>Slide onto the last 6 seconds</b><span>While walking, each new frame is slid sideways and forward until its readings sit on the walls seen in the last 6 seconds. Where a bare corridor pins nothing down, the frame keeps its speed.</span><em>81% of frames matched · middle error 1.8 cm</em></li>
+        <li class="warn"><img src="sensor-rig/step-close.svg?v=1" width="360" height="250" loading="lazy" alt="A loop path: the first estimate (gray dashed) ends away from the start; the closed loop (blue) returns to the start dot."><b>Close the loop</b><span>The walk came back to where it began, so the gap between the end and the start is spread along the path in proportion to the distance walked.</span><em>Gap of 7 m → loop of about 33 m · one walk</em></li>
+        <li class="warn"><img src="sensor-rig/step-colour.svg?v=1" width="360" height="250" loading="lazy" alt="Three photos taken as the rig turns: a door slides across the frame. A blue arc shows the gyro's turn over the same moments."><b>Colour from the photos</b><span>As the rig turns, each photo slides. Matching the slide with the gyro finds where the camera points and how late its photos arrive. Each reading then takes its colour from the photo nearest in time.</span><em>About 1 pixel left over · dense picture on turning scans only</em></li>
+        <li class="rig-key" aria-label="How to read the drawings"><p><i></i>Blue: readings, the path and each fix</p><p><i class="gray"></i>Gray: an earlier estimate, or what came before</p><p><i class="dots"></i>Status line: green works, amber partly checked</p></li>
+      </ol>
+    </div>
+
+    <div class="alg-block" id="rig-results">
+      <span class="kicker">What the first two days showed</span>
+      <h3>Sharp over seconds; the whole shape is not yet checked</h3>
+      <div class="bigstats">
+        <div><strong>1.8 cm</strong><span>Middle error when a walking frame is slid onto the last 6 seconds. Lower is better.</span></div>
+        <div><strong>+21%</strong><span>More surface from board B when walking (14–30%), against +9% when turning on the spot. Higher is better.</span></div>
+        <div><strong>94%</strong><span>Of all directions seen with the 32 × 32 grid, against 71% with 16 × 16 at the same table, partly from turning more carefully. Higher is better.</span></div>
+      </div>
+
+      <figure class="rig-loop">
+        <div class="seg" role="group" aria-label="Walking map"><button type="button" data-loop="open" aria-pressed="false">Loop left open</button><button type="button" data-loop="closed" aria-pressed="true">Loop closed</button></div>
+        <div class="rig-loop-stage">
+          <img data-loop="open" src="sensor-rig/loop-open.svg?v=1" width="780" height="430" loading="lazy" alt="The 78-second walk stitched from the readings, loop left open: the path ends about 7 m from its start." hidden>
+          <img data-loop="closed" src="sensor-rig/loop-closed.svg?v=1" width="780" height="430" loading="lazy" alt="The same walk with the loop closed: the path returns to its start, a loop of about 33 m.">
+        </div>
+        <figcaption><b>One 78-second walk, stitched from the readings alone.</b> Gray ticks: wall readings from both boards. Blue: the path. Left open, it ends 7 m from where it began; closed, it is a loop of about 33 m (12 × 6 m by the scan's own measure). Redrawn from the rig's stitching code, 17:39 scan, Dec 5.</figcaption>
+      </figure>
+
+      <div class="rig-share">
+        <h4>How much of board B's surface was new</h4>
+        <div class="share-row"><span>Turning on the spot</span><div class="share" role="img" aria-label="92% already seen by board A, 8% new"><i style="width:92%">A saw it too · 92%</i><b style="width:8%"></b></div><em>8% new</em></div>
+        <div class="share-row"><span>Walking</span><div class="share" role="img" aria-label="67% already seen by board A, 33% new"><i style="width:67%">A saw it too · 67%</i><b style="width:33%"></b></div><em>33% new</em></div>
+        <p class="viz-cap">Share of B's surface that A also saw within 20 cm (86–95% turning and 53–75% walking at 10–30 cm). B turned 40° outward only pays off when you walk. Scans 17:20 and 17:39, Dec 5.</p>
+      </div>
+
+      <figure class="rig-colour">
+        <img src="sensor-rig/colour-repair.jpg?v=1" width="1400" height="498" loading="lazy" alt="A corridor by the LL2 elevators rebuilt from the distance readings and coloured from photos, seen from outside: before the repair step (left) and after (right).">
+        <figcaption><b>Coloured from 79 photos, before and after the repair step.</b> The repair step slides each point along its line of sight onto the walls and level surfaces it finds. 19:53 scan by the LL2 elevators, turning on the spot. Doubled edges between photos and fan-shaped streaks remain.</figcaption>
+      </figure>
+
+      <div class="verdicts">
+        <div class="verdict warn"><b>No tape measure yet</b><span>Sizes such as 12 × 6 m are what the scan says.</span></div>
+        <div class="verdict warn"><b>The gyro shortfall is estimated</b><span>It comes from the scans, not from one measured full turn. Its cause is unknown.</span></div>
+        <div class="verdict warn"><b>One walk</b><span>The loop's shape rests on that walk, the turn correction and closing the loop.</span></div>
+        <div class="verdict warn"><b>Rewired since Dec 5</b><span>Board B's calibration has to be redone. The Pi ran at 67–69 °C with no cooler.</span></div>
+      </div>
+
+      <div class="rqfoot">
+        <div><h4>What we can conclude</h4><p>Without a phone, two distance boards and a gyro hold a walked map together over seconds, and close a 33 m loop once the walk returns to its start. A second board turned outward adds surface only when walking. Whether the whole shape is right is not known yet.</p></div>
+        <div class="next"><h4>Next test</h4><p>Turn the rig exactly once on a table, about each axis, to measure the gyro's shortfall. Tape-measure the walked loop. Then let the colour camera, not only the walls, drive the path.</p></div>
+      </div>
+    </div>
+
+    <a class="textlink" href="https://github.com/zoeyyyyyyyyyyy/spatial-duo-last-100-meters/tree/sensor-rig-tof-camera/sensor-rig">Rig code, scans and report ↗</a>
   </section>
 
   <section id="algorithm" class="section">

@@ -234,3 +234,18 @@
   document.querySelectorAll('[role=tab]').forEach(t => t.addEventListener('click', () => mark(t.getAttribute('aria-controls').slice(2))));
   mark(new URLSearchParams(location.search).get('rq') || '1');
 })();
+
+// ---------- status rail: jump to a section; phone-free rig: open / closed loop ----------
+(() => {
+  const smooth = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  document.querySelectorAll('.rail [data-go]').forEach(b => b.addEventListener('click', () => {
+    document.getElementById(b.dataset.go)?.scrollIntoView({ behavior: smooth() });
+  }));
+  const fig = document.querySelector('.rig-loop');
+  if (!fig) return;
+  const pick = name => {
+    fig.querySelectorAll('button[data-loop]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.loop === name)));
+    fig.querySelectorAll('img[data-loop]').forEach(img => { img.hidden = img.dataset.loop !== name; });
+  };
+  fig.querySelectorAll('button[data-loop]').forEach(b => b.addEventListener('click', () => pick(b.dataset.loop)));
+})();
