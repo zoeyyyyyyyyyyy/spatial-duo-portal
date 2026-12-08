@@ -151,7 +151,7 @@ Use these to explain how a method works, not to report raw numbers.
 | `.notebook` | Experiment log. Each `details` gets a `.sum-t` title with a `small` subtitle and a verdict `chip`. |
 | `.reflist` | Reference links with a one-line note on why each matters. |
 | `.alg-block` | A titled block inside a long section: `.kicker`, then `h3`, then content. |
-| `#sysmap` (`system-map.js`) | The system map: our loop as a blue ring of six steps, the people around it, and lines for data, guidance, money and access. One portrait drawing (1040 × 1380) serves the page, the plotter print and the deck, so change the data in `system-map.js`, not a copy. `window.SystemMap.svg()` returns the drawing on its own. |
+| `#sysmap` (`system-map.js`) | The system map, drawn as an architectural sheet: one semi-indoor building pulled apart in an exploded axonometric (plate C ground floor, plate B level 4, plate A our map on top), with the blue loop of six steps wrapped around it, detail bubbles, keynotes, callouts for who takes part, a legend, schedules and a title block. Walls are cut at 1.6 m in black; blue is only our loop and our map layer. One portrait sheet (1040 × 1470, A-series ratio) serves the page, the plotter print and the deck, so change the data in `system-map.js`, not a copy. `window.SystemMap.svg()` returns the drawing on its own. |
 
 ### 3D viewer
 

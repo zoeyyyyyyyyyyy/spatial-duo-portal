@@ -741,8 +741,8 @@ i.dev.zoe { background: var(--zoe); } i.dev.lisa { background: var(--lisa); }
 .sm-play { display: inline-flex; align-items: center; gap: 6px; }
 .sm-play .ico { font-size: 11px; color: var(--blue); }
 .sm-play[aria-pressed=true] { border-color: var(--blue); color: var(--blue); }
-.sm-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: clamp(24px, 3vw, 48px); align-items: start; margin-top: 24px; }
-.sm-canvas { min-width: 0; max-width: 780px; }
+.sm-grid { --smw: min(calc(100vw - 2 * var(--pad) - 16px), 1520px); width: var(--smw); margin-left: calc((100% - var(--smw)) / 2); display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 32px; align-items: start; margin-top: 24px; }
+.sm-canvas { min-width: 0; }
 .sm-panel { position: sticky; top: 88px; border: 1px solid var(--line); border-radius: var(--r-lg); padding: 22px 22px 18px; }
 .sm-panel h4 { font-size: var(--fs-h3); line-height: 1.12; font-weight: 500; letter-spacing: -.03em; text-transform: none; color: var(--ink); margin: 8px 0 12px; }
 .sm-panel p { font-size: var(--fs-ui); line-height: 1.5; color: var(--muted); }
@@ -767,74 +767,201 @@ i.dev.zoe { background: var(--zoe); } i.dev.lisa { background: var(--lisa); }
 .sm-hint { font-size: var(--fs-caption) !important; color: var(--faint) !important; margin-bottom: 0; }
 .sm-ask { margin-top: 14px; }
 
-.sm-svg { display: block; width: 100%; height: auto; font-family: var(--font); overflow: visible; }
+/* the sheet: line weight follows drawing convention, cut > edge > surface > context */
+.sm-svg { display: block; width: 100%; height: auto; font-family: var(--font); }
 .sm-svg text { font-family: var(--font); }
-.sm-svg .ring { fill: none; stroke: var(--blue); stroke-width: 4; stroke-linecap: round; }
-.sm-svg .mk-ring { fill: none; stroke: var(--blue); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.sm-svg .mk-data { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.sm-svg .mk-guide { fill: none; stroke: var(--blue); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.sm-svg .mk-money { fill: none; stroke: var(--muted); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.sm-svg .mk-access { fill: none; stroke: var(--faint); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.sm-svg .e-line { fill: none; stroke-width: 1.6; }
-.sm-svg .t-data .e-line { stroke: var(--ink); }
-.sm-svg .t-guide .e-line { stroke: var(--blue); stroke-dasharray: 7 5; }
-.sm-svg .t-money .e-line { stroke: var(--muted); stroke-dasharray: 12 4 2 4; }
-.sm-svg .t-access .e-line { stroke: var(--faint); stroke-width: 2.2; stroke-dasharray: .1 5.5; stroke-linecap: round; }
-.sm-svg .e-hit { fill: none; stroke: transparent; stroke-width: 16; pointer-events: stroke; cursor: pointer; }
-.sm-svg .e-t { font-size: 13px; fill: var(--muted); paint-order: stroke; stroke: var(--paper); stroke-width: 5px; stroke-linejoin: round; pointer-events: none; }
-.sm-svg .t-guide .e-t { fill: var(--blue); }
-.sm-svg .t-data .e-t { fill: var(--ink); }
-.sm-svg .node { cursor: pointer; outline: none; }
-.sm-svg .pill { fill: var(--paper); stroke: var(--blue); stroke-width: 1.6; transition: fill var(--t-fast); }
-.sm-svg .num { fill: var(--blue); }
-.sm-svg .num-t { fill: var(--paper); font-size: 16px; font-weight: 600; text-anchor: middle; }
-.sm-svg .step-t { font-size: 16px; font-weight: 600; fill: var(--ink); letter-spacing: -.01em; }
-.sm-svg .step-s { font-size: 12.5px; fill: var(--muted); }
+.sm-svg .sh-frame { fill: var(--paper); stroke: var(--ink); stroke-width: 1.6; }
+.sm-svg .sh-inner { fill: none; stroke: var(--ink); stroke-width: .7; }
+.sm-svg .sh-tick { stroke: var(--ink); stroke-width: .7; }
+.sm-svg .sh-zone { font-size: 8.5px; fill: var(--muted); text-anchor: middle; letter-spacing: .05em; }
+/* building */
+.sm-svg .a-site, .sm-svg .a-earth, .sm-svg .a-floor { fill: var(--paper); stroke: var(--ink); stroke-width: 1.2; stroke-linejoin: round; }
+.sm-svg .a-hatch { fill: none; stroke: var(--ink); stroke-width: .55; }
+.sm-svg .a-slab { fill: var(--ink); stroke: var(--ink); stroke-width: 1; stroke-linejoin: round; }
+.sm-svg .a-corr { fill: var(--surface); stroke: none; }
+.sm-svg .a-cut { fill: var(--ink); stroke: var(--ink); stroke-width: .6; stroke-linejoin: round; }
+.sm-svg .a-sl { fill: var(--paper); stroke: var(--ink); stroke-width: .7; stroke-linejoin: round; }
+.sm-svg .a-sr { fill: var(--surface); stroke: var(--ink); stroke-width: .7; stroke-linejoin: round; }
+.sm-svg .a-lid, .sm-svg .a-glass { fill: var(--paper); stroke: var(--ink); stroke-width: .7; stroke-linejoin: round; }
+.sm-svg .a-glass { stroke-width: .5; }
+.sm-svg .a-lidg, .sm-svg .a-slg, .sm-svg .a-srg { fill: var(--paper); stroke: var(--faint); stroke-width: .7; stroke-linejoin: round; }
+.sm-svg .a-edge { fill: none; stroke: var(--ink); stroke-width: 1; }
+.sm-svg .a-over { fill: none; stroke: var(--ink); stroke-width: .7; stroke-dasharray: 5 3; }
+.sm-svg .a-swing, .sm-svg .a-shaft { fill: none; stroke: var(--faint); stroke-width: .6; }
+.sm-svg .a-leaf { fill: none; stroke: var(--ink); stroke-width: .8; }
+.sm-svg .g-road { fill: var(--surface); stroke: none; }
+.sm-svg .g-lane { fill: none; stroke: var(--bar); stroke-width: 1; }
+.sm-svg .g-zebra { fill: var(--paper); stroke: var(--bar); stroke-width: .6; }
+.sm-svg .g-joint, .sm-svg .g-canopy { fill: none; stroke: var(--track); stroke-width: .6; }
+.sm-svg .g-gps { fill: none; stroke: var(--faint); stroke-width: .9; stroke-dasharray: 3 3; }
+.sm-svg .t-trunk { stroke: var(--faint); stroke-width: 1; }
+.sm-svg .t-crown { fill: none; stroke: var(--faint); stroke-width: .8; }
+.sm-svg .f-ink { fill: var(--ink); }
+.sm-svg .f-gray { fill: var(--bar); }
+.sm-svg .f-bag { fill: var(--paper); stroke: var(--ink); stroke-width: 1; }
+.sm-svg .f-phone { fill: var(--blue); }
+.sm-svg .f-wheel { fill: none; stroke: var(--bar); stroke-width: 1.2; }
+.sm-svg .f-dot { fill: var(--bar); }
+.sm-svg .f-mast { stroke: var(--bar); stroke-width: 1; }
+/* our route */
+.sm-svg .r-route { fill: none; stroke: var(--blue); stroke-width: 2.2; stroke-dasharray: 6 4; stroke-linejoin: round; stroke-linecap: round; }
+.sm-svg .r-halo { fill: none; stroke: var(--paper); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+.sm-svg .r-wrong { fill: none; stroke: var(--faint); stroke-width: 1.2; stroke-dasharray: 1.5 3; stroke-linecap: round; }
+.sm-svg .r-x { fill: none; stroke: var(--ink); stroke-width: 1.4; stroke-linecap: round; }
+.sm-svg .r-lift { stroke: var(--blue); stroke-width: 1.6; stroke-dasharray: 2 4; stroke-linecap: round; }
+/* text lying on the floor */
+.sm-svg .ft { font-size: 11px; font-weight: 600; letter-spacing: .12em; fill: var(--ink); }
+.sm-svg .ft-s { font-size: 8.5px; font-weight: 500; fill: var(--muted); }
+.sm-svg .ft-g { fill: var(--faint); }
+.sm-svg .ft-u { font-size: 9px; font-weight: 500; fill: var(--faint); letter-spacing: .06em; }
+.sm-svg .ft-b { font-size: 16px; font-weight: 600; fill: var(--blue); letter-spacing: .04em; }
+.sm-svg .ft-blue { fill: var(--blue); }
+/* the map plate */
+.sm-svg .m-top { fill: var(--paper); stroke: var(--blue); stroke-width: 1.4; stroke-linejoin: round; }
+.sm-svg .m-side { fill: var(--blue-soft); stroke: var(--blue); stroke-width: 1; stroke-linejoin: round; }
+.sm-svg .m-grid { fill: none; stroke: var(--bar); stroke-width: .6; stroke-dasharray: 10 3 2 3; }
+.sm-svg .m-road { fill: var(--surface); stroke: none; }
+.sm-svg .m-lane { fill: none; stroke: var(--bar); stroke-width: 1; }
+.sm-svg .m-foot { fill: var(--surface); stroke: var(--faint); stroke-width: .9; }
+.sm-svg .m-pubroute { fill: none; stroke: var(--faint); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sm-svg .m-pin { fill: var(--faint); }
+.sm-svg .m-pinhole { fill: var(--paper); }
+.sm-svg .m-wall { fill: none; stroke: var(--blue); stroke-width: 1.2; stroke-linecap: round; }
+.sm-svg .m-route { fill: none; stroke: var(--blue); stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }
+.sm-svg .m-route4 { fill: none; stroke: var(--blue); stroke-width: 1.4; stroke-dasharray: 4 3; stroke-linejoin: round; }
+.sm-svg .m-door { fill: none; stroke: var(--blue); stroke-width: 3.6; stroke-linecap: round; }
+.sm-svg .m-door4 { fill: none; stroke: var(--blue); stroke-width: 2.4; stroke-linecap: round; opacity: .55; }
+.sm-svg .m-f4 { fill: none; stroke: var(--blue); stroke-width: .9; stroke-dasharray: 3 2; }
+.sm-svg .m-nodoor { fill: none; stroke: var(--faint); stroke-width: 3.6; stroke-linecap: round; }
+.sm-svg .key-b { fill: var(--paper); stroke: var(--blue); stroke-width: 1.2; }
+.sm-svg .key-l { stroke: var(--blue); stroke-width: 1; }
+.sm-svg .key-t { font-size: 9.5px; font-weight: 600; fill: var(--blue); text-anchor: middle; }
+.sm-svg .gb { fill: var(--paper); stroke: var(--ink); stroke-width: .8; }
+.sm-svg .gb-t { font-size: 9.5px; font-weight: 600; fill: var(--ink); text-anchor: middle; }
+.sm-svg .proj { stroke: var(--faint); stroke-width: .7; stroke-dasharray: 12 3 2 3; }
+/* labels */
+.sm-svg .pl-lead { stroke: var(--ink); stroke-width: .7; }
+.sm-svg .pl-dot { fill: var(--ink); }
+.sm-svg .pl-t { font-size: 11.5px; font-weight: 600; letter-spacing: .08em; fill: var(--ink); }
+.sm-svg .pl-s { font-size: 12px; fill: var(--muted); }
+.sm-svg .lab-blue { font-size: 11px; fill: var(--blue); }
+.sm-svg .hx { paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; }
+/* the loop */
+.sm-svg .loop { fill: none; stroke: var(--blue); stroke-width: 3.4; stroke-linecap: round; }
+.sm-svg .loop-thin { stroke-width: 2.4; }
+.sm-svg .loop-halo { fill: none; stroke: var(--paper); stroke-width: 8; stroke-linecap: round; }
+.sm-svg .mk-loop { fill: none; stroke: var(--blue); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sm-svg .loop-t { font-size: 11px; font-weight: 600; letter-spacing: .1em; fill: var(--blue); text-transform: uppercase; }
+.sm-svg .tag { fill: var(--blue); stroke: var(--paper); stroke-width: 2; }
+.sm-svg .tag-hit { fill: transparent; }
+.sm-svg .tag-t { fill: var(--paper); font-size: 14px; font-weight: 600; text-anchor: middle; }
+.sm-svg .tag-s { stroke-width: 0; }
+.sm-svg .tag-ts { font-size: 11px; }
+.sm-svg .step-t { font-size: 15px; font-weight: 600; fill: var(--ink); letter-spacing: -.01em; }
+.sm-svg .step-s { font-size: 12px; fill: var(--muted); }
 .sm-svg .st-ok { fill: var(--green); }
 .sm-svg .st-warn { fill: var(--amber); }
 .sm-svg .st-na { fill: var(--paper); stroke: var(--faint); stroke-width: 1.2; stroke-dasharray: 2 2; }
-.sm-svg .hit { fill: transparent; transition: fill var(--t-fast); }
-.sm-svg .actor-t { font-size: 17px; font-weight: 600; fill: var(--ink); text-anchor: middle; letter-spacing: -.01em; }
-.sm-svg .actor-s { font-size: 13px; fill: var(--muted); text-anchor: middle; }
-.sm-svg .g-face { fill: var(--paper); stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; }
-.sm-svg .g-thin { fill: none; stroke: var(--ink); stroke-width: .7; }
-.sm-svg .g-line { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-.sm-svg .g-fill { fill: var(--ink); }
-.sm-svg .g-door { fill: var(--paper); stroke: var(--blue); stroke-width: 1.5; }
-.sm-svg .g-blue { fill: var(--blue); }
-.sm-svg .g-blueline { fill: none; stroke: var(--blue); stroke-width: 1.8; stroke-linejoin: round; }
-.sm-svg .m-plate { fill: var(--paper); stroke: var(--blue); stroke-width: 1.8; stroke-linejoin: round; }
-.sm-svg .m-plate-back { fill: var(--paper); stroke: var(--blue); stroke-opacity: .35; stroke-width: 1.2; }
-.sm-svg .m-wall { stroke: var(--ink); stroke-width: .9; }
-.sm-svg .m-door { stroke: var(--blue); stroke-width: 3; stroke-linecap: round; }
-.sm-svg .m-route { fill: none; stroke: var(--blue); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
-.sm-svg .m-dot { fill: var(--blue); stroke: var(--paper); stroke-width: 2; }
-.sm-svg .c-t { font-size: 19px; font-weight: 600; fill: var(--ink); text-anchor: middle; letter-spacing: -.02em; }
-.sm-svg .c-s { font-size: 13.5px; fill: var(--muted); text-anchor: middle; }
-.sm-svg .lg-t { font-size: 13px; fill: var(--muted); }
-/* interaction: hover, selection, flow filter */
-.sm-svg .edge, .sm-svg .node, .sm-svg .arc, .sm-svg .center { transition: opacity var(--t-fast); }
-.sm-svg .actor:hover .hit, .sm-svg .actor.on .hit { fill: var(--surface); }
-.sm-svg .step:hover .pill, .sm-svg .step.on .pill { fill: var(--blue-soft); }
-.sm-svg .node:focus-visible .pill, .sm-svg .node:focus-visible .hit { stroke: var(--blue); stroke-width: 2; }
-.sm-svg .edge.on .e-line { stroke-width: 2.4; }
-.sm-svg .arc.on .ring { stroke-width: 6; }
-.sm-svg:not([data-flow="all"]) .edge { opacity: .08; }
+/* detail bubbles */
+.sm-svg .bb { fill: var(--paper); stroke: var(--ink); stroke-width: 1.3; }
+.sm-svg .bb-ring { fill: none; stroke: var(--ink); stroke-width: .8; stroke-dasharray: 3 3; }
+.sm-svg .bb-lead { stroke: var(--ink); stroke-width: .8; }
+.sm-svg .ph { fill: var(--paper); stroke: var(--ink); stroke-width: 1.4; }
+.sm-svg .ph-scr { fill: var(--surface); stroke: none; }
+.sm-svg .d-wall { fill: var(--surface); }
+.sm-svg .d-floor { stroke: var(--ink); stroke-width: 1.2; }
+.sm-svg .d-frame { fill: var(--paper); stroke: var(--ink); stroke-width: 1.4; }
+.sm-svg .d-open { fill: var(--paper); stroke: var(--ink); stroke-width: .6; }
+.sm-svg .d-leaf { fill: var(--paper); stroke: var(--ink); stroke-width: 1.2; stroke-linejoin: round; }
+.sm-svg .d-knob { fill: var(--ink); }
+.sm-svg .d-plate { fill: var(--paper); stroke: var(--ink); stroke-width: 1; }
+.sm-svg .d-plate-t { font-size: 9.5px; font-weight: 600; text-anchor: middle; fill: var(--ink); }
+.sm-svg .d-box { fill: var(--paper); stroke: var(--ink); stroke-width: 1; stroke-linejoin: round; }
+.sm-svg .d-ok { fill: var(--blue); }
+.sm-svg .d-tick { fill: none; stroke: var(--paper); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sm-svg .d-persp { fill: none; stroke: var(--faint); stroke-width: .8; }
+.sm-svg .d-trace { fill: none; stroke: var(--blue); stroke-width: 1.6; stroke-linejoin: round; }
+.sm-svg .d-trace-door { fill: none; stroke: var(--blue); stroke-width: 1.4; }
+.sm-svg .d-blur { fill: var(--paper); stroke: var(--ink); stroke-width: .8; stroke-dasharray: 1.5 1.5; }
+.sm-svg .d-cue { fill: var(--blue); }
+.sm-svg .d-cue-a { fill: none; stroke: var(--paper); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.sm-svg .d-cue-t { font-size: 7.5px; font-weight: 600; fill: var(--paper); }
+.sm-svg .d-plan { fill: var(--paper); stroke: var(--faint); stroke-width: .9; }
+.sm-svg .d-route { fill: none; stroke: var(--blue); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.sm-svg .d-you { fill: var(--blue); stroke: var(--paper); stroke-width: 1.2; }
+/* callouts and the apps panel */
+.sm-svg .co-t { font-size: 11.5px; font-weight: 600; letter-spacing: .08em; fill: var(--ink); }
+.sm-svg .co-s { font-size: 12px; fill: var(--muted); }
+.sm-svg .co-lead { fill: none; stroke: var(--ink); stroke-width: .7; }
+.sm-svg .co-dot { fill: var(--ink); }
+.sm-svg .co-hit { fill: transparent; }
+.sm-svg .apps { fill: var(--paper); stroke: var(--ink); stroke-width: 1.2; }
+.sm-svg .app-row { fill: var(--surface); }
+.sm-svg .app-t { font-size: 11.5px; fill: var(--ink); }
+/* flows */
+.sm-svg .e-line { fill: none; stroke-width: 1.4; }
+.sm-svg .t-data .e-line, .sm-svg .t-data-l { stroke: var(--ink); }
+.sm-svg .t-guide .e-line, .sm-svg .t-guide-l { stroke: var(--blue); stroke-dasharray: 6 4; }
+.sm-svg .t-money .e-line, .sm-svg .t-money-l { stroke: var(--muted); stroke-dasharray: 10 3 2 3; }
+.sm-svg .t-access .e-line, .sm-svg .t-access-l { stroke: var(--muted); stroke-width: 2; stroke-dasharray: .1 4.5; stroke-linecap: round; }
+.sm-svg .mk-data { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.sm-svg .mk-guide { fill: none; stroke: var(--blue); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.sm-svg .mk-money, .sm-svg .mk-access { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.sm-svg .e-hit { fill: none; stroke: transparent; stroke-width: 14; pointer-events: stroke; cursor: pointer; }
+.sm-svg .e-t { font-size: 11.5px; fill: var(--muted); }
+.sm-svg .t-guide .e-t { fill: var(--blue); }
+/* titles, schedules, title block */
+.sm-svg .pt-c { fill: var(--ink); }
+.sm-svg .pt-n { font-size: 11.5px; font-weight: 600; fill: var(--paper); text-anchor: middle; }
+.sm-svg .pt-t { font-size: 12px; font-weight: 600; letter-spacing: .08em; fill: var(--ink); }
+.sm-svg .pt-s { font-size: 12px; fill: var(--muted); }
+.sm-svg .dt-c { fill: var(--paper); stroke: var(--ink); stroke-width: 1; }
+.sm-svg .dt-n { font-size: 11px; font-weight: 600; text-anchor: middle; fill: var(--ink); }
+.sm-svg .dt-sh { font-size: 7px; text-anchor: middle; fill: var(--muted); letter-spacing: .04em; }
+.sm-svg .dt-t { font-size: 13px; font-weight: 600; letter-spacing: .08em; fill: var(--ink); }
+.sm-svg .dt-s { font-size: 12.5px; fill: var(--muted); }
+.sm-svg .dt-rule { stroke: var(--ink); stroke-width: 1.4; }
+.sm-svg .sc-h { font-size: 11px; font-weight: 600; letter-spacing: .08em; fill: var(--ink); }
+.sm-svg .sc-t { font-size: 12px; fill: var(--muted); }
+.sm-svg .sc-b { fill: var(--ink); }
+.sm-svg .sc-rule { stroke: var(--ink); stroke-width: .8; }
+.sm-svg .sc-rule2 { stroke: var(--line); stroke-width: .8; }
+.sm-svg .tb-line { stroke: var(--ink); stroke-width: 1.2; }
+.sm-svg .tb-line2 { stroke: var(--ink); stroke-width: .7; }
+.sm-svg .tb-big { font-size: 26px; font-weight: 600; letter-spacing: -.03em; fill: var(--ink); }
+.sm-svg .tb-m { font-size: 19px; font-weight: 600; letter-spacing: -.02em; fill: var(--ink); }
+.sm-svg .tb-l { font-size: 9px; font-weight: 600; letter-spacing: .1em; fill: var(--muted); }
+.sm-svg .tb-s { font-size: 12px; fill: var(--muted); }
+.sm-svg .tb-ink { fill: var(--ink); }
+.sm-svg .na-c { fill: var(--paper); stroke: var(--ink); stroke-width: 1; }
+.sm-svg .na-a { fill: var(--ink); }
+/* interaction */
+.sm-svg .node { cursor: pointer; outline: none; }
+.sm-svg .edge, .sm-svg .node, .sm-svg .arc, .sm-svg .plate { transition: opacity var(--t-fast); }
+.sm-svg .step:hover .tag, .sm-svg .step.on .tag { fill: var(--ink); }
+.sm-svg .actor:hover .co-t, .sm-svg .actor.on .co-t { fill: var(--blue); }
+.sm-svg .actor.on .apps, .sm-svg .actor:hover .apps { stroke: var(--blue); }
+.sm-svg .bubble-node.on .bb, .sm-svg .bubble-node:hover .bb { stroke: var(--blue); stroke-width: 2.2; }
+.sm-svg .node:focus-visible .tag { stroke: var(--ink); stroke-width: 3; }
+.sm-svg .edge.on .e-line { stroke-width: 2.2; }
+.sm-svg .arc.on .loop { stroke-width: 5; }
+.sm-svg:not([data-flow="all"]) .edge { opacity: .1; }
 .sm-svg[data-flow="data"] .edge.t-data, .sm-svg[data-flow="guide"] .edge.t-guide,
 .sm-svg[data-flow="money"] .edge.t-money, .sm-svg[data-flow="access"] .edge.t-access { opacity: 1; }
-.sm-svg.focus .edge:not(.on) { opacity: .08; }
-.sm-svg.focus .node:not(.on):not(.near) { opacity: .28; }
-.sm-svg.focus .arc:not(.on) { opacity: .3; }
-.sm-svg.focus .center { opacity: .5; }
+.sm-svg.focus .edge:not(.on) { opacity: .12; }
+.sm-svg.focus .node:not(.on):not(.near) { opacity: .3; }
+.sm-svg.focus .arc:not(.on) { opacity: .35; }
+.sm-svg.focus .plate { opacity: .55; }
 
 @media (max-width: 1000px) {
-  .sm-grid { grid-template-columns: minmax(0, 1fr); }
+  .sm-grid { grid-template-columns: minmax(0, 1fr); width: auto; margin-left: 0; }
   .sm-panel { position: static; }
   .sm-canvas { max-width: none; overflow-x: auto; overscroll-behavior-x: contain; }
-  .sm-svg { min-width: 680px; }
+  .sm-svg { min-width: 820px; }
 }
 @media (max-width: 640px) {
   .sm-tools .seg { flex-wrap: wrap; border-radius: var(--r-md); }
   .sm-gg { grid-template-columns: 1fr; }
 }
-.sm-svg .chev { fill: none; stroke: var(--blue); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.sm-svg .nt { font-size: 11px; fill: var(--ink); }
+.sm-svg .nt-lead { stroke: var(--ink); stroke-width: .6; }
