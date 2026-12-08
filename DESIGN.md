@@ -151,6 +151,7 @@ Use these to explain how a method works, not to report raw numbers.
 | `.notebook` | Experiment log. Each `details` gets a `.sum-t` title with a `small` subtitle and a verdict `chip`. |
 | `.reflist` | Reference links with a one-line note on why each matters. |
 | `.alg-block` | A titled block inside a long section: `.kicker`, then `h3`, then content. |
+| `#sysmap` (`system-map.js`) | The system map: our loop as a blue ring of six steps, the people around it, and lines for data, guidance, money and access. One portrait drawing (1040 × 1380) serves the page, the plotter print and the deck, so change the data in `system-map.js`, not a copy. `window.SystemMap.svg()` returns the drawing on its own. |
 
 ### 3D viewer
 

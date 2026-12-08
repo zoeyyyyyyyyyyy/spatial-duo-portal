@@ -727,3 +727,114 @@ i.dev.zoe { background: var(--zoe); } i.dev.lisa { background: var(--lisa); }
 .rig-compare { margin: calc(-1 * var(--space-5)) 0 var(--space-6); }
 .rig-compare td { font-size: 14.5px; }
 .table.viz.rig-compare tbody th, .table.viz.rig-compare td { vertical-align: top; }
+
+/* ---------- system map (system-map.js): actors, flows and the loop ----------
+   One portrait drawing for the page, the plotter poster and the deck. */
+.sysmap h2 { max-width: 16ch; }
+.sm-tools { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; margin-top: 8px; }
+.sm-tools .seg button { display: inline-flex; align-items: center; gap: 8px; }
+.sm-tools .sw { width: 18px; border-top-width: 2px; }
+.sw-data { --c: var(--ink); }
+.sw-guide { --c: var(--blue); border-top-style: dashed; }
+.sw-money { --c: var(--muted); border-top-style: dashed; }
+.sw-access { --c: var(--faint); border-top-style: dotted; }
+.sm-play { display: inline-flex; align-items: center; gap: 6px; }
+.sm-play .ico { font-size: 11px; color: var(--blue); }
+.sm-play[aria-pressed=true] { border-color: var(--blue); color: var(--blue); }
+.sm-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: clamp(24px, 3vw, 48px); align-items: start; margin-top: 24px; }
+.sm-canvas { min-width: 0; max-width: 780px; }
+.sm-panel { position: sticky; top: 88px; border: 1px solid var(--line); border-radius: var(--r-lg); padding: 22px 22px 18px; }
+.sm-panel h4 { font-size: var(--fs-h3); line-height: 1.12; font-weight: 500; letter-spacing: -.03em; text-transform: none; color: var(--ink); margin: 8px 0 12px; }
+.sm-panel p { font-size: var(--fs-ui); line-height: 1.5; color: var(--muted); }
+.sm-panel p b { color: var(--ink); font-weight: 600; }
+.sm-panel h5 { font-size: var(--fs-label); font-weight: 600; letter-spacing: .03em; text-transform: uppercase; color: var(--muted); margin: 18px 0 8px; }
+.sm-panel ul { margin: 0; padding-left: 18px; font-size: var(--fs-small); line-height: 1.45; }
+.sm-panel li + li { margin-top: 4px; }
+.sm-gg { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.sm-gg h5 { margin-top: 4px; }
+.sm-status { background: var(--surface); border-radius: var(--r-sm); padding: 12px 14px; margin: 4px 0 12px; }
+.sm-status p { margin: 8px 0 0; font-size: var(--fs-small); }
+.sm-panel .chip.na { padding: 3px 10px; background: transparent; color: var(--muted); }
+.sm-panel .chip.na::before { background: transparent; border: 1px dashed var(--faint); width: 5px; height: 5px; }
+.sm-links { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: var(--fs-small); }
+.sm-links a { color: var(--blue); text-decoration: none; }
+.sm-links a:hover { text-decoration: underline; }
+.sm-flows { list-style: none; padding: 0 !important; }
+.sm-flows li { display: grid; grid-template-columns: 22px 1fr; gap: 8px; align-items: baseline; color: var(--muted); }
+.sm-flows li b { color: var(--ink); font-weight: 600; }
+.sm-flows .sw { width: 18px; border-top-width: 2px; transform: translateY(-3px); }
+.sm-why { border-top: 1px solid var(--line); padding-top: 12px; }
+.sm-hint { font-size: var(--fs-caption) !important; color: var(--faint) !important; margin-bottom: 0; }
+.sm-ask { margin-top: 14px; }
+
+.sm-svg { display: block; width: 100%; height: auto; font-family: var(--font); overflow: visible; }
+.sm-svg text { font-family: var(--font); }
+.sm-svg .ring { fill: none; stroke: var(--blue); stroke-width: 4; stroke-linecap: round; }
+.sm-svg .mk-ring { fill: none; stroke: var(--blue); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.sm-svg .mk-data { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.sm-svg .mk-guide { fill: none; stroke: var(--blue); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.sm-svg .mk-money { fill: none; stroke: var(--muted); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.sm-svg .mk-access { fill: none; stroke: var(--faint); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.sm-svg .e-line { fill: none; stroke-width: 1.6; }
+.sm-svg .t-data .e-line { stroke: var(--ink); }
+.sm-svg .t-guide .e-line { stroke: var(--blue); stroke-dasharray: 7 5; }
+.sm-svg .t-money .e-line { stroke: var(--muted); stroke-dasharray: 12 4 2 4; }
+.sm-svg .t-access .e-line { stroke: var(--faint); stroke-width: 2.2; stroke-dasharray: .1 5.5; stroke-linecap: round; }
+.sm-svg .e-hit { fill: none; stroke: transparent; stroke-width: 16; pointer-events: stroke; cursor: pointer; }
+.sm-svg .e-t { font-size: 13px; fill: var(--muted); paint-order: stroke; stroke: var(--paper); stroke-width: 5px; stroke-linejoin: round; pointer-events: none; }
+.sm-svg .t-guide .e-t { fill: var(--blue); }
+.sm-svg .t-data .e-t { fill: var(--ink); }
+.sm-svg .node { cursor: pointer; outline: none; }
+.sm-svg .pill { fill: var(--paper); stroke: var(--blue); stroke-width: 1.6; transition: fill var(--t-fast); }
+.sm-svg .num { fill: var(--blue); }
+.sm-svg .num-t { fill: var(--paper); font-size: 16px; font-weight: 600; text-anchor: middle; }
+.sm-svg .step-t { font-size: 16px; font-weight: 600; fill: var(--ink); letter-spacing: -.01em; }
+.sm-svg .step-s { font-size: 12.5px; fill: var(--muted); }
+.sm-svg .st-ok { fill: var(--green); }
+.sm-svg .st-warn { fill: var(--amber); }
+.sm-svg .st-na { fill: var(--paper); stroke: var(--faint); stroke-width: 1.2; stroke-dasharray: 2 2; }
+.sm-svg .hit { fill: transparent; transition: fill var(--t-fast); }
+.sm-svg .actor-t { font-size: 17px; font-weight: 600; fill: var(--ink); text-anchor: middle; letter-spacing: -.01em; }
+.sm-svg .actor-s { font-size: 13px; fill: var(--muted); text-anchor: middle; }
+.sm-svg .g-face { fill: var(--paper); stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; }
+.sm-svg .g-thin { fill: none; stroke: var(--ink); stroke-width: .7; }
+.sm-svg .g-line { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.sm-svg .g-fill { fill: var(--ink); }
+.sm-svg .g-door { fill: var(--paper); stroke: var(--blue); stroke-width: 1.5; }
+.sm-svg .g-blue { fill: var(--blue); }
+.sm-svg .g-blueline { fill: none; stroke: var(--blue); stroke-width: 1.8; stroke-linejoin: round; }
+.sm-svg .m-plate { fill: var(--paper); stroke: var(--blue); stroke-width: 1.8; stroke-linejoin: round; }
+.sm-svg .m-plate-back { fill: var(--paper); stroke: var(--blue); stroke-opacity: .35; stroke-width: 1.2; }
+.sm-svg .m-wall { stroke: var(--ink); stroke-width: .9; }
+.sm-svg .m-door { stroke: var(--blue); stroke-width: 3; stroke-linecap: round; }
+.sm-svg .m-route { fill: none; stroke: var(--blue); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+.sm-svg .m-dot { fill: var(--blue); stroke: var(--paper); stroke-width: 2; }
+.sm-svg .c-t { font-size: 19px; font-weight: 600; fill: var(--ink); text-anchor: middle; letter-spacing: -.02em; }
+.sm-svg .c-s { font-size: 13.5px; fill: var(--muted); text-anchor: middle; }
+.sm-svg .lg-t { font-size: 13px; fill: var(--muted); }
+/* interaction: hover, selection, flow filter */
+.sm-svg .edge, .sm-svg .node, .sm-svg .arc, .sm-svg .center { transition: opacity var(--t-fast); }
+.sm-svg .actor:hover .hit, .sm-svg .actor.on .hit { fill: var(--surface); }
+.sm-svg .step:hover .pill, .sm-svg .step.on .pill { fill: var(--blue-soft); }
+.sm-svg .node:focus-visible .pill, .sm-svg .node:focus-visible .hit { stroke: var(--blue); stroke-width: 2; }
+.sm-svg .edge.on .e-line { stroke-width: 2.4; }
+.sm-svg .arc.on .ring { stroke-width: 6; }
+.sm-svg:not([data-flow="all"]) .edge { opacity: .08; }
+.sm-svg[data-flow="data"] .edge.t-data, .sm-svg[data-flow="guide"] .edge.t-guide,
+.sm-svg[data-flow="money"] .edge.t-money, .sm-svg[data-flow="access"] .edge.t-access { opacity: 1; }
+.sm-svg.focus .edge:not(.on) { opacity: .08; }
+.sm-svg.focus .node:not(.on):not(.near) { opacity: .28; }
+.sm-svg.focus .arc:not(.on) { opacity: .3; }
+.sm-svg.focus .center { opacity: .5; }
+
+@media (max-width: 1000px) {
+  .sm-grid { grid-template-columns: minmax(0, 1fr); }
+  .sm-panel { position: static; }
+  .sm-canvas { max-width: none; overflow-x: auto; overscroll-behavior-x: contain; }
+  .sm-svg { min-width: 680px; }
+}
+@media (max-width: 640px) {
+  .sm-tools .seg { flex-wrap: wrap; border-radius: var(--r-md); }
+  .sm-gg { grid-template-columns: 1fr; }
+}
+.sm-svg .chev { fill: none; stroke: var(--blue); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
