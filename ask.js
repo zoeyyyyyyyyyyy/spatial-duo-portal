@@ -96,7 +96,7 @@
     box.width = innerWidth; box.height = innerHeight; document.body.classList.add('pick-figure');
     label('Cancel selection');
   };
-  addEventListener('keydown', e => { if (e.key === 'Escape') { stopPicking(); openPanel(false); el('spot').hidden = true; } });
+  addEventListener('keydown', e => { if (e.key === 'Escape') { stopPicking(); openPanel(false); clearMark(); } });
   box.onpointerdown = e => { box.setPointerCapture(e.pointerId); points = [[e.clientX, e.clientY]]; };
   function trace(ctx, vertices) { ctx.beginPath(); vertices.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.closePath(); }
   box.onpointermove = e => {
@@ -126,7 +126,9 @@
       const ctx = canvas.getContext('2d'); ctx.fillStyle = 'white'; ctx.fillRect(0, 0, w, h);
       trace(ctx, vertices.map(([px, py]) => [px - x, py - y])); ctx.clip(); ctx.drawImage(capture, 0, 0);
       select('Circled area', node);
-      selectedRect = { x: x + scrollX, y: y + scrollY, w, h };
+      selectedNode = node.closest('figure,table,p,li,article,section') || node;
+      const r = selectedNode.getBoundingClientRect();
+      selectedRect = { x: (x - r.left) / r.width, y: (y - r.top) / r.height, w: w / r.width, h: h / r.height };
       shot = canvas.toDataURL('image/jpeg', .76);
       renderSource();
     } catch (error) {
@@ -135,23 +137,48 @@
     }
     openPanel(true);
   };
-  function spotlight(node, rect) {
-    const spot = el('spot');
-    if (rect) {
-      scrollTo({ top: Math.max(0, rect.y - (innerHeight - rect.h) / 2), behavior: 'instant' });
-      Object.assign(spot.style, { left: (rect.x - scrollX) + 'px', top: (rect.y - scrollY) + 'px', width: rect.w + 'px', height: rect.h + 'px' });
-      spot.hidden = false; return;
-    }
+
+  // ---- Evidence mark: a frame laid on the page itself, so it scrolls and resizes with what it marks ----
+  const spot = el('spot');
+  let marked = null; // { node, part }: part is a circled area, as fractions of the node's box
+  function placeMark() {
+    if (!marked) return;
+    const r = marked.node.getBoundingClientRect(), p = marked.part, pad = p ? 0 : 10;
+    spot.hidden = !marked.node.isConnected || !r.width || !r.height;
+    if (spot.hidden) return;
+    const left = Math.max(4, r.left + (p ? p.x * r.width : 0) - pad);
+    const right = Math.min(document.documentElement.clientWidth - 4, r.left + (p ? (p.x + p.w) * r.width : r.width) + pad);
+    Object.assign(spot.style, {
+      left: left + scrollX + 'px', width: right - left + 'px',
+      top: r.top + (p ? p.y * r.height : 0) - pad + scrollY + 'px', height: (p ? p.h : 1) * r.height + 2 * pad + 'px',
+    });
+  }
+  const markWatch = new ResizeObserver(placeMark);
+  function clearMark() {
+    if (!marked) return;
+    marked = null; markWatch.disconnect(); spot.hidden = true;
+    if (!picking) label('Ask AI');
+  }
+  // "Show in page": the panel steps aside, the page moves to the evidence, and the bar leads back to the answer.
+  function showInPage(node, part) {
+    clearMark();
     let folded = false;
     for (let d = node.closest('details'); d; d = d.parentElement.closest('details')) if (!d.open) d.open = folded = true;
-    if (folded) return void setTimeout(() => spotlight(node), 500); // scroll once the experiment has unfolded
-    node = node.matches('section,main,.alg-block,.exp') ? (node.querySelector('.bigstats,table,p') || node) : node;
-    node.scrollIntoView({ block: 'center', behavior: 'instant' });
-    const r = node.getBoundingClientRect();
-    Object.assign(spot.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' });
-    spot.hidden = false;
+    openPanel(false);
+    el('toggle').focus({ preventScroll: true });
+    label('Back to answer');
+    const target = !part && node.matches('section,main,.alg-block,.exp,.finding') ? node.querySelector('.finding-text,.bigstats,table,p') || node : node;
+    marked = { node: target, part };
+    const reveal = () => {
+      if (marked?.node !== target) return;
+      placeMark(); markWatch.observe(target); markWatch.observe(document.body);
+      const r = spot.getBoundingClientRect(), top = 80, room = innerHeight - top - 88; // clear of the menu and the bar
+      scrollBy({ top: r.top - top - Math.max(0, (room - r.height) / 2), behavior: 'instant' });
+    };
+    folded ? setTimeout(reveal, 500) : reveal(); // wait until the experiment has unfolded
   }
-  document.addEventListener('pointerdown', e => { if (!bar.contains(e.target)) el('spot').hidden = true; });
+  document.addEventListener('click', e => { if (!bar.contains(e.target)) clearMark(); });
+  document.addEventListener('ask:open', () => { if (!picking) label('Ask AI'); });
 
   // ---- Composer: auto-growing question, Enter to send, send turns into stop while waiting ----
   const history = [];
@@ -225,12 +252,24 @@
     const project = [main.querySelector('.hero'), main.querySelector('.setup-facts'), document.getElementById('progress'),
       document.getElementById('held-out'), document.getElementById('scene1-holdout')].map(n => readText(n).slice(0, 1500)).filter(Boolean);
     return [excerpt.slice(0, 4500), ...project,
-      'LL2 held-out check, 96 local perturbation trials per method: all wall faces A 2 B 0; straight walls A 96 B 38; straight walls plus free space A 38 B 73. These are repeated starts on two walks, not 96 independent routes. Whole-floor localization remains unresolved. The plan is 0.156 m per pixel. Door candidates were 1.3–3.6 m from ARKit doors; no door term was added.'
+      'LL2 held-out check, 96 local perturbation trials per method: all wall faces A 2 B 0; straight walls A 96 B 38; straight walls plus free space A 38 B 73. Both phones together, straight walls: 81. So with straight walls one LiDAR (Phone A, 96) did better than both together (81), and both together did better than Phone B alone (38): adding the second LiDAR did not beat the better single one. These are repeated starts on two walks, not 96 independent routes. Whole-floor localization remains unresolved. The plan is 0.156 m per pixel. Door candidates were 1.3–3.6 m from ARKit doors; no door term was added.'
     ].join('\n');
   }
 
-  async function submit(question, shown = question) {
+  // Where on the page the answer to a typed question is written.
+  const TOPICS = [
+    [/\brig\b|hardware|tmf|esp32|raspberry|\bpi\b|gyro|\btof\b|硬件|树莓派|陀螺/i, 'sensor-rig'],
+    [/landmark|地标/i, 'door-check'],
+    [/side wall|\btie\b|侧墙/i, 'side-wall-gate'],
+    [/phone b|wall|墙/i, 'held-out'],
+    [/sensor|lidar|camera|传感器|雷达|相机|摄像/i, 'rq1'],
+  ];
+  const topicOf = question => TOPICS.find(([words]) => words.test(question))?.[1] || 'progress';
+
+  // `shown` is what the visitor pressed or typed; `about` names the part of the page a prepared question is about.
+  async function submit(question, shown = question, about = '') {
     if (busy) return;
+    clearMark();
     const id = ++generation;
     el('welcome').hidden = true;
     el('status').textContent = '';
@@ -247,10 +286,10 @@
     const thinking = setTimeout(() => { panel.dataset.phase = 'thinking'; }, Math.min(850, words.length * 70));
     let timedOut = false;
     const limit = setTimeout(() => { timedOut = true; controller.abort(); }, 60000);
-    const relevant = selectedNode || (/\brig\b|hardware|tmf|esp32|raspberry|\bpi\b|gyro|tof|硬件|传感器|树莓派|陀螺/i.test(question) ? document.getElementById('sensor-rig') : null) || (/phone b|wall|墙/i.test(question) ? (/tie|side wall|侧墙/i.test(question) ? document.getElementById('side-wall-gate') : document.getElementById('held-out')) : document.getElementById('progress')) || main;
+    const relevant = selectedNode || document.getElementById(about || topicOf(question)) || main;
     const focusRect = selectedRect;
     try {
-      const payload = { prompt: ['Answer in the question language. Give one short finding followed by at most three separate bullet lines: evidence, meaning, limitation. Use at most 100 words unless details are explicitly requested.', readText(relevant).slice(0, 1400), section || 'Research portal', evidence(), 'Previous exchange:', history.slice(-2).join('\n').slice(-2000), 'Question:', question].join('\n').slice(0, 13950) };
+      const payload = { prompt: ['Answer in the language of: “' + shown + '”. Give one short finding followed by at most three separate bullet lines: evidence, meaning, limitation. Use at most 100 words unless details are explicitly requested. Counts out of 96 are successful tries, so a higher count is better; check the direction of every comparison before you write it.', readText(relevant).slice(0, 1400), section || 'Research portal', evidence(), 'Previous exchange:', history.slice(-2).join('\n').slice(-2000), 'Question:', question].join('\n').slice(0, 13950) };
       if (shot) payload.image = shot;
       else if (image?.naturalWidth) {
         const canvas = document.createElement('canvas');
@@ -277,9 +316,8 @@
           copied = setTimeout(() => setButton(copy, 'copy', 'Copy'), 1600);
         } catch { el('status').textContent = 'Copy is blocked here. Select the answer text instead.'; }
       });
-      actions.append(ghost('locate', 'Show in page', () => spotlight(relevant, focusRect)), copy);
-      history.push(question, data.answer);
-      if (!panel.hidden) spotlight(relevant, focusRect);
+      actions.append(ghost('locate', 'Show in page', () => showInPage(relevant, focusRect)), copy);
+      history.push(shown, data.answer);
       // Keep the question in view so the answer reads from its first line.
       requestAnimationFrame(() => scrollThread(Math.max(0, asked.offsetTop - 10)));
     } catch (error) {
@@ -296,7 +334,7 @@
         note.textContent = timedOut ? 'No answer after 60 seconds.' : error.name === 'Error' ? error.message : 'Could not reach the assistant.';
         const actions = document.createElement('div');
         actions.className = 'ask-actions';
-        actions.append(ghost('retry', 'Try again', () => { asked.remove(); wait.remove(); submit(question, shown); }));
+        actions.append(ghost('retry', 'Try again', () => { asked.remove(); wait.remove(); submit(question, shown, about); }));
         wait.replaceChildren(note, actions);
         scrollThread(thread.scrollHeight);
       }
@@ -312,20 +350,23 @@
     history.length = 0;
     thread.querySelectorAll('.turn').forEach(turn => turn.remove());
     el('welcome').hidden = false;
-    el('status').textContent = ''; el('spot').hidden = true;
+    el('status').textContent = ''; clearMark();
     delete panel.dataset.phase;
     input.value = '';
     unattach();
     input.focus();
   };
-  const starterQuestions = {
-    'Does it work for both phones?': 'Explain the held-out Phone B local lock test on the same two walks. Give the Phone A and Phone B counts out of 96 for straight walls and for walls plus free space. Each mounting configuration includes BOTH phones.',
-    'Why not use doors as landmarks?': 'Why did the door-anchor experiment on the LL2 floor plan fail? Explain the plan resolution and nearest candidate distances.',
-    'Which sensors work best?': 'The research question is which combination and arrangement of sensors works best for finding the way inside. Two iPhones, each with one LiDAR and one camera, are only the first setup. One LiDAR alone was tested against two on the same walks: starting near a known door, Phone A alone 96 of 96, Phone B alone 38 of 96, both together 81 of 96. Explain what one LiDAR can do, what the second one added, and what is still untested, such as the second camera by itself.'
+  // Prepared questions, found by key: a translated page changes the words on the buttons.
+  const starters = {
+    sensors: { about: 'rq1', ask: 'The research question is which combination and arrangement of sensors works best for finding the way inside. Two iPhones, each with one LiDAR and one camera, are only the first setup. One LiDAR alone was tested against two on the same walks: starting near a known door, Phone A alone 96 of 96, Phone B alone 38 of 96, both together 81 of 96. So the best single LiDAR did better than the two together; do not say that two work best. Explain what one LiDAR can do, what the second one added, and what is still untested, such as the second camera by itself.' },
+    phones: { about: 'held-out', ask: 'Explain the held-out Phone B local lock test on the same two walks. Give the Phone A and Phone B counts out of 96 for straight walls and for walls plus free space. Each mounting configuration includes BOTH phones.' },
+    doors: { about: 'door-check', ask: 'Why did the door-anchor experiment on the LL2 floor plan fail? Explain the plan resolution and nearest candidate distances.' },
   };
   el('prompts').onclick = e => {
     const button = e.target.closest('button');
-    if (button) submit(starterQuestions[button.textContent] || button.textContent, button.textContent);
+    if (!button) return;
+    const { ask, about } = starters[button.dataset.ask];
+    submit(ask, button.textContent.trim(), about);
   };
   sync();
 })();

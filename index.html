@@ -17,10 +17,10 @@
   <script type="module" src="benchmark.js?v=20261209e"></script>
   <script type="module" src="home.js?v=20261209i"></script>
   <script defer src="device-labels.js?v=20261205j"></script>
-<link rel="stylesheet" href="ask.css?v=liquid2">
+<link rel="stylesheet" href="ask.css?v=20261209l">
 <script defer src="vendor/html2canvas.min.js?v=2"></script>
-<script defer src="ask-liquid.js?v=liquid2"></script>
-<script defer src="ask.js?v=liquid7"></script>
+<script defer src="ask-liquid.js?v=20261209l"></script>
+<script defer src="ask.js?v=20261209l"></script>
 <meta name="portal-ask-endpoint" content="https://spatial-duo-ask.zoeartcenter.workers.dev/ask">
 </head>
 <body>
@@ -724,13 +724,12 @@
 <section id="ask-panel" hidden role="dialog" aria-label="Ask AI about this research"><div class="ask-content">
 <div id="ask-light" aria-hidden="true"></div>
 <header class="ask-head"><div class="ask-title"><b>Ask AI</b><span id="ask-location">Spatial Duo research</span></div><button type="button" class="ask-ghost" id="ask-new" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9"/></svg>New chat</button><button type="button" class="ask-icon" id="ask-close" aria-label="Close Ask AI" title="Close (Esc)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg></button></header>
-<div id="ask-thread" role="log" aria-label="Conversation"><div id="ask-welcome"><h2>Ask about this research</h2><p>Answers draw on the portal's experiments. Select text, or circle a figure with the lasso, to ask about it.</p><div id="ask-prompts"><button type="button">Which sensors work best?</button><button type="button">Does it work for both phones?</button><button type="button">Why not use doors as landmarks?</button></div></div></div>
+<div id="ask-thread" role="log" aria-label="Conversation"><div id="ask-welcome"><h2>Ask about this research</h2><p>Answers draw on the portal's experiments. Select text, or circle a figure with the lasso, to ask about it.</p><div id="ask-prompts"><button type="button" data-ask="sensors">Which sensors work best?</button><button type="button" data-ask="phones">Does it work for both phones?</button><button type="button" data-ask="doors">Why not use doors as landmarks?</button></div></div></div>
 <p id="ask-status" role="status"></p>
 <form id="ask-form"><div id="ask-source" hidden><img id="ask-preview" hidden alt=""><span class="ask-quote"><span id="ask-excerpt"></span><small id="ask-from"></small></span><button type="button" class="ask-icon" id="ask-unattach" aria-label="Remove selected evidence" title="Remove"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 5l6 6M11 5l-6 6"/></svg></button></div><div class="ask-row"><button type="button" class="ask-icon" id="ask-region" aria-label="Circle an area on the page" title="Circle an area on the page"><svg viewBox="0 0 16 16" aria-hidden="true"><ellipse cx="8" cy="7" rx="5.5" ry="4.25" stroke-dasharray="2.4 2"/><path d="M5.3 10.5c-.7 1.2-.5 2.4.5 3.1"/></svg></button><textarea id="ask-question" rows="1" enterkeyhint="send" aria-label="Your question" placeholder="Ask about this research…" maxlength="1800"></textarea><button id="ask-run" type="submit" aria-label="Send" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 12.5v-9M4 7.5l4-4 4 4"/></svg></button></div></form>
 </div></section></aside>
 <script type="module" src="portal.js?v=20261209g"></script>
 <script type="module" src="depth-benchmark.js?v=20261209e"></script>
 <script type="module" src="algorithm.js?v=20261209e"></script>
-<script defer src="vendor/listen-beam.js?v=1"></script>
 </body>
 </html>

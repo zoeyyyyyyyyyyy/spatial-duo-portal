@@ -227,6 +227,14 @@ Section `#qa`, after the timeline and before the references. Each question is a 
 - **`.clues`:** one frame with numbered clues. A `.seg` removes one thing at a time. Clues that are gone are struck through.
 - Say what a company does only when a page it or a named publication wrote says so, and link that page.
 
+### Ask AI panel
+
+- Files: `ask.js` (questions, evidence, answers), `ask-liquid.js` (how the panel opens and closes), `ask.css`.
+- Nothing in the panel redraws while it is at rest. The warm light moves only while an answer is on its way, and only with `transform` and `opacity`. Never animate it with a canvas, a blur or a script that runs every frame.
+- An answer never moves the page. "Show in page" closes the panel, scrolls to the evidence and frames it; the bar then reads "Back to answer".
+- The frame (`#ask-spot`) sits in page coordinates and follows the size of what it marks. Don't make it `position: fixed`, and don't dim the rest of the page.
+- Prepared questions are found by `data-ask`, not by the words on the button, because browsers translate those words. Each one names the part of the page its answer comes from.
+
 ### Location replay
 
 `mountReplay(root, { out, dataset, base })` from `replay.js`. `only`, `title` and `names` trim it for the Walk section (`watch.js`), and it returns `play(from, to, rate)`:

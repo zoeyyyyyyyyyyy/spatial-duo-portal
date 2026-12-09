@@ -39,6 +39,7 @@
   scrim.id = 'ask-scrim';
   scrim.hidden = true;
   bar.prepend(liquid, scrim);
+  const merge = liquid.querySelector('g');
   const blob = liquid.querySelector('.ask-surface'), source = liquid.querySelector('.ask-source');
   const attrs = (node, values) => { for (const k in values) node.setAttribute(k, values[k]); };
 
@@ -207,6 +208,9 @@
       panel.inert = p < .8;
       return;
     }
+    // Settled open: a plain rounded rectangle, with nothing left to blur or clip.
+    const still = progress === 1 && destination === 1 && !velocity;
+    still ? merge.removeAttribute('filter') : merge.setAttribute('filter', 'url(#ask-merge)');
     const w = panel.offsetWidth, h = panel.offsetHeight, size = Math.max(0, progress);
     const bw = 44 + (w - 44) * size, bh = 44 + (h - 44) * size;
     const cx = origin + (w / 2 - origin) * size, bottom = h + (GAP + 26) * (1 - size);
@@ -231,7 +235,7 @@
     panel.style.setProperty('--ask-reveal', smooth((p - .7) / .28));
     panel.style.setProperty('--ask-y', ty + 'px');
     panel.style.setProperty('--ask-scale', s);
-    panel.style.setProperty('--ask-clip', `inset(${Math.max(0, ly(y))}px ${Math.max(0, w - lx(x + bw))}px ${Math.max(0, h - ly(y + bh))}px ${Math.max(0, lx(x))}px round ${r / s}px)`);
+    panel.style.setProperty('--ask-clip', still ? 'none' : `inset(${Math.max(0, ly(y))}px ${Math.max(0, w - lx(x + bw))}px ${Math.max(0, h - ly(y + bh))}px ${Math.max(0, lx(x))}px round ${r / s}px)`);
     panel.inert = p < .8;
   }
 
@@ -275,6 +279,7 @@
     focusAfter ||= pin && !coarse.matches;
     if (panel.hidden) {
       panel.hidden = false;
+      document.dispatchEvent(new CustomEvent('ask:open'));
       if (sheet.matches) { scrim.hidden = false; document.body.classList.add('ask-sheet-open'); }
       else liquid.removeAttribute('hidden');
       place(); paint();
