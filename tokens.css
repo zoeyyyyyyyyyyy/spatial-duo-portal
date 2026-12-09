@@ -35,6 +35,8 @@
   /* ---- Devices (the two phones; same everywhere) ------------------------- */
   --zoe: #f2762e;
   --lisa: #e0438f;
+  --scan-floor: #c3d3ea;   /* dots of a scan: floor */
+  --scan-wall: #8fabd1;    /* dots of a scan: walls. Recognized things use --blue */
   --orange: #bd6528;       /* legacy accent from the deck, figures only */
 
   /* ---- 3D stage (dark) --------------------------------------------------- */
@@ -48,16 +50,16 @@
 
   /* ---- Type -------------------------------------------------------------- */
   --font: "DM Sans", system-ui, -apple-system, sans-serif;
-  --fs-display: clamp(56px, 7.4vw, 112px);   /* hero h1 */
-  --fs-h2: clamp(36px, 5vw, 72px);           /* section titles */
+  --fs-display: clamp(46px, 7.3vw, 104px);   /* hero h1 */
+  --fs-h2: clamp(32px, 3.7vw, 52px);         /* section titles */
   --fs-h3: clamp(22px, 2.2vw, 30px);
   --fs-stat: clamp(32px, 3.6vw, 52px);       /* big numbers */
   --fs-body: 17px;
   --fs-ui: 15px;                              /* controls, table cells */
   --fs-small: 14px;
   --fs-caption: 13px;
-  --fs-label: 12px;                           /* uppercase labels */
-  --tracking-tight: -.045em;                  /* large headings */
+  --fs-label: 12.5px;                         /* table heads, small labels; never all caps */
+  --tracking-tight: -.016em;                  /* large headings */
 
   /* ---- Space & layout ---------------------------------------------------- */
   --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;
@@ -72,6 +74,7 @@
   --r-md: 14px;   /* inner panels, tables */
   --r-lg: 16px;   /* cards */
   --r-xl: 18px;   /* section cards, viewers */
+  --r-stage: 28px; /* the soft gray stage under something you can play with */
   --radius: var(--r-xl);
   --r-pill: 999px;
 

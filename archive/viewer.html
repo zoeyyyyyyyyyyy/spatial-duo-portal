@@ -5,7 +5,7 @@
 <link rel="icon" href="../favicon.ico?v=2" sizes="32x32"><link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2">
 <title>Scan comparison</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap">
-<link rel="stylesheet" href="../tokens.css?v=20261205j">
+<link rel="stylesheet" href="../tokens.css?v=20261209e">
 <link rel="stylesheet" href="../viewer.css?v=20261205j">
 <style>
   #models { --zoe-color: var(--zoe); --lisa-color: var(--lisa); }
@@ -48,12 +48,12 @@
     <button id="reset" type="button" hidden>Reset view</button><button id="expand" type="button" hidden>Expand</button>
   </div>
   <div class="views">
-    <div id="left" class="viewport"><h3 id="leftTitle" class="vk-title">Previous alignment</h3></div>
-    <div id="right" class="viewport"><h3 id="rightTitle" class="vk-title">Continuous joint alignment</h3></div>
+    <div id="left" class="viewport"><h3 id="leftTitle" class="vk-title">Lined up the old way</h3></div>
+    <div id="right" class="viewport"><h3 id="rightTitle" class="vk-title">Lined up the new way</h3></div>
   </div>
-  <p class="vk-foot"><span id="loadStatus" role="status">Loading recorded data…</span><span>Both views move together · hide a phone to see what it added</span></p>
+  <p class="vk-foot"><span id="loadStatus" role="status">Loading recorded data…</span><span>Both views move together. Hide a phone to see what it added.</span></p>
   <div class="takeaway"><span id="verdict"></span><p id="metricExplanation"></p></div>
-  <details><summary>What changed, and what this number does not prove</summary><p id="methodDetail"></p><p>Both panes use the same point samples for the selected recording. Parallel and 60° recordings use different sampling densities and are not controlled side-by-side angle experiments in this viewer. Lower residuals within evaluated overlap do not prove absolute position accuracy or completeness. The 60° fits used even keyframes; odd keyframes were held out, but belong to the same walk and are temporally correlated.</p><p><a href="data/sixty-verification.json" download>Download 60° verification metrics</a></p></details>
+  <details><summary>What changed, and what this does not prove</summary><p id="methodDetail"></p><p>Both panes use the same point samples for the selected recording. Parallel and 60° recordings use different sampling densities and are not controlled side-by-side angle experiments in this viewer. Lower residuals within evaluated overlap do not prove absolute position accuracy or completeness. The 60° fits used even keyframes; odd keyframes were held out, but belong to the same walk and are temporally correlated.</p><p><a href="data/sixty-verification.json" download>Download 60° verification metrics</a></p></details>
 </section>
 <script type="importmap">{"imports":{"three":"../vendor/three.module.js","orbit":"../vendor/OrbitControls.js"}}</script>
 <script>

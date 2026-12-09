@@ -222,7 +222,7 @@
     return (n.closest('details:not([open])') ? n.textContent : n.innerText).replace(/\s+/g, ' ').trim();
   };
   function evidence() {
-    const project = [main.querySelector('.hero'), document.getElementById('progress'),
+    const project = [main.querySelector('.hero'), main.querySelector('.setup-facts'), document.getElementById('progress'),
       document.getElementById('held-out'), document.getElementById('scene1-holdout')].map(n => readText(n).slice(0, 1500)).filter(Boolean);
     return [excerpt.slice(0, 4500), ...project,
       'LL2 held-out check, 96 local perturbation trials per method: all wall faces A 2 B 0; straight walls A 96 B 38; straight walls plus free space A 38 B 73. These are repeated starts on two walks, not 96 independent routes. Whole-floor localization remains unresolved. The plan is 0.156 m per pixel. Door candidates were 1.3–3.6 m from ARKit doors; no door term was added.'
@@ -319,8 +319,8 @@
     input.focus();
   };
   const starterQuestions = {
-    'What did Phone B reveal?': 'Explain the held-out Phone B local lock test on the same two walks. Give the Phone A and Phone B counts out of 96 for straight walls and for walls plus free space. Each mounting configuration includes BOTH phones.',
-    'Why skip door matching?': 'Why did the door-anchor experiment on the LL2 floor plan fail? Explain the plan resolution and nearest candidate distances.',
+    'Does it work for both phones?': 'Explain the held-out Phone B local lock test on the same two walks. Give the Phone A and Phone B counts out of 96 for straight walls and for walls plus free space. Each mounting configuration includes BOTH phones.',
+    'Why not use doors as landmarks?': 'Why did the door-anchor experiment on the LL2 floor plan fail? Explain the plan resolution and nearest candidate distances.',
     'Why two phones?': 'What can two differently oriented phones observe, and what has the experiment actually verified about floor-plan localization?'
   };
   el('prompts').onclick = e => {

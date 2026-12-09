@@ -13,7 +13,7 @@ const setPop=open=>{displayPop.hidden=!open;displayBtn.setAttribute('aria-expand
 displayBtn.addEventListener('click',e=>{e.stopPropagation();setPop(displayPop.hidden)});
 document.addEventListener('click',e=>{if(!displayPop.hidden&&!e.target.closest('.vk-pop'))setPop(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!displayPop.hidden){setPop(false);displayBtn.focus()}});
-let detailState='Loading high-density measurements';
+let detailState='Loading the full scan';
 const samples=new WeakMap();
 let devices, views = [];
 const alignments=new Map();
@@ -45,14 +45,14 @@ function updateControls(){
   for(const r of [density,size])r.style.setProperty('--fill',(100*(r.value-r.min)/(r.max-r.min))+'%');
   let count=0;
   for(const d of Object.values(devices))count+=drawCount(samples.get(d),Number(density.value));
-  detail.textContent=detailState+' · '+count.toLocaleString()+' points shown';
+  detail.textContent=detailState+'. '+count.toLocaleString()+' shown.';
   for(const view of views)view.draw();
 }
 async function loadDetail(model,modelURL){
   try{
     const entries=model.detailLayers||(await load('dense/manifest.json'))[key];
     const base=new URL(model.detailLayers?modelURL:'dense/',location.href);
-    if(!entries){detailState='Original preview density';return}
+    if(!entries){detailState='Preview';return}
     const all=await Promise.all(Object.entries(devices).map(async([id,d])=>{
       const entry=entries[id];
       if(!entry)throw Error('Device missing');
@@ -61,8 +61,8 @@ async function loadDetail(model,modelURL){
       return [d,prepareSamples(await response.arrayBuffer(),entry)];
     }));
     for(const [device,points] of all)samples.set(device,points);
-    detailState='Measured cloud · 3 cm voxels';
-  }catch{detailState='High-density file unavailable · showing preview'}
+    detailState='Measured points, one per 3 cm cube';
+  }catch{detailState='The full scan did not load. This is a preview'}
   finally{updateControls()}
 }
 function makePanel(title,items,alignment){
@@ -118,11 +118,11 @@ function show(){
     const layers=Object.values(devices).sort((a,b)=>Number(a.name!=='Zoe')-Number(b.name!=='Zoe'));
     const alignment=alignments.get(mode.value);
     if(alignment)makePanel(mode.selectedOptions[0].textContent,layers,alignment);
-    else for(const d of layers)makePanel(d.name+' · local coordinates',[d],null);
-    status.textContent=alignment?.note || (outdoor&&!currentOutdoor?'Separate device coordinates. Zoe’s path begins after the initial tracking reset.':'Each phone in its own coordinate frame.');
+    else for(const d of layers)makePanel(d.name,[d],null);
+    status.textContent=alignment?.note || (outdoor&&!currentOutdoor?'Each phone’s scan on its own. Phone A lost track at the start, so its path begins a little later.':'Each phone’s scan on its own, before we join them.');
     for(const b of modes.children)b.setAttribute('aria-checked',b.dataset.v===mode.value);
     document.querySelector('#export').hidden=!alignment;
-  }catch{status.textContent='3D rendering is unavailable in this browser. Try a WebGL-capable browser.'}
+  }catch{status.textContent='This browser cannot show 3D. Try another one.'}
   resize();
 }
 function addAlignment(key,title,fit,note){
@@ -174,24 +174,24 @@ try{
       const cuts=[0,...new Set((d.breaks||[]).filter(i=>i>0&&i<d.trajectory.length).sort((a,b)=>a-b)),d.trajectory.length];
       d.trackSegments=cuts.slice(1).map((end,i)=>d.trajectory.slice(cuts[i],end));
     }));
-    detailState='Color depth measurements · complete walk';
+    detailState='Color and depth from the complete walk';
   }else{
     devices=model.devices;
     for(const d of Object.values(devices))samples.set(d,prepareSamples(d.points));
   }
-  mode.add(new Option('Separate devices','pair'));
+  mode.add(new Option('Each phone by itself','pair'));
   const legacyFit=matrix=>({matrix,source:'Lisa',target:'Zoe'});
   const reg=model.registration;
   if(currentOutdoor&&['candidate','verified'].includes(reg?.status)&&Array.isArray(reg.matrix)){
     const m=reg.matrix.length===16?Array.from({length:4},(_,i)=>reg.matrix.slice(4*i,4*i+4)):reg.matrix;
     const verified=reg.status==='verified';
-    const note=verified?'Registration passed the held-out check for this walk.':'Tentative registration. Compare the original device views.';
-    if(addAlignment('motion',verified?'Merged · verified':'Merged · tentative',legacyFit(m),note)&&verified)mode.value='motion';
+    const note=verified?'The two scans fit each other on details kept aside for testing.':'We are not sure this fit is right. Compare it with each phone by itself.';
+    if(addAlignment('motion',verified?'Joined and checked':'Joined, not checked yet',legacyFit(m),note)&&verified)mode.value='motion';
   }
   const motion=model.alignment||legacyFit(row?.matrix);
-  const hasMotion=addAlignment('rig','Merged · shared motion',motion,'Estimated from the two walking trajectories.');
+  const hasMotion=addAlignment('rig','Joined by movement',motion,'Lined up by comparing how the two phones moved.');
   const visual=model.visualAlignment||legacyFit(row?.audit?.matrix);
-  const hasVisual=addAlignment('visual','Merged · RGB and depth',visual,'Estimated from image and depth correspondences.');
+  const hasVisual=addAlignment('visual','Joined by pictures and depth',visual,'Lined up by matching details both phones saw.');
   if(outdoor&&hasMotion)mode.value='rig';
   if(outdoor&&hasVisual&&visual.preferred)mode.value='visual';
   const requested=new URLSearchParams(location.search).get('cloud');

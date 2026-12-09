@@ -1,9 +1,10 @@
 // Location replay: the estimated position over time on the floor plan,
 // earlier vs revised estimate, with the offline reference where one exists.
+import { wakeSlider } from './bencho.js?v=20261209e';
 const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 // Colors come from tokens.css so the replay matches the rest of the site.
 const COLORS = { gps: '#a85419', old: css('--gray-est') || '#8a8f99', new: css('--blue') || '#0066dd', ref: css('--green') || '#14945a' };
-const LABELS = { gps: 'Outdoor GPS', old: 'Earlier estimate', new: 'Revised estimate', ref: 'Offline reference' };
+const LABELS = { gps: 'GPS', old: 'Our earlier estimate', new: 'Our estimate now', ref: 'Offline reference' };
 const fmt = t => t.toFixed(1) + ' s';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -55,9 +56,9 @@ function fitBox(d) {
   return [x, y, w, h];
 }
 
-const entryText = e => !e || e.state === 'none' ? 'Searching for an entrance'
-  : e.state === 'confirmed' ? `Entered via door ${e.door}` : `Candidate door ${e.door || (e.candidates || []).join(' / ') || '—'}`;
-const hintText = h => !h ? 'No junction cue yet' : h.state === 'issue' ? `Junction cue issued at ${fmt(h.t)}` : `Cue withdrawn at ${fmt(h.t)}`;
+const entryText = e => !e || e.state === 'none' ? 'Still outside, looking for an entrance'
+  : e.state === 'confirmed' ? `Came in through door ${e.door}` : `Possible door: ${e.door || (e.candidates || []).join(' or ') || 'none'}`;
+const hintText = h => !h ? 'No turn found yet' : h.state === 'issue' ? `Found a place to turn at ${fmt(h.t)}` : `Took the turn back at ${fmt(h.t)}, not sure enough`;
 
 // `only` limits the layers (the Walk section shows GPS and the current estimate); `title` replaces the heading.
 // Returns { play(from, to, seconds), duration }.
@@ -75,19 +76,19 @@ export function mountReplay(root, { out, dataset, base, gps, only, title, names 
   const events = [];
   for (const k of ['old', 'new'].filter(shown)) {
     for (const e of d.entries[k]) if (e.state !== 'none' && e.t > 0) events.push({ k, t: e.t, kind: e.state === 'confirmed' ? 'door' : 'cand', text: entryText(e) });
-    for (const h of d.hints[k]) events.push({ k, t: h.t, kind: h.state === 'issue' ? 'cue' : 'drop', text: h.state === 'issue' ? 'Junction cue issued' : 'Cue withdrawn' });
+    for (const h of d.hints[k]) events.push({ k, t: h.t, kind: h.state === 'issue' ? 'cue' : 'drop', text: h.state === 'issue' ? 'Found a place to turn' : 'Took the turn back' });
   }
 
   root.innerHTML = `
   <div class="rp">
     <div class="rp-head">
-      <div><span class="kicker">Location replay</span><h3>${title || 'Where did the system think the courier was?'}</h3></div>
+      <h3>${title || 'Where the software thought we were'}</h3>
       <div class="rp-layers" role="group" aria-label="Layers">
-        ${layers.map(k => `<button type="button" class="rp-layer" data-k="${k}" aria-pressed="true" style="--c:${COLORS[k]}"><i class="sw ${k}"></i>${nameOf(k)}${d.tracks[k].length ? '' : ' · no output'}</button>`).join('')}
+        ${layers.map(k => `<button type="button" class="rp-layer" data-k="${k}" aria-pressed="true" style="--c:${COLORS[k]}"><i class="sw ${k}"></i>${nameOf(k)}${d.tracks[k].length ? '' : ' (no result)'}</button>`).join('')}
       </div>
     </div>
     <div class="rp-stage">
-      <svg class="rp-map" viewBox="${vx} ${vy} ${vw} ${vh}" role="img" aria-label="Floor plan with estimated positions over time">
+      <svg class="rp-map" viewBox="${vx} ${vy} ${vw} ${vh}" role="img" aria-label="Floor plan with the estimated position over time">
         <defs><filter id="rp-mute"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".5"/></feComponentTransfer></filter></defs>
         <rect x="${vx}" y="${vy}" width="${vw}" height="${vh}" fill="#fafafa"/>
         <image href="${d.map.href}" width="${d.map.w}" height="${d.map.h}" filter="url(#rp-mute)"/>
@@ -107,7 +108,7 @@ export function mountReplay(root, { out, dataset, base, gps, only, title, names 
   </div>`;
 
   const $ = s => root.querySelector(s);
-  const svg = $('.rp-map'), live = $('.rp-live'), slider = $('.rp-scrub'), play = $('.rp-play');
+  const svg = $('.rp-map'), live = $('.rp-live'), slider = $('.rp-scrub'), play = $('.rp-play'), wake = wakeSlider(slider);
 
   /* static layers: doors and the whole path, faint */
   $('.rp-doors').innerHTML = Object.entries(d.doors).map(([id, [x, y]]) =>
@@ -125,7 +126,7 @@ export function mountReplay(root, { out, dataset, base, gps, only, title, names 
   function draw() {
     const t = Number(slider.value);
     $('.rp-time').textContent = fmt(t) + ' / ' + fmt(d.duration);
-    slider.style.setProperty('--fill', (100 * t / d.duration) + '%');
+    wake();
     let html = '';
     for (const k of layers) {
       if (!on[k]) continue;
@@ -164,8 +165,8 @@ export function mountReplay(root, { out, dataset, base, gps, only, title, names 
           <div class="rp-bar ${k === better ? 'best' : ''}"><span>${nameOf(k)}</span><b style="--w:${100 * vals[k].v / max}%;--c:${COLORS[k]}"></b><strong>${vals[k].text}${k === better ? '<em>better</em>' : ''}</strong></div>`).join('')}
           <p>${tip}</p></div>`;
       };
-      return row('Frames placed in the reference hall', x => ({ v: x.hit / x.n, text: x.hit + ' / ' + x.n }), 'high', '', 'Higher is better. Hall membership uses the offline reference.')
-        + row('Mean distance to the offline reference', x => ({ v: x.mean, text: x.mean.toFixed(1) + ' m' }), 'low', 'm', 'Lower is better. The reference was computed offline; positions were not surveyed.');
+      return row('Moments when it put us in the right hall', x => ({ v: x.hit / x.n, text: x.hit + ' / ' + x.n }), 'high', '', 'Higher is better. The right hall comes from the path worked out afterwards.')
+        + row('Average distance from the path worked out afterwards', x => ({ v: x.mean, text: x.mean.toFixed(1) + ' m' }), 'low', 'm', 'Lower is better. Nobody surveyed that path on site.');
     }
     return ['old', 'new'].filter(shown).map(k => {
       const entry = d.entries[k].filter(e => e.t <= t).at(-1), hint = d.hints[k].filter(h => h.t <= t).at(-1);
@@ -175,7 +176,7 @@ export function mountReplay(root, { out, dataset, base, gps, only, title, names 
         <h4><i class="sw ${k}"></i>${nameOf(k)}</h4>
         <p class="st ${state}">${entryText(entry)}</p>
         <p class="st ${hint?.state === 'issue' ? 'cue' : 'idle'}">${hintText(hint)}</p>
-        <small>${conf ? 'Entrance confirmed at ' + fmt(conf.t) : 'Entrance never confirmed'} · ${d.hints[k].filter(h => h.state === 'issue').length} cues, ${d.hints[k].filter(h => h.state === 'withdraw').length} withdrawn</small>
+        <small>On the whole walk: ${conf ? 'it noticed the entrance at ' + fmt(conf.t) : 'it never noticed the entrance'}, found ${d.hints[k].filter(h => h.state === 'issue').length} places to turn and took back ${d.hints[k].filter(h => h.state === 'withdraw').length}.</small>
       </div>`;
     }).join('');
   }

@@ -10,21 +10,21 @@ function alignment(rig) {
   const missing = rig.filter(r => !Number.isFinite(r.audit?.after));
   const max = Math.max(...verified.map(r => r.audit.after));
   const name = r => (r.mm > 3000 ? '30°' : '60°') + ' / ' + (r.mm % 3000) + ' mm';
-  return `<h4>Held-out alignment error · lower is better</h4>`
+  return `<h4>Gap between the two scans, lower is better</h4>`
     + verified.map((r, i) => row(name(r), 100 * r.audit.after / max, r.audit.after + ' cm', i === 0 ? 'best' : i === verified.length - 1 ? 'worst' : '', i === 0 ? 'Closest' : '')).join('')
     + missing.map(r => row(name(r), 0, 'Not measured', 'na')).join('')
-    + `<small>${verified.length} of ${rig.length} mounts have a held-out measurement. Green marks the closest alignment; red the furthest.</small>`;
+    + `<small>${verified.length} of ${rig.length} mounts have a check on details kept aside for testing. Green is the closest fit, red the loosest.</small>`;
 }
 
 function entrance(e) {
   const lo = e.observedOuterVideoS[0], hi = e.observedOuterVideoS[1];
   const items = [
-    ['GPS baseline', e.estimates.baseline.videoS, 'bad', 'Fired outdoors'],
-    ['Fused confirmation', e.estimates.confirmation.videoS, 'good', 'Inside the vestibule']
+    ['GPS alone', e.estimates.baseline.videoS, 'bad', 'We were still outside'],
+    ['Our software', e.estimates.confirmation.videoS, 'good', 'We were just inside the door']
   ];
   const span = 270; // seconds shown left of the door
   const x = t => 100 * (span + Math.max(-span, Math.min(20, t - lo))) / (span + 20);
-  return `<h4>When did each method say “entered”? · relative to the outer door on video</h4>
+  return `<h4>When did each one say “you are inside”?</h4>
     <div class="offsets">
       <div class="off-axis"><span style="left:${x(lo - 240)}%">−4 min</span><span style="left:${x(lo - 120)}%">−2 min</span><span class="door" style="left:${x(lo)}%">Door crossed<br>${lo.toFixed(1)}–${hi.toFixed(1)} s</span></div>
       ${items.map(([label, t, tone, note]) => {
@@ -33,19 +33,19 @@ function entrance(e) {
         return `<div class="off-row ${tone}"><span class="lbl">${label}<small>${note}</small></span><span class="off-track"><i style="left:${a}%;width:${Math.max(.8, b - a)}%"></i><b style="left:${x(t)}%"></b><u style="left:${x(lo)}%"></u></span><strong>${off}</strong></div>`;
       }).join('')}
     </div>
-    <small>November 29 walk. Video gives an independent crossing interval; the door label itself is not independently verified.</small>`;
+    <small>November 29 walk. The time we crossed the door comes from the video.</small>`;
 }
 
 function revisit(windows) {
   const entries = Object.entries(windows);
   const maxCalls = Math.max(...entries.map(([, r]) => r.verificationCalls));
   const same = new Set(entries.map(([, r]) => r.confirmed)).size === 1;
-  return `<h4>Did extra reference walks help?</h4>
+  return `<h4>Did a second or third earlier walk help?</h4>
     <div class="twocol">
-      <div><h5>Confirmed windows · higher is better</h5>${entries.map(([n, r]) => row(n + ' reference ' + (n === '1' ? 'walk' : 'walks'), 100 * r.confirmed / r.windows, r.confirmed + ' / ' + r.windows, same ? 'flat' : '')).join('')}</div>
-      <div><h5>Verification calls · lower is cheaper</h5>${entries.map(([n, r], i) => row(n + ' reference ' + (n === '1' ? 'walk' : 'walks'), 100 * r.verificationCalls / maxCalls, r.verificationCalls.toLocaleString('en-US'), i === 0 ? 'best' : 'cost', i === 0 ? 'Cheapest' : '')).join('')}</div>
+      <div><h5>Times it recognized the place, higher is better</h5>${entries.map(([n, r]) => row(n + ' earlier ' + (n === '1' ? 'walk' : 'walks'), 100 * r.confirmed / r.windows, r.confirmed + ' / ' + r.windows, same ? 'flat' : '')).join('')}</div>
+      <div><h5>Comparisons it had to make, lower is cheaper</h5>${entries.map(([n, r], i) => row(n + ' earlier ' + (n === '1' ? 'walk' : 'walks'), 100 * r.verificationCalls / maxCalls, r.verificationCalls.toLocaleString('en-US'), i === 0 ? 'best' : 'cost', i === 0 ? 'Cheapest' : '')).join('')}</div>
     </div>
-    <small>${same ? 'Extra walks did not add confirmations but cost up to ' + (maxCalls / entries[0][1].verificationCalls).toFixed(1) + '× more checks. ' : ''}Five held-out walks, three windows each. Place recognition alone does not establish turn accuracy.</small>`;
+    <small>${same ? 'More earlier walks brought no extra matches, and cost up to ' + (maxCalls / entries[0][1].verificationCalls).toFixed(1) + '× more comparisons. ' : ''}Tested on five walks, three moments each. Recognizing the place does not yet mean the directions are right.</small>`;
 }
 
 async function refresh() {

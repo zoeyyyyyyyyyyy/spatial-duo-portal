@@ -9,6 +9,7 @@ The Portal follows the project deck: white, ink and one blue, set in DM Sans. Ev
 - **Chart helpers:** [`viz.js`](viz.js)
 - **Viewer chrome:** [`viewer-kit.js`](viewer-kit.js)
 - **Location replay:** [`replay.js`](replay.js)
+- **Interactive blocks:** [`bencho.js`](bencho.js), put to work in [`home.js`](home.js)
 
 ## Principles
 
@@ -19,14 +20,25 @@ The Portal follows the project deck: white, ink and one blue, set in DM Sans. Ev
 
 ## Page order
 
-The homepage answers "how far does it get on a first visit today?" first and keeps the detail further down.
+The homepage is written for someone who has never heard of the project. Each section only uses words the sections above it have explained.
 
-1. **Walk** (`#watch`): the Nov 29 replay, with the four-stage `.today` strip above it.
-2. **Findings** (`#progress`): three `.finding` rows, one per research question. Each has one answer, one figure and one next step.
-3. **How it works** (`#how`): the story, the system map, then privacy and storage folded under the map steps they belong to.
-4. **Evidence** (`#evidence`): the best result at each step, and the recordings.
-5. **Timeline** (`#timeline`): every experiment, newest first.
-6. **References.**
+1. **Title** (`.hero`): what the project is, over a real scan that draws itself.
+2. **Problem** (`#why`): four steps and one picture, then how many deliveries this is about.
+3. **Recording** (`#setup`): why phones, why two, which one is Phone A and Phone B, and what LL2 is. Nothing above this section may mention a phone by name.
+4. **One walk** (`#watch`): the November 29 replay, and how far the directions work today (`.today`).
+5. **Findings** (`#progress`): three `.finding` rows. Each has a question, one answer, one figure and one next step.
+6. **System** (`#system`): the full loop, then privacy and storage.
+7. **Evidence** (`#evidence`): the best result at each step, and the recordings.
+8. **Timeline** (`#timeline`): every experiment, first as blocks, then as a list, newest first.
+9. **References.**
+
+## Wording
+
+- The project is called **Last Mile Semi-indoor Navigation**. Spatial Duo is the short name.
+- Write for a newcomer first. Say what happened and to whom: "It noticed we were inside", not "entrance confirmation issued".
+- Every experiment starts with a `.plain` paragraph: what we tried and what came out, without technical words. The details follow under "Technical details".
+- Introduce a thing before using its name. If a technical word has to stay, add its meaning to `WORDS` in `home.js`; it is then underlined and explained wherever it first comes up.
+- Sentence case everywhere. No all-caps labels, no small label above a heading, no "A · B · C" strings, no arrows at the end of links.
 
 Two rules keep it readable:
 
@@ -78,8 +90,15 @@ Use the same pair everywhere: point clouds, walking paths, sensor traces, table 
 
 | Token | Value | Use |
 |---|---|---|
-| `--zoe` | #f2762e | Zoe's phone |
-| `--lisa` | #e0438f | Lisa's phone |
+| `--zoe` | #f2762e | Phone A |
+| `--lisa` | #e0438f | Phone B |
+
+### Scan dots
+
+| Token | Value | Use |
+|---|---|---|
+| `--scan-floor` | #c3d3ea | Floor in the title scan |
+| `--scan-wall` | #8fabd1 | Walls in the title scan; recognized things use `--blue` |
 
 ### 3D stage
 
@@ -94,15 +113,15 @@ DM Sans, weights 400, 500 and 600. Headings use 500 with tight tracking (`--trac
 
 | Token | Size | Use |
 |---|---|---|
-| `--fs-display` | 56–112 px | Hero title |
-| `--fs-h2` | 36–72 px | Section titles |
+| `--fs-display` | 46–104 px | Title of the page |
+| `--fs-h2` | 32–52 px | Section titles |
 | `--fs-h3` | 22–30 px | Card and study titles |
 | `--fs-stat` | 32–52 px | Big numbers |
 | `--fs-body` | 17 px | Body copy |
 | `--fs-ui` | 15 px | Controls, table cells |
 | `--fs-small` | 14 px | Secondary copy |
 | `--fs-caption` | 13 px | Captions, sources, chart notes (muted) |
-| `--fs-label` | 12 px | Uppercase labels (`h4`, `.kicker`, table heads) |
+| `--fs-label` | 12.5 px | Small labels. Never all caps |
 
 ## Space, radius, shadow, motion
 
@@ -110,12 +129,14 @@ DM Sans, weights 400, 500 and 600. Headings use 500 with tight tracking (`--trac
 - **Radius:**
   - `--r-pill` for anything you click or filter.
   - `--r-xs` 10, `--r-sm` 12, `--r-md` 14, `--r-lg` 16, `--r-xl` 18 for containers, from small to large.
+  - `--r-stage` 28 for `.stage`, the soft gray ground under something you can play with. Don't use it for plain text.
 - **Shadow:** only three.
   - `--shadow-pill`: the selected pill.
   - `--shadow-pop`: popovers.
   - `--shadow-thumb`: slider thumbs.
 - **Motion:**
-  - Easing is `--ease`, with three durations: `--t-fast` 0.2 s for hovers, `--t-med` 0.45 s for panels, `--t-slow` 0.8 s for scroll reveals.
+  - Easing is `--ease`, with three durations: `--t-fast` 0.2 s for hovers, `--t-med` 0.45 s for panels, `--t-slow` 0.8 s for large moves.
+  - Sections don't fade in on scroll. The title scan is the one thing that moves by itself; everything else answers the reader.
   - All motion stops under `prefers-reduced-motion`.
 
 ## Components
@@ -126,9 +147,9 @@ DM Sans, weights 400, 500 and 600. Headings use 500 with tight tracking (`--trac
 |---|---|
 | `.cta` | Primary link button (ink, blue on hover) |
 | `.cta.ghost-cta` | Secondary link button |
-| `.ghost` | Small utility button ("Expand all") |
+| `.ghost` | Small utility button ("Open all") |
 | `.vk-btn`, `.vk-btn.dark` | Toolbar buttons in viewers |
-| `.seg`, `.vk-seg` | Segmented control: pick one of a few options |
+| `.seg`, `.vk-seg` | Segmented control: pick one of a few options. `liquid()` adds the droplet behind the choice. |
 | `.vk-chip` | Toggle something on the canvas (checkbox inside) |
 | `.rp-layer` | Toggle a replay line, with its line swatch `.sw.old` / `.sw.new` / `.sw.ref` |
 | `.atlas-tools`, `.walk-nav` | Scene and recording pickers with previous/next |
@@ -138,10 +159,24 @@ DM Sans, weights 400, 500 and 600. Headings use 500 with tight tracking (`--trac
 | Class | Use |
 |---|---|
 | `chip(text, tone)` | `ok` / `warn` / `bad` / neutral. States the key result in a study header. |
-| `.today` | The four stages of a first visit. `ok`, `warn` or `open` sets the top edge. A link with `data-play` / `data-to` (seconds) plays that part of the walk. |
+| `.today` | The four stages of a first visit, drawn as a route: solid where it works (`ok`, `warn`), dashed where it doesn't (`open`). A link with `data-play` / `data-to` (seconds) plays that part of the walk. |
 | `.log`, `.log-day`, `.exp` | The timeline. Days are `done` (green), `now` (amber) or `next` (outline). `.plan` holds the open and upcoming work. |
 | `.rqfoot` | Two cards: "What we can conclude" (surface) and "Next test" (`.next`, blue) |
-| `.verdict.ok` / `.warn` / `.bad` | Qualitative outcomes, colored on the left edge |
+| `.verdict.ok` / `.warn` / `.bad` | Qualitative outcomes, with a colored dot |
+
+### Interactive blocks (`bencho.js`)
+
+Ported by hand from [Bencho](https://github.com/cabralorenzo/bencho) (© 2026 Lorenzo Cabra, MIT, see `licenses/bencho.txt`). Keep the credit at the top of the file.
+
+| Function | Where it is used |
+|---|---|
+| `scan(canvas, url)` | The title. Dots of a real scan fly out from the walker, then give way to the pointer. Data: `hero-scan.bin`. |
+| `stepPlayer(host, opts)` | The four steps of the problem |
+| `compare(box, opts)` | One phone against two. Works with drag, flick and arrow keys. |
+| `wakeSlider(input)` | The time control of every replay. The native range input stays on top for keyboard and screen readers. |
+| `liquid(group)` | The droplet in the nav and in every `.seg` |
+| `stackedBars(host, opts)` | All experiments, one block each. It reads the list below it, so a new `.exp` row shows up by itself. |
+| `rollNumber(host)` | The delivery counter |
 
 ### Data
 
@@ -167,7 +202,9 @@ Use these to explain how a method works, not to report raw numbers.
 | `.howto` | Numbered method cards. `.was` names what the step replaced. |
 | `.notebook` | Experiment log. Each `details` gets a `.sum-t` title with a `small` subtitle and a verdict `chip`. |
 | `.reflist` | Reference links with a one-line note on why each matters. |
-| `.alg-block` | A titled block inside a long section: `.kicker`, then `h3`, then content. |
+| `.alg-block` | A titled block inside a long section: `h3`, then content. |
+| `.plain` | The first paragraph of an experiment, in plain words |
+| `.term` | A technical word with its meaning on hover, focus or tap. Added by `home.js`. |
 | `#sysmap` (`system-map.js`) | The system map, drawn as an architectural sheet: one semi-indoor building pulled apart in an exploded axonometric (plate C ground floor, plate B level 4, plate A our map on top), with the blue loop of six steps wrapped around it, detail bubbles, keynotes, callouts for who takes part, a legend, schedules and a title block. Walls are cut at 1.6 m in black; blue is only our loop and our map layer. One portrait sheet (1040 × 1470, A-series ratio) serves the page, the plotter print and the deck, so change the data in `system-map.js`, not a copy. `window.SystemMap.svg()` returns the drawing on its own. |
 
 ### 3D viewer
@@ -186,7 +223,7 @@ Use these to explain how a method works, not to report raw numbers.
 
 - **Map:** greyed out and fitted to the walk.
 - **Lines:** earlier estimate (gray, dashed), revised (blue) and offline reference (green, dotted).
-- **Transport bar:** play/pause, a scrubber, and clickable event ticks (door candidate, door confirmed, cue issued, cue withdrawn).
+- **Transport bar:** play/pause, the wake slider, and clickable event ticks (possible door, came in, found a turn, took the turn back).
 - **Cards below the map:** current status for outdoor walks, and before/after metric bars for indoor walks.
 
 ## Do

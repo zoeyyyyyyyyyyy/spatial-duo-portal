@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap">
-  <link rel="stylesheet" href="tokens.css?v=20261205j">
-  <link rel="stylesheet" href="site.css?v=20261209b">
+  <link rel="stylesheet" href="tokens.css?v=20261209e">
+  <link rel="stylesheet" href="site.css?v=20261209e">
   <link rel="stylesheet" href="viewer.css?v=20261205j">
   <style>
     /* page-only layout; every component below uses the production classes */
@@ -72,13 +72,12 @@
     </aside>
     <div>
       <section class="ds-hero">
-        <span class="meta">Spatial Duo · v1 · December 2026</span>
-        <h1>Design system</h1>
+                <h1>Design system</h1>
         <p>White, ink and one blue, from the project deck. Every other color means something about the data. Tokens live in <code>tokens.css</code>, rules in <code>DESIGN.md</code>, and everything on this page is the production CSS.</p>
       </section>
 
       <section class="ds-sec" id="principles">
-        <span class="kicker">01</span><h2>Principles</h2>
+        <h2>Principles</h2>
         <div class="ds-principles">
           <div><b>One accent</b><p>Blue is our method and the active state. Nothing else is blue.</p></div>
           <div><b>Color is data</b><p>Green best, red worse, amber partial. Never use them to decorate.</p></div>
@@ -88,45 +87,45 @@
       </section>
 
       <section class="ds-sec" id="color">
-        <span class="kicker">02</span><h2>Color</h2>
+        <h2>Color</h2>
         <p class="lead">Swatches read their values from <code>tokens.css</code>, so this page cannot drift from the site.</p>
         <div class="ds-block"><h3>Neutrals</h3><p>Text, borders and surfaces. Ink is also the primary button and slider fill.</p><div class="ds-grid" data-swatches="ink:Text, primary button|muted:Secondary text|faint:Tertiary, axis labels|idle:Inactive dots|bar:Neutral data bars|track:Bar and slider tracks|line:Borders, dividers|surface:Panels, table heads|surface-2:Map backdrop|paper:Page, cards"></div></div>
         <div class="ds-block"><h3>Brand</h3><p>Our method, links, selected tabs, the “revised estimate”.</p><div class="ds-grid" data-swatches="blue:Our method, active|blue-soft:Selected row, next-step card"></div></div>
         <div class="ds-block"><h3>Semantic</h3><p>Only for what the data says. Pair each with its soft tint for backgrounds.</p><div class="ds-grid" data-swatches="green:Best, improved, done|green-soft:Best cell, ok chip|amber:In progress, partial|amber-soft:Now, warn chip|amber-ink:Text on amber-soft|red:Worse, failed|red-soft:Bad chip|gray-est:Earlier estimate"></div></div>
-        <div class="ds-block"><h3>Devices</h3><p>The two phones. Same pair in point clouds, paths, traces, tables and the rig diagram.</p><div class="ds-grid" data-swatches="zoe:Zoe’s phone|lisa:Lisa’s phone"></div></div>
+        <div class="ds-block"><h3>Devices</h3><p>The two phones. Same pair in point clouds, paths, traces, tables and the rig diagram.</p><div class="ds-grid" data-swatches="zoe:Phone A|lisa:Phone B"></div></div>
+        <div class="ds-block"><h3>Scan dots</h3><p>The title scan only.</p><div class="ds-grid" data-swatches="scan-floor:Floor|scan-wall:Walls"></div></div>
         <div class="ds-block"><h3>3D stage</h3><p>Dark gradient behind point clouds only.</p><div class="ds-grid" data-swatches="stage-1:Gradient center|stage-2:Gradient middle|stage-3:Gradient edge|stage-text:Stage text|stage-muted:Stage captions|stage-grid:Floor grid"></div></div>
       </section>
 
       <section class="ds-sec" id="type">
-        <span class="kicker">03</span><h2>Type</h2>
+        <h2>Type</h2>
         <p class="lead">DM Sans, weights 400 / 500 / 600. Large headings are 500 with tight tracking; numbers use tabular figures.</p>
         <div class="ds-type">
-          <code>--fs-display</code><div style="font-size:var(--fs-display);line-height:.92;letter-spacing:-.055em;font-weight:500">Last mile</div>
+          <code>--fs-display</code><div style="font-size:var(--fs-display);line-height:.98;letter-spacing:-.028em;font-weight:500">Last Mile</div>
           <code>--fs-h2</code><div style="font-size:var(--fs-h2);line-height:1.02;letter-spacing:var(--tracking-tight);font-weight:500">Section title</div>
           <code>--fs-h3</code><div style="font-size:var(--fs-h3);letter-spacing:-.025em;font-weight:500">Card or study title</div>
           <code>--fs-stat</code><div style="font-size:var(--fs-stat);letter-spacing:-.04em;font-weight:500;font-variant-numeric:tabular-nums">80.3%</div>
           <code>--fs-body</code><div style="font-size:var(--fs-body)">Body copy for explanations and conclusions, 17 px on 1.55 line height.</div>
           <code>--fs-ui</code><div style="font-size:var(--fs-ui)">Controls and table cells, 15 px.</div>
           <code>--fs-caption</code><div style="font-size:var(--fs-caption);color:var(--muted)">Captions, sources and chart notes, 13 px muted.</div>
-          <code>--fs-label</code><div><h4 style="margin:0">Uppercase label · 12 px</h4></div>
-          <code>.meta / small</code><div><span class="meta">Blue eyebrow, 14 px semibold</span></div>
+          <code>--fs-label</code><div><h4 style="margin:0">Small label, never all caps</h4></div>
         </div>
       </section>
 
       <section class="ds-sec" id="space">
-        <span class="kicker">04</span><h2>Space &amp; shape</h2>
+        <h2>Space &amp; shape</h2>
         <div class="ds-block"><h3>Spacing scale</h3><p><code>--space-1</code> … <code>--space-8</code>. Sections use <code>--section</code>, page gutters <code>--pad</code>.</p>
           <div class="ds-scale" id="space-scale"></div></div>
         <div class="ds-block"><h3>Radius</h3><p>Pills for anything you click or filter; rounded rectangles for containers.</p>
           <div class="ds-scale" id="radius-scale"></div></div>
-        <div class="ds-block"><h3>Shadow &amp; motion</h3><p>Shadows only for the selected pill, popovers and slider thumbs. Easing <code>--ease</code>; 0.2 s for hovers, 0.45 s for panels, 0.8 s for reveals. All motion stops under reduced-motion.</p>
+        <div class="ds-block"><h3>Shadow &amp; motion</h3><p>Shadows only for the selected pill, popovers and slider thumbs. Easing <code>--ease</code>; 0.2 s for hovers, 0.45 s for panels, 0.8 s for large moves. All motion stops under reduced-motion.</p>
           <div class="ds-row"><span class="ds-demo" style="box-shadow:var(--shadow-pill);border:0;border-radius:var(--r-pill);padding:8px 16px">--shadow-pill</span><span class="ds-demo" style="box-shadow:var(--shadow-pop);border:0">--shadow-pop</span></div></div>
       </section>
 
       <section class="ds-sec" id="controls">
-        <span class="kicker">05</span><h2>Controls</h2>
+        <h2>Controls</h2>
         <div class="ds-block"><h3>Buttons</h3><p><code>.cta</code> primary (ink, blue on hover) · <code>.cta.ghost-cta</code> secondary · <code>.ghost</code> small utility · <code>.vk-btn</code> / <code>.vk-btn.dark</code> in toolbars.</p>
-          <div class="ds-demo ds-row"><a class="cta" href="#controls">Primary action <span aria-hidden="true">↓</span></a><a class="cta ghost-cta" href="#controls">Secondary</a><button class="ghost" type="button">Expand all</button><button class="vk-btn" type="button">Display</button><button class="vk-btn dark" type="button">Merged PLY</button></div></div>
+          <div class="ds-demo ds-row"><a class="cta" href="#controls">Primary action </a><a class="cta ghost-cta" href="#controls">Secondary</a><button class="ghost" type="button">Expand all</button><button class="vk-btn" type="button">Display</button><button class="vk-btn dark" type="button">Merged PLY</button></div></div>
         <div class="ds-block"><h3>Segmented control</h3><p><code>.seg</code> / <code>.vk-seg</code> pick one of a few options, such as the timeline filter.</p>
           <div class="ds-demo ds-row"><div class="seg"><button type="button" aria-pressed="true">30°</button><button type="button" aria-pressed="false">60°</button></div>
           <div class="vk-seg" role="radiogroup"><button type="button" role="radio" aria-checked="true">Separate devices</button><button type="button" role="radio" aria-checked="false">Merged: shared motion</button></div></div></div>
@@ -138,21 +137,21 @@
       </section>
 
       <section class="ds-sec" id="status">
-        <span class="kicker">06</span><h2>Status</h2>
+        <h2>Status</h2>
         <div class="ds-block"><h3>Chips</h3><p><code>chip(text, tone)</code> in <code>viz.js</code>. Used in study headers to state the key result.</p><div class="ds-demo ds-row" id="chips"></div></div>
-        <div class="ds-block"><h3>How far it gets · <code>.today</code></h3><p>The stages of one delivery. The top edge carries the status: <code>ok</code>, <code>warn</code> or <code>open</code> (dashed). A cell links to the moment in the replay.</p>
-          <div class="today"><ol><li class="ok"><div><b>Stage that works</b><span>One-line result.</span><em>Works in replay</em></div></li><li class="warn"><div><b>Partial stage</b><span>What limits it.</span><em>One walk</em></div></li><li class="open"><div><b>Open stage</b><span>What is missing.</span><em>Not yet</em></div></li><li class="open"><div><b>Untested stage</b><span>What it needs.</span><em>Not tested</em></div></li></ol></div></div>
+        <div class="ds-block"><h3>How far it gets · <code>.today</code></h3><p>The stages of one delivery. The route is solid where it works (<code>ok</code>, <code>warn</code>) and dashed where it doesn’t (<code>open</code>). A link plays that moment of the walk.</p>
+          <div class="today"><ol><li class="ok"><em>Works</em><b>Stage that works</b><span>One-line result.</span></li><li class="warn"><em>Worked once</em><b>Partial stage</b><span>What limits it.</span></li><li class="open"><em>Not yet</em><b>Open stage</b><span>What is missing.</span></li><li class="open"><em>Not tested</em><b>Untested stage</b><span>What it needs.</span></li></ol></div></div>
         <div class="ds-block"><h3>Timeline · <code>.log</code></h3><p>One <code>.log-day</code> per date, newest first. Each experiment is a <code>.exp</code> row with its question and a verdict chip, and appears only here.</p>
           <ol class="log notebook"><li class="log-day now"><div class="log-when"><time>Now</time></div><div class="log-what"><ul class="plan"><li><b>Current step</b><span>What is still open.</span></li></ul></div></li>
-            <li class="log-day done"><div class="log-when"><time>Nov 27</time></div><div class="log-what"><h3>What happened that day</h3><p>One line of context.</p><details class="exp"><summary><span class="sum-t">The question we tested<small>How we tested it</small></span><span class="q">Sensing</span><span class="chip ok">Key result</span></summary><div class="study"><p>Protocol, figures and data links.</p></div></details></div></li></ol></div>
+            <li class="log-day done"><div class="log-when"><time>Nov 27</time></div><div class="log-what"><h3>What happened that day</h3><p>One line of context.</p><details class="exp"><summary><span class="sum-t">The question we tested<small>How we tested it</small></span><span class="q">Recording</span><span class="chip ok">Key result</span></summary><div class="study"><p>Protocol, figures and data links.</p></div></details></div></li></ol></div>
         <div class="ds-block"><h3>Conclusion cards</h3><p><code>.rqfoot</code>: what we can conclude (surface) and the next test (blue).</p>
           <div class="rqfoot"><div><h4>What we can conclude</h4><p>One sentence of evidence, one of its limit.</p></div><div class="next"><h4>Next test</h4><p>What we will run and how it is scored.</p></div></div></div>
-        <div class="ds-block"><h3>Verdicts</h3><p><code>.verdict</code> for qualitative outcomes, colored on the left edge.</p>
+        <div class="ds-block"><h3>Verdicts</h3><p><code>.verdict</code> for qualitative outcomes, with a colored dot.</p>
           <div class="verdicts"><div class="verdict bad"><b>Model A</b><span>Selected the wrong hall</span></div><div class="verdict warn"><b>Model B</b><span>Kept both candidates</span></div><div class="verdict ok"><b>Model C</b><span>Correct and attributable</span></div></div></div>
       </section>
 
       <section class="ds-sec" id="data">
-        <span class="kicker">07</span><h2>Data</h2>
+        <h2>Data</h2>
         <p class="lead">All helpers live in <code>viz.js</code> and return HTML. Each highlights the best value in green and labels the metric direction.</p>
         <div class="ds-block"><h3>Comparison table · <code>compare()</code></h3><p>Inline bars per numeric column, best cell tinted and tagged, missing values as a dashed chip.</p><div id="demo-compare"></div></div>
         <div class="ds-block"><h3>Change · <code>delta()</code></h3><p>Old → new with a green (improved), red (worse) or gray (no change) badge.</p><div class="ds-demo ds-row" id="demo-delta"></div></div>
@@ -164,7 +163,7 @@
       </section>
 
       <section class="ds-sec" id="explain">
-        <span class="kicker">08</span><h2>Explanations</h2>
+        <h2>Explanations</h2>
         <p class="lead">For showing how a method works and where it breaks. Status colors follow the same rules as data.</p>
         <div class="ds-block"><h3>Method cards · <code>.howto</code></h3><p>Numbered changes, each naming what it replaced.</p>
           <ol class="howto"><li><b>Walls-only plan</b><span>Long strokes inside the footprint.</span><span class="was">Was: every ink pixel</span></li><li><b>Straight walls</b><span>From ARKit's labeled mesh.</span><span class="was">Was: 9 rays per frame</span></li><li><b>Free space</b><span>Seen-through cells can't be walls.</span><span class="was">Was: 2 samples per ray</span></li><li><b>Search near the door</b><span>Within the entrance estimate.</span><span class="was">Was: whole site</span></li></ol></div>
@@ -173,7 +172,7 @@
       </section>
 
       <section class="ds-sec" id="viewer">
-        <span class="kicker">09</span><h2>3D viewer</h2>
+        <h2>3D viewer</h2>
         <p class="lead">Point clouds sit on a dark stage (<code>.vk-stage</code>) with a title chip, a tool column, a legend and a one-time gesture hint. Built by <code>stage()</code> in <code>viewer-kit.js</code>; styles in <code>viewer.css</code>.</p>
         <div class="vk-stage ds-stage" aria-label="Viewer chrome example">
           <div class="fake">point cloud renders here</div>
@@ -185,11 +184,11 @@
       </section>
 
       <section class="ds-sec" id="rules">
-        <span class="kicker">10</span><h2>Do / don’t</h2>
+        <h2>Do / don’t</h2>
         <div class="ds-rule">
           <div class="do"><h4>Do</h4><ul>
             <li>Mark one best value per metric, and say which direction is better.</li>
-            <li>Use Zoe orange and Lisa pink for anything per phone.</li>
+            <li>Use orange for Phone A and pink for Phone B in anything per phone.</li>
             <li>Write units next to every number (s, m, cm, %).</li>
             <li>Keep illustrations varied: charts, photos, scans. Not only streets and buildings.</li>
             <li>Reference tokens (<code>var(--green)</code>), never raw hex.</li>

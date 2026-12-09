@@ -616,7 +616,7 @@
     const y = 1350, b = 1444;
     let s = `<line class="tb-line" x1="26" y1="${y}" x2="1014" y2="${y}"/>`;
     [300, 610, 770, 870, 950].forEach(x => { s += `<line class="tb-line2" x1="${x}" y1="${y}" x2="${x}" y2="${b}"/>`; });
-    s += `<text class="tb-big" x="44" y="${y + 40}">Spatial Duo</text><text class="tb-s" x="44" y="${y + 62}">The last mile · Harvard MDE · IDEP</text><text class="tb-s" x="44" y="${y + 78}">A crowdsourced semi-indoor map</text>`;
+    s += `<text class="tb-big" x="44" y="${y + 40}">Spatial Duo</text><text class="tb-s" x="44" y="${y + 62}">Last Mile Semi-indoor Navigation</text><text class="tb-s" x="44" y="${y + 78}">Crowdsourced map. Harvard MDE</text>`;
     s += `<text class="tb-l" x="316" y="${y + 20}">DRAWING</text><text class="tb-m" x="316" y="${y + 46}">System map</text><text class="tb-s" x="316" y="${y + 66}">Every delivery feeds the next.</text>`;
     s += `<text class="tb-l" x="626" y="${y + 20}">SITE</text><text class="tb-s tb-ink" x="626" y="${y + 40}">Illustrative</text><text class="tb-s tb-ink" x="626" y="${y + 56}">semi-indoor building</text>`;
     s += `<text class="tb-l" x="786" y="${y + 20}">SCALE</text><text class="tb-s tb-ink" x="786" y="${y + 40}">Not to scale</text><text class="tb-l" x="786" y="${y + 66}">DATE</text><text class="tb-s tb-ink" x="786" y="${y + 84}">Dec 2026</text>`;
