@@ -124,11 +124,11 @@
         <g class="dim"><line y1="150" y2="150" stroke="#0b0b0c"/><text y="168" font-size="12" text-anchor="middle" fill="#0b0b0c"></text></g>
       </svg>
       <dl class="rig-read">
-        <div><dt>More surface, thanks to Phone B</dt><dd data-r="gain"></dd></div>
+        <div><dt>More surface, from the second LiDAR</dt><dd data-r="gain"></dd></div>
         <div><dt>Gap between the two scans</dt><dd data-r="err"></dd></div>
         <div><dt>Walking speed</dt><dd data-r="speed"></dd></div>
       </dl>
-      <p class="rig-note">The phones seen from above. Each setting was walked once in LL2. A large gap means the same wall shows up twice, so the extra surface counts for less.</p>`;
+      <p class="rig-note">The two iPhones seen from above. Each arrangement was walked once in LL2. A large gap means the same wall shows up twice, so the extra surface counts for less.</p>`;
     const set = (k, v) => {
       if (k === 'angle') { angle = v; if (!data[angle + '/' + mm]) mm = spacings.find(s => data[angle + '/' + s]); }
       else mm = v;

@@ -155,13 +155,31 @@ h4 { font-size: var(--fs-ui); font-weight: 600; line-height: 1.35; margin: 0 0 6
 .finding .off-axis { margin: 0 0 4px; }
 .finding .off-row { grid-template-columns: 1fr auto; gap: 6px 16px; margin: 18px 0; }
 .finding .off-track { grid-column: 1 / -1; grid-row: 2; background: var(--paper); }
-.capture { grid-column: 1 / -1; display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: var(--space-6); align-items: center; margin-top: var(--space-5); padding: 20px 32px 20px 20px; border-radius: var(--r-stage); background: var(--surface); text-decoration: none; transition: background var(--t-fast); }
-.capture:hover { color: inherit; background: var(--blue-soft); }
-.capture img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
-.capture > span { display: grid; gap: 6px; }
-.capture b { font-size: 21px; font-weight: 500; letter-spacing: -.02em; }
-.capture span span { max-width: 68ch; color: var(--muted); }
-.capture em { font-style: normal; font-size: var(--fs-small); font-weight: 600; color: var(--amber-ink); }
+/* the sensor setups side by side, drawn from above like the explorer */
+.finding > .lineup { grid-column: 1 / -1; margin-top: var(--space-5); padding: clamp(20px, 2.4vw, 32px); }
+.lineup h4 { margin: 0 0 18px; font-size: 18px; font-weight: 500; letter-spacing: -.015em; color: var(--ink); }
+.lineup ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px clamp(20px, 2.4vw, 36px); }
+.lineup li { --tone: var(--faint); display: grid; grid-template-rows: auto auto 1fr auto auto; gap: 8px; align-content: start; }
+.lineup svg { display: block; width: 100%; height: auto; margin-bottom: 6px; }
+.lineup b { font-size: 17px; line-height: 1.3; font-weight: 500; letter-spacing: -.01em; }
+.lineup span { font-size: var(--fs-small); line-height: 1.5; color: var(--muted); }
+.lineup em { display: flex; gap: 7px; align-items: baseline; font-style: normal; font-size: var(--fs-caption); font-weight: 600; color: var(--tone); }
+.lineup em::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: currentColor; transform: translateY(-1px); }
+.lineup .open em::before { background: none; box-shadow: inset 0 0 0 1.5px currentColor; }
+.lineup .warn { --tone: var(--amber-ink); }
+.lineup .bad { --tone: var(--red); }
+.lineup .open { --tone: var(--muted); }
+.lineup a { font-size: var(--fs-small); font-weight: 500; color: var(--blue); text-decoration: none; }
+.lineup a:hover { text-decoration: underline; }
+.lineup .v { --v: var(--faint); fill: var(--v); fill-opacity: .13; stroke: var(--v); stroke-opacity: .55; stroke-dasharray: 3 4; vector-effect: non-scaling-stroke; }
+.lineup .v.a { --v: var(--zoe); }
+.lineup .v.b { --v: var(--lisa); }
+.lineup .v.own { --v: var(--blue); }
+.lineup .v.cam { --v: var(--ink); fill-opacity: .05; }
+.lineup .body { fill: var(--ink); }
+.lineup .chip-a { fill: var(--blue); }
+.lineup .dot { fill: var(--muted); }
+.lineup .lens { fill: var(--paper); stroke: var(--ink); stroke-width: 2; }
 
 /* the same place on two walks, and how long each return walk took to recognize it */
 .again-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; overflow: hidden; border-radius: var(--r-xl); }
@@ -981,8 +999,7 @@ i.dev.zoe { background: var(--zoe); } i.dev.lisa { background: var(--lisa); }
   .tries-tools { position: static; margin-bottom: 24px; }
   .stb-plot { gap: 5px; } .stb-col { font-size: 11px; }
   .finding { grid-template-columns: minmax(0, 1fr); }
-  .capture { grid-template-columns: minmax(0, 1fr); padding: 16px; }
-  .capture img { max-width: 320px; }
+  .lineup ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .log-day { grid-template-columns: minmax(0, 1fr); padding-left: 24px; }
   .log-when time { position: static; font-size: var(--fs-ui); color: var(--muted); }
   .log .exp > summary { grid-template-columns: minmax(0, 1fr) 28px; gap: 6px 12px; }
@@ -1018,6 +1035,7 @@ i.dev.zoe { background: var(--zoe); } i.dev.lisa { background: var(--lisa); }
   .pulse { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 520px) {
+  .lineup ol { grid-template-columns: minmax(0, 1fr); }
   .rig-controls { grid-template-columns: minmax(0, 1fr); gap: 6px; }
   .seg { max-width: 100%; }
   .seg button { padding: 8px 10px; font-size: 13px; white-space: nowrap; }

@@ -20,8 +20,8 @@
   const STEPS = [
     { id: 'walk', n: 1, title: 'Walk and record', status: ['ok', 'Tested on 10 walks'],
       what: 'A courier walks from the curb to the door, as they already do. A phone or our wearable two-view rig records camera, depth and motion on the way.',
-      research: 'Two phones on one mount, eight angle and spacing settings, ten field recordings in LL2.',
-      links: [['Sensing', '#rq1'], ['Hardware prototype', '#sensor-rig']] },
+      research: 'Which sensors, arranged how? So far two iPhones with a LiDAR each, in eight arrangements, ten field recordings in LL2, and a first prototype with our own sensors.',
+      links: [['Sensors', '#rq1'], ['Hardware prototype', '#sensor-rig']] },
     { id: 'door', n: 2, title: 'Right door, confirmed', status: ['na', 'Not tested'],
       what: 'The order reaches the right door. The drop-off photo or the customer confirms it, so the walk that got there can be trusted.',
       research: 'Not tested yet. Next: give a courier a destination and score correct, false and early cues.',

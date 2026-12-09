@@ -26,7 +26,7 @@ The homepage is written for someone who has never heard of the project. Each sec
 2. **Problem** (`#why`): four steps and one picture, then how many deliveries this is about.
 3. **Recording** (`#setup`): why phones, why two, which one is Phone A and Phone B, and what LL2 is. Nothing above this section may mention a phone by name.
 4. **One walk** (`#watch`): the November 29 replay, and how far the directions work today (`.today`).
-5. **Findings** (`#progress`): three `.finding` rows. Each has a question, one answer, one figure and one next step.
+5. **Findings** (`#progress`): three `.finding` rows. Each has a question, one answer, one figure and one next step. The first question is about hardware: which sensors, arranged how. Two iPhones are only the first setup, so write "a second LiDAR" or "a second camera" when that is what a test compares, and "Phone A" or "Phone B" only for a recording.
 6. **System** (`#system`): the full loop, then privacy and storage.
 7. **Evidence** (`#evidence`): the best result at each step, and the recordings.
 8. **Timeline** (`#timeline`): every experiment, first as blocks, then as a list, newest first.
@@ -201,6 +201,7 @@ Use these to explain how a method works, not to report raw numbers.
 | `.fig3`, `.fig2`, `.figrow` | Equal-width figure rows. Put the claim in bold at the start of each `figcaption`. |
 | `.howto` | Numbered method cards. `.was` names what the step replaced. |
 | `.notebook` | Experiment log. Each `details` gets a `.sum-t` title with a `small` subtitle and a verdict `chip`. |
+| `.lineup` | The sensor setups side by side, each with a drawing from above, one result and a status. Add a column when a new combination is tried. LiDARs use the phone colors, our own sensors `--blue`, untested ones gray. |
 | `.reflist` | Reference links with a one-line note on why each matters. |
 | `.alg-block` | A titled block inside a long section: `h3`, then content. |
 | `.plain` | The first paragraph of an experiment, in plain words |
