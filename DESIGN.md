@@ -201,7 +201,7 @@ Use these to explain how a method works, not to report raw numbers.
 | `.fig3`, `.fig2`, `.figrow` | Equal-width figure rows. Put the claim in bold at the start of each `figcaption`. |
 | `.howto` | Numbered method cards. `.was` names what the step replaced. |
 | `.notebook` | Experiment log. Each `details` gets a `.sum-t` title with a `small` subtitle and a verdict `chip`. |
-| `.lineup` | The sensor setups side by side, each with a drawing from above, one result and a status. Add a column when a new combination is tried. LiDARs use the phone colors, our own sensors `--blue`, untested ones gray. |
+| `.lineup` | The sensor setups side by side, each with a drawing from above, one result and a status. Add a column when a new combination is tried. LiDARs use the phone colors, our own sensors `--blue`. The first column is always one LiDAR alone, so the others have something to be compared with. |
 | `.reflist` | Reference links with a one-line note on why each matters. |
 | `.alg-block` | A titled block inside a long section: `h3`, then content. |
 | `.plain` | The first paragraph of an experiment, in plain words |
@@ -218,12 +218,23 @@ Use these to explain how a method works, not to report raw numbers.
 
 `addGround(scene, box)` adds the 1 m floor grid. The canvas sits in `.vk-stage`, with `.vk-title` top-left and `.vk-legend` bottom-left (phone dots, point counts, grid).
 
+### Questions and answers
+
+Section `#qa`, after the timeline and before the references. Each question is a `.finding`: the question in blue, the answer as the heading.
+
+- **`.weigh`:** data rows (`.wt`). Blue is what we keep, gray is what we drop. The wake slider (`#grow`) compares storing every scan with storing changes; its three constants in `home.js` come from the November 17 test.
+- **`.peers`:** one street drawing (`#qa-street`) cut into four cards, so it stays whole on desktop and each card keeps its own part on a phone. Blue belongs to Spatial Duo only.
+- **`.clues`:** one frame with numbered clues. A `.seg` removes one thing at a time. Clues that are gone are struck through.
+- Say what a company does only when a page it or a named publication wrote says so, and link that page.
+
 ### Location replay
 
-`mountReplay(root, { out, dataset, base })` from `replay.js`. `only`, `title` and `names` trim it for the Walk section (`watch.js`), and it returns `play(from, to, seconds)`:
+`mountReplay(root, { out, dataset, base })` from `replay.js`. `only`, `title` and `names` trim it for the Walk section (`watch.js`), and it returns `play(from, to, rate)`:
 
 - **Map:** greyed out and fitted to the walk.
 - **Lines:** earlier estimate (gray, dashed), revised (blue) and offline reference (green, dotted).
+- **Recording (`video: { src, label }`):** the walk's own video in the top-left corner of the map. Its radius (`--r-lg`) is the stage's minus the gap, so the two curves run parallel. While playing, the video is the clock and the map follows it; while paused or dragging, the video follows the slider. Press it to enlarge. On a phone it sits above the map. Blur people and nearby cars before adding a video.
+- **Speed:** 1×, 4× or 16× (a `.seg`), only when there is a video. 16× is the fastest a browser plays.
 - **Transport bar:** play/pause, the wake slider, and clickable event ticks (possible door, came in, found a turn, took the turn back).
 - **Cards below the map:** current status for outdoor walks, and before/after metric bars for indoor walks.
 

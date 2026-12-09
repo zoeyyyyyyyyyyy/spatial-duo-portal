@@ -1,5 +1,5 @@
 // Puts the interactive blocks from bencho.js to work on the page, and explains technical words.
-import { scan, stepPlayer, compare, liquid, stackedBars, rollNumber } from './bencho.js?v=20261209e';
+import { scan, stepPlayer, compare, liquid, stackedBars, rollNumber, wakeSlider } from './bencho.js?v=20261209e';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -84,6 +84,7 @@ const WORDS = {
   'YOLOE': 'An image model that finds objects in a picture.',
   'VLM1?|Qwen3?(?:-VL)?': 'An image model that answers questions about a picture.',
   'VRF': 'A published method for lining up depth sensors, made for sensors along a road.',
+  'neural networks?': 'Software that learns from examples, such as many video clips, instead of following fixed rules.',
   'DéjàView': 'A published method that stores a new scan as changes to an earlier one.',
   'Draco': 'A widely used format for compressing 3D scans.',
   'time-of-flight': 'Measuring distance by timing how long light takes to come back.',
@@ -108,7 +109,7 @@ function explain(block) {
   }
 }
 const explainOnce = block => { if (!block.dataset.explained) { block.dataset.explained = ''; explain(block); } };
-addEventListener('load', () => $$('#progress .finding-text, #evidence .bench-table, #evidence > .ev-block > p').forEach(explainOnce));
+addEventListener('load', () => $$('#progress .finding-text, #qa .finding-text, #qa .peers dl, #evidence .bench-table, #evidence > .ev-block > p').forEach(explainOnce));
 document.addEventListener('toggle', e => { if (e.target.open && e.target.matches?.('.exp, .notebook > details')) explainOnce(e.target); }, true);
 $$('.exp[open]').forEach(explainOnce);
 
@@ -124,4 +125,35 @@ const tell = term => {
 for (const [on, off] of [['pointerover', 'pointerout'], ['focusin', 'focusout']]) {
   document.addEventListener(on, e => { const t = e.target.closest?.('.term'); if (t) tell(t); });
   document.addEventListener(off, e => { if (e.target.closest?.('.term')) tell(null); });
+}
+
+/* Q&A: storing every scan against storing changes, from the one batch we measured (November 17, 5 cm detail) */
+const grow = $('#grow');
+if (grow) {
+  const FULL = .554721, CHANGE = .446116, BASE = 6.17; // MB per new batch in full, as changes, and the base map they need
+  const input = $('#grow-n'), [full, less] = grow.querySelectorAll('.wt > div'), top = FULL * input.max;
+  const bar = (row, mb) => { row.style.setProperty('--w', 100 * mb / top + '%'); row.querySelector('b').textContent = mb.toFixed(1) + ' MB'; };
+  const show = () => {
+    const n = Number(input.value), a = FULL * n, b = BASE + CHANGE * n, saved = Math.round(100 * (1 - b / a));
+    grow.querySelector('output').value = n; bar(full, a); bar(less, b);
+    grow.querySelector('.grow-say').textContent = a < b - .05 ? 'Too early: the first map still costs more than the changes save.' : saved < 1 ? 'Break-even. From here on, saving changes wins.' : `Saving only the changes is now ${saved}% smaller.`;
+  };
+  wakeSlider(input); input.addEventListener('input', show); show();
+}
+
+/* Q&A: what one picture gives away as things are removed from it */
+const clues = $('#clues');
+if (clues) {
+  const SAY = {
+    photo: 'Five things in this one picture say where it was taken.',
+    gps: 'Still five. Deleting the GPS changes nothing you can see.',
+    blur: 'One is left. Raven says it can read buildings and materials too, so hiding the words isn’t enough.',
+    shape: 'None of the five is left. The pillar, the stand and the clear floor are still there, and that is what a courier needs.'
+  };
+  const pick = step => {
+    clues.dataset.step = step; clues.querySelector('.clue-say').textContent = SAY[step];
+    clues.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.step === step));
+  };
+  clues.querySelector('.seg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) pick(b.dataset.step); });
+  pick('photo');
 }

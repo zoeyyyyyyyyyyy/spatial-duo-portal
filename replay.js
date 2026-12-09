@@ -1,10 +1,11 @@
 // Location replay: the estimated position over time on the floor plan,
 // earlier vs revised estimate, with the offline reference where one exists.
-import { wakeSlider } from './bencho.js?v=20261209e';
+import { wakeSlider, liquid } from './bencho.js?v=20261209e';
 const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 // Colors come from tokens.css so the replay matches the rest of the site.
 const COLORS = { gps: '#a85419', old: css('--gray-est') || '#8a8f99', new: css('--blue') || '#0066dd', ref: css('--green') || '#14945a' };
 const LABELS = { gps: 'GPS', old: 'Our earlier estimate', new: 'Our estimate now', ref: 'Offline reference' };
+const RATES = [1, 4, 16]; // 16 is the fastest a browser plays video
 const fmt = t => t.toFixed(1) + ' s';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -61,8 +62,9 @@ const entryText = e => !e || e.state === 'none' ? 'Still outside, looking for an
 const hintText = h => !h ? 'No turn found yet' : h.state === 'issue' ? `Found a place to turn at ${fmt(h.t)}` : `Took the turn back at ${fmt(h.t)}, not sure enough`;
 
 // `only` limits the layers (the Walk section shows GPS and the current estimate); `title` replaces the heading.
-// Returns { play(from, to, seconds), duration }.
-export function mountReplay(root, { out, dataset, base, gps, only, title, names }) {
+// `video: { src, label }` puts the recording in the corner of the map. While it plays it is the clock, so the map always
+// shows the moment of the picture on screen. Returns { play(from, to, rate), duration }.
+export function mountReplay(root, { out, dataset, base, gps, only, title, names, video }) {
   const nameOf = k => names?.[k] || LABELS[k];
   const d = normalize(out, dataset, base);
   if (gps?.length) d.tracks.gps = gps;
@@ -87,8 +89,9 @@ export function mountReplay(root, { out, dataset, base, gps, only, title, names 
         ${layers.map(k => `<button type="button" class="rp-layer" data-k="${k}" aria-pressed="true" style="--c:${COLORS[k]}"><i class="sw ${k}"></i>${nameOf(k)}${d.tracks[k].length ? '' : ' (no result)'}</button>`).join('')}
       </div>
     </div>
-    <div class="rp-stage">
-      <svg class="rp-map" viewBox="${vx} ${vy} ${vw} ${vh}" role="img" aria-label="Floor plan with the estimated position over time">
+    <div class="rp-stage${video ? ' has-video' : ''}">
+      ${video ? `<button type="button" class="rp-video" aria-pressed="false" aria-label="${esc(video.label)}. Press to make it larger"><video src="${video.src}" muted playsinline disablepictureinpicture preload="metadata" tabindex="-1"></video><span>${esc(video.label)}</span></button>` : ''}
+      <svg class="rp-map" viewBox="${vx} ${vy} ${vw} ${vh}"${video ? ' preserveAspectRatio="xMaxYMid meet"' : ''} role="img" aria-label="Floor plan with the estimated position over time">
         <defs><filter id="rp-mute"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".5"/></feComponentTransfer></filter></defs>
         <rect x="${vx}" y="${vy}" width="${vw}" height="${vh}" fill="#fafafa"/>
         <image href="${d.map.href}" width="${d.map.w}" height="${d.map.h}" filter="url(#rp-mute)"/>
@@ -103,6 +106,7 @@ export function mountReplay(root, { out, dataset, base, gps, only, title, names 
         <input type="range" class="rp-scrub" min="0" max="${d.duration}" step="any" value="${d.duration}" aria-label="Replay time">
       </div>
       <output class="rp-time"></output>
+      ${video ? `<div class="seg rp-speed" role="group" aria-label="Playback speed">${RATES.map(r => `<button type="button" data-rate="${r}" aria-pressed="${r === RATES.at(-1)}">${r}×</button>`).join('')}</div>` : ''}
     </div>
     <div class="rp-cards"></div>
   </div>`;
@@ -119,8 +123,9 @@ export function mountReplay(root, { out, dataset, base, gps, only, title, names 
 
   /* scale bar where the drawing scale is known */
   if (d.pxPerM) {
-    const px = 10 * d.pxPerM, pct = 100 * px / vw;
-    $('.rp-scale').innerHTML = `<i style="width:${pct}%"></i><span>10 m</span>`;
+    $('.rp-scale').innerHTML = '<i></i><span>10 m</span>';
+    const measure = () => { const k = svg.getScreenCTM()?.a; if (k) $('.rp-scale i').style.width = 10 * d.pxPerM * k + 'px'; };
+    new ResizeObserver(measure).observe(svg); measure();
   }
 
   function draw() {
@@ -182,37 +187,70 @@ export function mountReplay(root, { out, dataset, base, gps, only, title, names 
   }
 
   /* playback */
-  let raf = 0;
+  let raf = 0, end = d.duration, rate = video ? RATES.at(-1) : d.duration / Math.min(16, Math.max(7, d.duration * .045));
   const setPlaying = p => { play.classList.toggle('playing', p); play.setAttribute('aria-label', p ? 'Pause replay' : 'Play replay'); };
-  const stop = () => { cancelAnimationFrame(raf); raf = 0; setPlaying(false); };
-  const run = (from, to, seconds) => {
-    cancelAnimationFrame(raf);
-    const t0 = performance.now();
-    setPlaying(true);
+
+  /* the recording: follows the slider while paused, leads while playing */
+  const film = $('.rp-video video');
+  let want = null;
+  const seek = t => {
+    if (!film || film.error) return;
+    if (film.readyState < 1 || film.seeking) { want = t; return; }
+    want = null;
+    if (Math.abs(film.currentTime - t) > .03) film.currentTime = Math.min(t, film.duration - .05);
+  };
+  if (film) {
+    for (const e of ['loadedmetadata', 'seeked']) film.addEventListener(e, () => { if (want != null) seek(want); });
+    film.addEventListener('error', () => $('.rp-video').remove());
+    const frame = $('.rp-video');
+    frame.addEventListener('click', () => {
+      const big = frame.getAttribute('aria-pressed') !== 'true';
+      frame.setAttribute('aria-pressed', big); frame.setAttribute('aria-label', `${video.label}. Press to make it ${big ? 'smaller' : 'larger'}`);
+    });
+  }
+
+  const stop = () => { cancelAnimationFrame(raf); raf = 0; film?.pause(); setPlaying(false); };
+  const setRate = r => {
+    rate = r; if (film) film.playbackRate = r;
+    root.querySelectorAll('.rp-speed button').forEach(b => b.setAttribute('aria-pressed', Number(b.dataset.rate) === r));
+  };
+  const show = t => { slider.value = t; draw(); seek(t); };
+  const run = (from, to, r = rate) => {
+    stop();
+    if (!Number.isFinite(r)) return show(to); // reduced motion: go straight to the end of the part
+    setRate(r); end = to; show(from); setPlaying(true);
+    let t = from, last = performance.now(), stuck = 0;
     const step = now => {
-      if (!root.contains(play)) return;
-      const v = Math.min(to, from + (to - from) * Math.max(0, now - t0) / (seconds * 1000));
-      slider.value = v; draw();
-      raf = v < to ? requestAnimationFrame(step) : (setPlaying(false), 0);
+      if (!root.contains(play)) return film?.pause();
+      const dt = Math.min(.25, (now - last) / 1000); last = now;
+      const usable = film?.isConnected && !film.error && stuck < 4;
+      if (!usable) t += dt * rate; // no picture: an ordinary clock
+      else if (film.seeking || want != null || film.readyState < 2) stuck += dt; // the map waits for the picture
+      else if (film.paused && !film.ended) { stuck += dt; film.playbackRate = rate; film.play().catch(() => { stuck = 9; }); }
+      else { stuck = 0; t = film.ended ? end : Math.max(t, film.currentTime); }
+      if (t >= end) { stop(); return show(end); }
+      slider.value = t; draw();
+      raf = requestAnimationFrame(step);
     };
     raf = requestAnimationFrame(step);
   };
   play.addEventListener('click', () => {
     if (raf) return stop();
-    const max = d.duration, whole = Math.min(16, Math.max(7, max * .045));
-    const from = Number(slider.value) >= max * .99 ? 0 : Number(slider.value);
-    run(from, max, whole * (max - from) / max);
+    run(Number(slider.value) >= d.duration * .99 ? 0 : Number(slider.value), d.duration);
   });
-  slider.addEventListener('input', draw);
+  slider.addEventListener('input', () => { draw(); seek(Number(slider.value)); });
   slider.addEventListener('pointerdown', stop);
+  slider.addEventListener('keydown', stop);
+  const speed = $('.rp-speed');
+  if (speed) { speed.addEventListener('click', e => { const b = e.target.closest('button'); if (b) setRate(Number(b.dataset.rate)); }); liquid(speed); }
   root.querySelectorAll('.rp-layer').forEach(b => b.addEventListener('click', () => {
     on[b.dataset.k] = !on[b.dataset.k]; b.setAttribute('aria-pressed', on[b.dataset.k]);
     svg.querySelector(`.rp-ghost [data-k="${b.dataset.k}"]`)?.setAttribute('visibility', on[b.dataset.k] ? 'visible' : 'hidden');
     draw();
   }));
   root.querySelectorAll('.rp-marks .m').forEach(m => m.addEventListener('click', () => {
-    stop(); slider.value = d.duration * parseFloat(m.style.left) / 100; draw();
+    stop(); show(d.duration * parseFloat(m.style.left) / 100);
   }));
-  draw();
+  show(d.duration);
   return { play: run, duration: d.duration };
 }

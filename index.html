@@ -10,17 +10,17 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap">
   <link rel="stylesheet" href="tokens.css?v=20261209e">
-  <link rel="stylesheet" href="site.css?v=20261209f">
+  <link rel="stylesheet" href="site.css?v=20261209k">
   <script defer src="site.js?v=20261209f"></script>
   <script defer src="system-map.js?v=20261209f"></script>
-  <script type="module" src="watch.js?v=20261209e"></script>
+  <script type="module" src="watch.js?v=20261209g"></script>
   <script type="module" src="benchmark.js?v=20261209e"></script>
-  <script type="module" src="home.js?v=20261209f"></script>
+  <script type="module" src="home.js?v=20261209i"></script>
   <script defer src="device-labels.js?v=20261205j"></script>
 <link rel="stylesheet" href="ask.css?v=liquid2">
 <script defer src="vendor/html2canvas.min.js?v=2"></script>
 <script defer src="ask-liquid.js?v=liquid2"></script>
-<script defer src="ask.js?v=liquid6"></script>
+<script defer src="ask.js?v=liquid7"></script>
 <meta name="portal-ask-endpoint" content="https://spatial-duo-ask.zoeartcenter.workers.dev/ask">
 </head>
 <body>
@@ -36,6 +36,7 @@
     <a href="#system">System</a>
     <a href="#evidence">Evidence</a>
     <a href="#timeline">Timeline</a>
+    <a href="#qa">Q&amp;A</a>
   </nav>
 </header>
 
@@ -110,7 +111,7 @@
         <li class="open"><em>Not tested</em><b>To the unit door</b><span>For this we need a walk that ends at a real address.</span></li>
       </ol>
     </div>
-    <p class="watch-note">A video of the walk confirms when we crossed the door. It does not confirm which door on the plan it was. <a href="#street-entrance">How we checked this walk</a></p>
+    <p class="watch-note">In the video, people and nearby cars are blurred. It confirms when we crossed the door. It does not confirm which door on the plan it was. <a href="#street-entrance">How we checked this walk</a></p>
   </section>
 
   <section id="progress" class="section">
@@ -119,11 +120,12 @@
     <article class="finding" id="rq1">
       <div class="finding-text">
         <p class="finding-q">Which sensors work best, and how should they be arranged?</p>
-        <h3>A second LiDAR sees more. It hasn’t helped us find the right place yet.</h3>
-        <p>We started with two LiDARs, one in each iPhone, and tried eight ways to arrange them. The second LiDAR added 24–⁠153% more surface. When we replayed two of those walks, the software still never settled on the right hall, with one LiDAR or with two.</p>
+        <h3>A second LiDAR sees more, but it isn’t always better at finding the place.</h3>
+        <p>We started with two LiDARs, one in each iPhone, and compared them with one. Over eight arrangements, the second LiDAR added 24–⁠153% more surface.</p>
+        <p>Starting near a known door, Phone A alone found the right spot in 96 of 96 tries and Phone B alone in 38. Both together got 81. Without a known door, neither one nor two settled on the right hall.</p>
         <p>Each iPhone also brings a camera. We haven’t tested yet what the second camera adds by itself.</p>
         <p class="finding-next"><b>Next</b> Walk one route with two different arrangements, and count the extra doors and corners we can confirm.</p>
-        <p class="finding-links"><a href="#mount-sweep">The eight arrangements</a><a href="#early-fusion">Using both LiDARs sooner</a></p>
+        <p class="finding-links"><a href="#mount-sweep">The eight arrangements</a><a href="#held-out">One LiDAR against two</a></p>
       </div>
       <div class="stage rig" id="rig">
         <figure><img src="rig-comparison.svg" loading="lazy" alt="Eight ways to arrange the two iPhones, with what each one measured."><figcaption>Eight ways to arrange the two iPhones, and what each one measured.</figcaption></figure>
@@ -131,10 +133,10 @@
       <div class="stage lineup">
         <h4>The setups we are comparing, seen from above</h4>
         <ol>
+          <li class="warn"><svg viewBox="0 0 240 132" aria-hidden="true"><path class="v a" transform="translate(120 100)" d="M0 0L-34.5-72A80 80 0 0 1 34.5-72Z"/><rect class="body" transform="translate(120 100)" x="-7" y="-3" width="14" height="23" rx="4"/></svg><b>One LiDAR</b><span>Each iPhone by itself. Starting near a known door, Phone A found the right spot in 96 of 96 tries, Phone B in 38.</span><em>Depends on which walls it faces</em><a href="#held-out">One against two</a></li>
           <li class="bad"><svg viewBox="0 0 240 132" aria-hidden="true"><path class="v a" transform="translate(98 100) rotate(-2.7) scale(1)" d="M0 0L-34.5-72A80 80 0 0 1 34.5-72Z"/><path class="v b" transform="translate(142 100) rotate(2.7) scale(1)" d="M0 0L-34.5-72A80 80 0 0 1 34.5-72Z"/><rect class="body" transform="translate(98 100) rotate(-2.7)" x="-7" y="-3" width="14" height="23" rx="4"/><rect class="body" transform="translate(142 100) rotate(2.7)" x="-7" y="-3" width="14" height="23" rx="4"/></svg><b>Two LiDARs facing forward</b><span>Two iPhones side by side. The second LiDAR added only 5–⁠16% more surface.</span><em>Too much overlap</em><a href="#second-phone-parallel">The side-by-side test</a></li>
-          <li class="warn"><svg viewBox="0 0 240 132" aria-hidden="true"><path class="v a" transform="translate(90 100) rotate(-30) scale(1)" d="M0 0L-34.5-72A80 80 0 0 1 34.5-72Z"/><path class="v b" transform="translate(150 100) rotate(30) scale(1)" d="M0 0L-34.5-72A80 80 0 0 1 34.5-72Z"/><rect class="body" transform="translate(90 100) rotate(-30)" x="-7" y="-3" width="14" height="23" rx="4"/><rect class="body" transform="translate(150 100) rotate(30)" x="-7" y="-3" width="14" height="23" rx="4"/></svg><b>Two LiDARs turned apart</b><span>The same iPhones, turned 30° or 60° apart. The second LiDAR added 24–⁠153% more surface.</span><em>Too early to pick an angle</em><a href="#mount-sweep">The eight arrangements</a></li>
+          <li class="warn"><svg viewBox="0 0 240 132" aria-hidden="true"><path class="v a" transform="translate(90 100) rotate(-30) scale(1)" d="M0 0L-34.5-72A80 80 0 0 1 34.5-72Z"/><path class="v b" transform="translate(150 100) rotate(30) scale(1)" d="M0 0L-34.5-72A80 80 0 0 1 34.5-72Z"/><rect class="body" transform="translate(90 100) rotate(-30)" x="-7" y="-3" width="14" height="23" rx="4"/><rect class="body" transform="translate(150 100) rotate(30)" x="-7" y="-3" width="14" height="23" rx="4"/></svg><b>Two LiDARs turned apart</b><span>The same iPhones, turned 30° or 60° apart. 24–⁠153% more surface, and the right spot in 81 of 96 tries.</span><em>Too early to pick an angle</em><a href="#mount-sweep">The eight arrangements</a></li>
           <li class="warn"><svg viewBox="0 0 240 132" aria-hidden="true"><path class="v own" transform="translate(84 102) rotate(-40) scale(1)" d="M0 0L-34.5-72A80 80 0 0 1 34.5-72Z"/><path class="v own" transform="translate(152 102) rotate(0) scale(1)" d="M0 0L-34.5-72A80 80 0 0 1 34.5-72Z"/><path class="v cam" transform="translate(118 102) rotate(0) scale(0.62)" d="M0 0L-34.5-72A80 80 0 0 1 34.5-72Z"/><rect class="body" x="66" y="104" width="108" height="12" rx="6"/><rect class="chip-a" x="-9" y="-3" width="18" height="6" rx="2" transform="translate(84 102) rotate(-40)"/><rect class="chip-a" x="143" y="98" width="18" height="6" rx="2"/><circle class="lens" cx="118" cy="102" r="5"/></svg><b>Our own sensors on one bar</b><span>Two small distance sensors, a camera and a motion sensor. The scan joined up with itself after a loop of about 33 m.</span><em>First prototype, sizes not checked</em><a href="#sensor-rig">The prototype</a></li>
-          <li class="open"><svg viewBox="0 0 280 154" aria-hidden="true"><g transform="translate(0 18)"><path class="v try" transform="translate(22 104) rotate(0) scale(0.58)" d="M0 0L-34.5-72A80 80 0 0 1 34.5-72Z"/><circle class="dot" cx="22" cy="107" r="4"/><path class="v try" transform="translate(100 104) rotate(-30) scale(0.58)" d="M0 0L-34.5-72A80 80 0 0 1 34.5-72Z"/><path class="v try" transform="translate(118 104) rotate(30) scale(0.58)" d="M0 0L-34.5-72A80 80 0 0 1 34.5-72Z"/><circle class="dot" cx="100" cy="107" r="4"/><circle class="dot" cx="118" cy="107" r="4"/><path class="v cam" transform="translate(226 104) rotate(0) scale(0.522)" d="M0 0L-34.5-72A80 80 0 0 1 34.5-72Z"/><path class="v try" transform="translate(217 104) rotate(-30) scale(0.58)" d="M0 0L-34.5-72A80 80 0 0 1 34.5-72Z"/><path class="v try" transform="translate(235 104) rotate(30) scale(0.58)" d="M0 0L-34.5-72A80 80 0 0 1 34.5-72Z"/><circle class="dot" cx="217" cy="107" r="4"/><circle class="dot" cx="235" cy="107" r="4"/><circle class="lens" cx="226" cy="103" r="4"/></g></svg><b>One sensor at a time</b><span>One LiDAR, then two, then two with a camera, on the same route. This will show what each one adds.</span><em>Not tested yet</em><a href="#sensor-plan">The test plan</a></li>
         </ol>
       </div>
     </article>
@@ -176,7 +178,7 @@
   <section id="storage-privacy" class="data-life">
     <h3>What happens to the data</h3>
     <div class="notebook">
-      <details id="privacy"><summary><span class="sum-t">What would leave the courier’s device?<small>Privacy, from recording to deletion (step 3 on the map)</small></span><span class="chip">A proposal, not tested yet</span></summary><div class="study"><p><strong>Current prototype.</strong> Research exports can contain RGB video, colored depth, camera poses and, on outdoor runs, GPS and time. The public Portal serves selected exhibit models, images, trajectories and measurements. These downloads can reveal room layout, movement and visual details. Original recording packages are held separately. The Depth Pro 2 trial ran locally; a previous online detector trial used six selected frames with project-owner permission.</p><div class="table viz"><table><thead><tr><th scope="col">Stage</th><th scope="col">Proposed deployment control</th><th scope="col">How to verify it</th></tr></thead><tbody><tr><th scope="row">Capture</th><td>Let the courier pause recording. Exclude private handoff spaces and audio by default.</td><td>Inspect an export across a pause and confirm which sensor tracks exist.</td></tr><tr><th scope="row">Process</th><td>Extract geometry on-device. Detect and obscure faces, badges, screens and address labels before any frame leaves the device.</td><td>Audit exports on difficult frames; count missed identifiers and record who approved release.</td></tr><tr><th scope="row">Share</th><td>Give a visitor only the needed turn, public-facing landmark and route segment. Restrict full-resolution video and detailed interiors to authorized reviewers.</td><td>Open the visitor view with a fresh account and test each linked asset.</td></tr><tr><th scope="row">Retain and delete</th><td>Set expiry by data type. Track which thumbnails, point colors and cached maps came from each scan.</td><td>Delete a test scan and verify the removal of derived copies and the documented backup expiry.</td></tr></tbody></table></div><p>These deployment controls are proposals. Automatic redaction, retention deadlines, bystander consent procedures and deletion across backups have not been verified. Public downloads and Git history can outlive a later removal.</p></div></details>
+      <details id="privacy"><summary><span class="sum-t">What would leave the courier’s device?<small>Privacy, from recording to deletion (step 3 on the map)</small></span><span class="chip">A proposal, not tested yet</span></summary><div class="study"><p><strong>Current prototype.</strong> Research exports can contain RGB video, colored depth, camera poses and, on outdoor runs, GPS and time. The public Portal serves selected exhibit models, images, trajectories and measurements. These downloads can reveal room layout, movement and visual details. Original recording packages are held separately. One walk video is public, with people and nearby cars blurred. The Depth Pro 2 trial ran locally; a previous online detector trial used six selected frames with project-owner permission.</p><div class="table viz"><table><thead><tr><th scope="col">Stage</th><th scope="col">Proposed deployment control</th><th scope="col">How to verify it</th></tr></thead><tbody><tr><th scope="row">Capture</th><td>Let the courier pause recording. Exclude private handoff spaces and audio by default.</td><td>Inspect an export across a pause and confirm which sensor tracks exist.</td></tr><tr><th scope="row">Process</th><td>Extract geometry on-device. Detect and obscure faces, badges, screens and address labels before any frame leaves the device.</td><td>Audit exports on difficult frames; count missed identifiers and record who approved release.</td></tr><tr><th scope="row">Share</th><td>Give a visitor only the needed turn, public-facing landmark and route segment. Restrict full-resolution video and detailed interiors to authorized reviewers.</td><td>Open the visitor view with a fresh account and test each linked asset.</td></tr><tr><th scope="row">Retain and delete</th><td>Set expiry by data type. Track which thumbnails, point colors and cached maps came from each scan.</td><td>Delete a test scan and verify the removal of derived copies and the documented backup expiry.</td></tr></tbody></table></div><p>These deployment controls are proposals. Automatic redaction, retention deadlines, bystander consent procedures and deletion across backups have not been verified. Public downloads and Git history can outlive a later removal.</p></div></details>
       <details id="storage"><summary><span class="sum-t">How much data does a repeat visit add?<small>Storage per return visit, tested November 17 (step 4 on the map)</small></span><span class="chip ok">About 20% less</span></summary><div class="study"><p class="plain">A building doesn’t change much between visits, so the second scan can be stored as changes to the first. Doing that made each new batch about 20% smaller.</p><p>We ran the official DéjàView encoder and decoder on the November 11 parallel walk. For each phone the first 14 depth frames built a reference and the next 15 were encoded against it. These are same-walk depth results; RGB and video are excluded.</p><div class="table viz"><table><thead><tr><th scope="col">Geometry codec</th><th scope="col">New batch size ↓</th><th scope="col">95th-percentile source-to-decoded distance ↓</th></tr></thead><tbody><tr><th scope="row">Standalone Draco</th><td>554,721 B</td><td>0.28–0.29 cm</td></tr><tr><th scope="row">DéjàView · 2 cm</th><td>519,267 B</td><td>0.32–1.56 cm</td></tr><tr><th scope="row">DéjàView · 5 cm</th><td>446,116 B</td><td>3.25–3.56 cm</td></tr><tr><th scope="row">DéjàView · 10 cm</th><td>396,679 B</td><td>6.16–6.25 cm</td></tr></tbody></table></div><p>At 5 cm, each comparable new batch saves 108,605 bytes (19.6%). The additional 6.17 MB base map takes about 57 such batches to recover if both methods already retain the same reference frames. The first assembled package was 16.05 MB, versus 15.39 MB for the complete raw depth capture.</p><p>Decoder checks matter. An empty retained-point list could restore an entire old surface. In one Zoe test, a decoder correction reduced the reverse 95th-percentile distance from 7.16 m to 3.51 cm with the same payload. The DéjàView quality figures above use the corrected decoder.</p><a href="https://fawadahm.github.io/assets/pdf/dejaview.pdf">Read the DéjàView paper ↗</a>
 </div></details>
     </div>
@@ -574,6 +576,127 @@
     <p class="viz-cap log-note">Dates are when a result was recorded. An experiment can use a recording from an earlier day.</p>
   </section>
 
+  <section id="qa" class="section qa">
+    <header class="head"><h2>Questions and answers</h2><p class="lede">A map made by couriers raises three questions: where all the data goes, whether anyone has done this before, and what it could give away.</p></header>
+
+    <article class="finding" id="qa-storage">
+      <div class="finding-text">
+        <p class="finding-q">How do you store a building that gets scanned again and again?</p>
+        <h3>Keep the shape, drop the pictures, and save each return visit as changes only.</h3>
+        <p>That is our plan. Two published ideas point the way.</p>
+        <p><b>Tesla keeps moments, not whole drives.</b> A car can record a short clip when its software and its driver disagree. A Tesla patent filing then joins trips by different cars through something they all passed, such as a crosswalk. For us, that shared thing would be a door.</p>
+        <p><b>DéjàView keeps only what changed.</b> Self-driving cars repeat the same roads, so this research method stores each scan as the difference from earlier ones. Its authors report files 210 times smaller, with errors under 15 cm. We tried it on one indoor walk, and each new scan got 19.6% smaller, once a first map was saved.</p>
+        <p class="finding-next"><b>Next</b> Scan the same corridor on two different days, and measure how much really changes.</p>
+        <p class="finding-links"><a href="#storage">Our storage test</a><a href="https://fawadahm.github.io/assets/pdf/dejaview.pdf">The DéjàView paper</a><a href="https://patents.google.com/patent/WO2024073033A1/en">The Tesla patent filing</a></p>
+      </div>
+      <div class="stage weigh">
+        <h4>What one nine-minute walk weighs</h4>
+        <dl class="wt">
+          <div class="drop" style="--w:100%"><dt>Video</dt><dd><i></i><b>853 MB</b></dd></div>
+          <div class="drop" style="--w:24.1%"><dt>Photos</dt><dd><i></i><b>206 MB</b></dd></div>
+          <div style="--w:31.4%"><dt>3D surfaces</dt><dd><i></i><b>268 MB</b></dd></div>
+          <div style="--w:6.6%"><dt>Distances</dt><dd><i></i><b>56 MB</b></dd></div>
+          <div style="--w:.3%"><dt>The path</dt><dd><i></i><b>0.02 MB</b></dd></div>
+        </dl>
+        <p class="wt-key"><span class="drop">Pictures, which we would delete</span><span>Shape, which we would keep</span></p>
+        <p class="stage-note">Three quarters of the files Phone A saved on November 29 are pictures. They are also the part that gives people away.</p>
+        <hr>
+        <div class="grow" id="grow">
+          <label for="grow-n"><span>New scans added to the same place</span><output>100</output></label>
+          <div class="grow-track"><input id="grow-n" type="range" min="0" max="300" value="100" step="1"></div>
+          <dl class="wt"><div class="drop"><dt>Each in full</dt><dd><i></i><b></b></dd></div><div><dt>Changes only</dt><dd><i></i><b></b></dd></div></dl>
+          <p class="grow-say" role="status"></p>
+          <p class="stage-note">Worked out from one test batch, at 5 cm detail. We have not measured real return visits yet.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="finding" id="qa-crowd">
+      <div class="finding-text wide">
+        <p class="finding-q">Does anyone else learn places from people passing through?</p>
+        <h3>Yes. Tesla learns the road, DoorDash the entrance and Airbnb the rooms. In what we read, none of the three maps the walk in between.</h3>
+      </div>
+      <div class="stage peers">
+        <svg class="qa-defs" width="0" height="0" aria-hidden="true"><defs><g id="qa-street">
+        <path class="ground" d="M0 156H262V150H1120"/>
+        <path class="v" d="M176 112L276 84V146Z"/><path class="v" d="M72 112L4 88V144Z"/>
+        <path class="body" d="M62 146c-4 0-6-2-6-6v-12c0-6 4-9 10-10l16-3 16-16c3-3 6-4 10-4h32c5 0 8 1 11 5l14 16 14 3c7 1 10 5 10 11v10c0 4-2 6-6 6z"/>
+        <path class="cut" d="M92 114l11-12c2-2 4-3 7-3h12v15zM128 99h13c3 0 5 1 7 3l9 12h-29z"/>
+        <circle class="wheel" cx="84" cy="146" r="10"/><circle class="wheel" cx="162" cy="146" r="10"/>
+        <path class="dash" d="M62 172h188"/>
+        <path class="wall" d="M424 150V26H1100V150M400 62h60M424 40H1100"/>
+        <path class="door" d="M424 150V80h34v70M441 80v70"/>
+        <path class="v" d="M350 112L452 66V148Z"/>
+        <path class="ours" d="M270 146H828"/><circle class="node" cx="270" cy="146" r="5"/><circle class="node" cx="828" cy="146" r="5"/>
+        <g class="person" transform="translate(334 0)"><circle cx="0" cy="92" r="7"/><path d="M-8 102h15c3 0 4 2 4 4v18H6v24H1v-20h-2v20h-6v-24h-3v-18c0-2 1-4 2-4z"/><path class="bag" d="M-22 102h13v20h-13z"/><path class="arm" d="M6 108l9 4"/><rect x="13" y="106" width="4" height="10" rx="1"/></g>
+        <path class="wall thin" d="M540 40V150M560 40v12M700 40v12M790 40v12"/>
+        <path class="v own" d="M664 110L760 62V146Z"/><path class="v own" d="M656 110L586 70V146Z"/>
+        <g class="person" transform="translate(656 0)"><circle cx="0" cy="92" r="7"/><path d="M-8 102h15c3 0 4 2 4 4v18H6v24H1v-20h-2v20h-6v-24h-3v-18c0-2 1-4 2-4z"/><path class="bag" d="M-22 102h13v20h-13z"/><rect x="10" y="108" width="4" height="10" rx="1"/></g>
+        <path class="wall" d="M840 26V150"/><path class="door" d="M834 150V84h12v66"/>
+        <path class="bed" d="M936 150v-34M936 138h100v12M940 138v-8c0-4 2-6 6-6h14c4 0 6 2 6 6v8M966 130h62c5 0 8 3 8 8"/>
+        <path class="bed" d="M1062 150v-58M1050 92h24l-6-18h-12z"/><path class="bed" d="M962 62h44v30h-44zM984 62v30"/>
+        <path class="frame" d="M900 68V52h16M1082 52h16v16M1098 132v16h-16M916 148h-16v-16"/>
+        <text x="26" y="176">Road</text><text x="306" y="172">Curb</text><text x="441" y="172" text-anchor="middle">Entrance</text><text x="586" y="172">Corridor</text><text x="828" y="172" text-anchor="end">Door</text><text x="866" y="172">Room</text>
+      </g></defs></svg>
+        <ol>
+        <li><svg viewBox="0 0 280 186" role="img" aria-label="A road with a car whose cameras look ahead and behind."><use href="#qa-street"/></svg>
+          <b>Tesla</b>
+          <dl><div><dt>Who passes by</dt><dd>Drivers, on trips they were making anyway.</dd></div><div><dt>What they send</dt><dd>A short clip when the car’s software and the driver disagree.</dd></div><div><dt>What it becomes</dt><dd>Training for the neural networks inside the cars. A Tesla patent filing also joins trips by different cars into one 3D model.</dd></div><div class="take"><dt>What we take from it</dt><dd>Send the moments that don’t match the map, and skip the rest.</dd></div></dl>
+          <p><a href="https://spectrum.ieee.org/tesla-autopilot-data-deluge">IEEE Spectrum, 2022</a><a href="https://patents.google.com/patent/WO2024073033A1/en">The patent filing</a></p></li>
+        <li><svg viewBox="280 0 280 186" role="img" aria-label="A courier photographs the entrance of a building from the curb."><use href="#qa-street"/></svg>
+          <b>DoorDash</b>
+          <dl><div><dt>Who passes by</dt><dd>Couriers, paid for each task.</dd></div><div><dt>What they send</dt><dd>Photos and videos, for example of a hotel entrance.</dd></div><div><dt>What it becomes</dt><dd>The next courier finds the drop-off. Other tasks train AI and robots. Couriers have done over 2 million tasks since 2024.</dd></div><div class="take"><dt>What we take from it</dt><dd>Couriers are already at the door, and they can be paid for looking.</dd></div></dl>
+          <p><a href="https://about.doordash.com/en-us/news/introducing-doordash-tasks">DoorDash, March 2026</a></p></li>
+        <li class="us"><svg viewBox="560 0 280 186" role="img" aria-label="A courier with two phones walks down a corridor to a door."><use href="#qa-street"/></svg>
+          <b>Spatial Duo</b>
+          <dl><div><dt>Who passes by</dt><dd>Couriers, on the way from the curb to a door. So far only our own team has recorded.</dd></div><div><dt>What they send</dt><dd>Distances, doors and signs, measured by the phones on a chest strap.</dd></div><div><dt>What it becomes</dt><dd>A map of the way in, for the next courier or visitor.</dd></div><div class="take"><dt>What is missing</dt><dd>A test with real couriers.</dd></div></dl>
+          <p><a href="#system">How it would work</a></p></li>
+        <li><svg viewBox="840 0 280 186" role="img" aria-label="A bedroom behind the door, framed like a photograph."><use href="#qa-street"/></svg>
+          <b>Airbnb</b>
+          <dl><div><dt>Who passes by</dt><dd>Hosts, who photograph their homes.</dd></div><div><dt>What they send</dt><dd>Photos of each room.</dd></div><div><dt>What it becomes</dt><dd>AI sorts them into a tour, room by room. We found nothing public about turning them into a map.</dd></div><div class="take"><dt>What we take from it</dt><dd>Hold back the exact place until someone needs it. Guests get the street address once their booking is confirmed.</dd></div></dl>
+          <p><a href="https://news.airbnb.com/airbnb-2023-winter-release/">Airbnb, 2023</a><a href="https://www.airbnb.com/help/article/2141">Its address rule</a></p></li>
+        </ol>
+      </div>
+    </article>
+
+    <article class="finding" id="qa-privacy">
+      <div class="finding-text">
+        <p class="finding-q">Could these recordings give people or places away?</p>
+        <h3>Yes, even with the GPS deleted. The picture itself says where it was taken.</h3>
+        <p><b>Case study: Raven.</b> Raven is a paid tool from a company called Graylark. Give it one photo and it suggests where the photo was taken, sometimes down to the street. It needs no GPS. When there is no landmark, it can look at buildings, plants and materials.</p>
+        <p>Raven is made mainly for police, government and investigators. Until April 2026 it was called GeoSpy.</p>
+        <p>We had the same problem in our own files. On one walk, the text reader in our app picked up a café name, a room number and a stranger’s license plate.</p>
+        <p class="finding-links"><a href="https://graylark.com/raven">Raven</a><a href="https://graylark.com/raven/faq">What Raven says it can do</a><a href="#privacy">Our full privacy plan</a></p>
+      </div>
+      <div class="stage clues" id="clues" data-step="photo">
+        <div class="seg" role="group" aria-label="What we remove"><button type="button" data-step="photo" aria-pressed="true">As recorded</button><button type="button" data-step="gps" aria-pressed="false">No GPS</button><button type="button" data-step="blur" aria-pressed="false">No words</button><button type="button" data-step="shape" aria-pressed="false">Shape only</button></div>
+        <div class="clue-pic">
+          <img src="ll2-assets/outdoor-20261129/demo-photo.webp" width="756" height="840" loading="lazy" alt="A frame from our walk: a concrete pillar with posters, a banner, a metal curtain and a hallway floor.">
+          <img class="b" src="ll2-assets/outdoor-20261129/demo-blur.webp" width="756" height="840" loading="lazy" alt="">
+          <img class="s" src="ll2-assets/outdoor-20261129/demo-shape.webp" width="756" height="840" loading="lazy" alt="">
+          <i style="--x:11.6%;--y:15%" aria-hidden="true">1</i>
+          <i style="--x:6.5%;--y:44.5%" aria-hidden="true">2</i>
+          <i style="--x:39%;--y:76%" aria-hidden="true">3</i>
+          <i style="--x:91.3%;--y:36.6%" aria-hidden="true">4</i>
+          <i style="--x:60%;--y:37%" data-keep aria-hidden="true">5</i>
+        </div>
+        <ol class="clue-list"><li>A café poster that names the building</li><li>A course flyer with days and times</li><li>The university’s logo on a banner</li><li>A room sign</li><li data-keep>The look of the concrete and the metal curtain</li></ol>
+        <p class="clue-say" role="status"></p>
+        <p class="stage-note">One frame from our November 29 walk, just inside the entrance. We chose the clues by eye and have not run Raven on it.</p>
+      </div>
+      <div class="stage lineup guard">
+        <h4>What we do about it</h4>
+        <ol>
+          <li><b>Record less</b><span>Only between the curb and the door, with a pause button.</span><em>Planned</em></li>
+          <li class="ok"><b>Blur before sharing</b><span>For the walk video on this page, software on our own computer looked for people and nearby cars in all 6,796 frames. We blurred what it found.</span><em>Done for that video</em></li>
+          <li><b>Keep the shape, not the pictures</b><span>The phone turns pictures into distances and door positions, then deletes the pictures.</span><em>Planned</em></li>
+          <li><b>Show only the way in</b><span>A visitor gets the route to one door, not the whole building.</span><em>Planned</em></li>
+        </ol>
+        <p class="stage-note"><b>Still open.</b> A shape isn’t anonymous either: our own software finds a place by matching its shape to a floor plan. And we have no good way yet to ask the people who walk past, or whoever runs the building.</p>
+      </div>
+    </article>
+  </section>
+
 <section class="section" id="references"><header class="head"><h2>What we build on</h2><p class="lede">Papers and tools, grouped by the step they help with. Finding a person on a floor plan comes first, because that is the step that keeps failing.</p></header>
 <details open><summary><span class="sum-t">Finding a person on a floor plan (6)</span></summary><ul class="reflist">
 <li><a href="https://ieeexplore.ieee.org/document/8206168">Boniardi et al. · Robust LiDAR-based localization in architectural floor plans (IROS 2017)</a><span>LiDAR scans matched to CAD floor plans with robust scan matching; the closest match to our setup.</span></li>
@@ -587,6 +710,7 @@
 <details><summary><span class="sum-t">Lining up scans and storing them (4)</span></summary><ul class="reflist"><li><a href="https://fawadahm.github.io/assets/pdf/VRF_Mobisys_2024.pdf">VRF · MobiSys paper</a></li><li><a href="https://fawadahm.github.io/assets/pdf/dejaview.pdf">DéjàView · reference-based compression</a></li><li><a href="https://github.com/verlab/accelerated_features">XFeat · local feature matching</a></li><li><a href="https://www.open3d.org/docs/release/tutorial/pipelines/global_registration.html">Open3D · global registration</a></li></ul></details>
 <details><summary><span class="sum-t">Recognizing places and rebuilding them in 3D (8)</span></summary><ul class="reflist"><li><a href="https://github.com/baranowskibrt/onecanvas">OneCanvas · multi-view scene understanding</a></li><li><a href="https://www.ultralytics.com/vlm">Ultralytics VLM · open-vocabulary detection</a></li><li><a href="https://github.com/THU-MIG/yoloe">YOLOE · visual detection baseline</a></li><li><a href="https://github.com/Visionary-Laboratory/LoopVGGT">LoopVGGT · multi-view geometry</a></li><li><a href="https://github.com/nmjfry/active-vision-transformers">aViT · active visual encoding</a></li><li><a href="https://github.com/be2rlab/ACCORD">ACCORD · visual-inertial reconstruction</a></li><li><a href="https://github.com/wuyi2121/OpenXNav">OpenXNav / UrbanAgent · visual navigation</a></li><li><a href="https://github.com/apple-aiml-research/ml-depth-pro-2">Apple Depth Pro 2 · metric depth</a></li></ul></details>
 <details><summary><span class="sum-t">Combining sensors (4)</span></summary><ul class="reflist"><li><a href="https://docs.openvins.com/gs-calibration.html">OpenVINS · camera–IMU calibration</a></li><li><a href="https://github.com/hku-mars/FAST_LIO">FAST-LIO · LiDAR–inertial odometry</a></li><li><a href="https://github.com/ucsdwcsng/WAIS">WAIS · Wi-Fi sensing</a></li><li><a href="https://getslopes.com/">Slopes · activity tracking product reference</a></li></ul></details>
+<details><summary><span class="sum-t">Other companies’ maps, and privacy (7)</span></summary><ul class="reflist"><li><a href="https://spectrum.ieee.org/tesla-autopilot-data-deluge">IEEE Spectrum · Tesla’s Autopilot depends on a deluge of data (2022)</a></li><li><a href="https://patents.google.com/patent/WO2024073033A1/en">Tesla · Labeling training data using high-volume navigation data (patent application, 2024)</a></li><li><a href="https://about.doordash.com/en-us/news/introducing-doordash-tasks">DoorDash · Introducing DoorDash Tasks (2026)</a></li><li><a href="https://news.airbnb.com/airbnb-2023-winter-release/">Airbnb · 2023 Winter Release, AI photo tour</a></li><li><a href="https://www.airbnb.com/help/article/2141">Airbnb · When guests see the street address</a></li><li><a href="https://graylark.com/raven">Graylark · Raven, formerly GeoSpy</a></li><li><a href="https://graylark.com/raven/faq">Graylark · Raven questions and answers</a></li></ul></details>
 <details><summary><span class="sum-t">Project materials and research tools (5)</span></summary><ul class="reflist"><li><a href="https://www.figma.com/slides/ny6uC8LDIiltTLexR1dDHp">Milestone 3 · problem and workflow</a></li><li><a href="https://www.figma.com/board/bgfTUOgNSwbOAhEyW89AQm/IDEP">IDEP · experiment board</a></li><li><a href="https://www.figma.com/slides/DVPxwJLMneLTkhCsvrKq0H">Project presentation · visual design reference</a></li><li><a href="https://github.com/wanshuiyin/auto-claude-code-research-in-sleep">ARIS · research workflow</a></li><li><a href="https://claude.ai/artifact/PBVU7vF6FMwsGsZEP81dfn#single">Claude · independent LL2 interpretation used for scoring</a></li></ul></details>
 </section>
   <footer>
@@ -604,7 +728,7 @@
 <p id="ask-status" role="status"></p>
 <form id="ask-form"><div id="ask-source" hidden><img id="ask-preview" hidden alt=""><span class="ask-quote"><span id="ask-excerpt"></span><small id="ask-from"></small></span><button type="button" class="ask-icon" id="ask-unattach" aria-label="Remove selected evidence" title="Remove"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 5l6 6M11 5l-6 6"/></svg></button></div><div class="ask-row"><button type="button" class="ask-icon" id="ask-region" aria-label="Circle an area on the page" title="Circle an area on the page"><svg viewBox="0 0 16 16" aria-hidden="true"><ellipse cx="8" cy="7" rx="5.5" ry="4.25" stroke-dasharray="2.4 2"/><path d="M5.3 10.5c-.7 1.2-.5 2.4.5 3.1"/></svg></button><textarea id="ask-question" rows="1" enterkeyhint="send" aria-label="Your question" placeholder="Ask about this research…" maxlength="1800"></textarea><button id="ask-run" type="submit" aria-label="Send" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 12.5v-9M4 7.5l4-4 4 4"/></svg></button></div></form>
 </div></section></aside>
-<script type="module" src="portal.js?v=20261209e"></script>
+<script type="module" src="portal.js?v=20261209g"></script>
 <script type="module" src="depth-benchmark.js?v=20261209e"></script>
 <script type="module" src="algorithm.js?v=20261209e"></script>
 <script defer src="vendor/listen-beam.js?v=1"></script>

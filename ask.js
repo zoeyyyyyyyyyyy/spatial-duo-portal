@@ -321,7 +321,7 @@
   const starterQuestions = {
     'Does it work for both phones?': 'Explain the held-out Phone B local lock test on the same two walks. Give the Phone A and Phone B counts out of 96 for straight walls and for walls plus free space. Each mounting configuration includes BOTH phones.',
     'Why not use doors as landmarks?': 'Why did the door-anchor experiment on the LL2 floor plan fail? Explain the plan resolution and nearest candidate distances.',
-    'Which sensors work best?': 'The research question is which combination and arrangement of sensors works best for finding the way inside. Two iPhones, each with one LiDAR and one camera, are only the first setup. What has been tested so far, what did the second LiDAR add, and what is still untested, such as the second camera by itself?'
+    'Which sensors work best?': 'The research question is which combination and arrangement of sensors works best for finding the way inside. Two iPhones, each with one LiDAR and one camera, are only the first setup. One LiDAR alone was tested against two on the same walks: starting near a known door, Phone A alone 96 of 96, Phone B alone 38 of 96, both together 81 of 96. Explain what one LiDAR can do, what the second one added, and what is still untested, such as the second camera by itself.'
   };
   el('prompts').onclick = e => {
     const button = e.target.closest('button');
