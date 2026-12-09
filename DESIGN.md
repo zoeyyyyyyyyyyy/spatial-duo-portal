@@ -17,6 +17,24 @@ The Portal follows the project deck: white, ink and one blue, set in DM Sans. Ev
 3. **Every number has a direction.** Put "lower is better" or "higher is better" next to every metric, and mark the single best value.
 4. **Show what is unverified.** A missing measurement gets a dashed "Not measured" or "Unverified" chip. Never leave it blank and never show it as 0.
 
+## Page order
+
+The homepage answers "how far does it get on a first visit today?" first and keeps the detail further down.
+
+1. **Walk** (`#watch`): the Nov 29 replay, with the four-stage `.today` strip above it.
+2. **Findings** (`#progress`): three `.finding` rows, one per research question. Each has one answer, one figure and one next step.
+3. **How it works** (`#how`): the story, the system map, then privacy and storage folded under the map steps they belong to.
+4. **Evidence** (`#evidence`): the best result at each step, and the recordings.
+5. **Timeline** (`#timeline`): every experiment, newest first.
+6. **References.**
+
+Two rules keep it readable:
+
+- **An experiment lives in one place: its `.exp` row in the timeline.** Add new work there, under the date it was recorded, with `data-q` set to its question. Don't add a new section for it.
+- **A conclusion links to its experiment** instead of repeating it. Change a finding or an evidence row only when the new result changes the answer.
+
+Any link to an experiment's id opens its row. Figures that come from data go into `data-study` (`portal.js`) or `data-bench` (`benchmark.js`) slots.
+
 ## Color tokens
 
 ### Neutrals
@@ -38,8 +56,8 @@ The Portal follows the project deck: white, ink and one blue, set in DM Sans. Ev
 
 | Token | Value | Use |
 |---|---|---|
-| `--blue` | #0066dd | Our method, links, active tab, revised estimate |
-| `--blue-soft` | #e8f0fc | Selected timeline row, "Next test" card |
+| `--blue` | #0066dd | Our method, links, active state, our location estimate |
+| `--blue-soft` | #e8f0fc | Hover on linked cards, "Next test" card |
 
 The site icon (`favicon.svg`, with `favicon.ico` and `apple-touch-icon.png` exported from it) is a walked route: a blue path (`#3d8bff`) curving up to a white destination dot, on a near-black tile (`#0b0b0c`). It stands for the last mile, the walk that ends at the right door. Keep it as the tab icon only; it is not a logo for figures or slides.
 
@@ -111,7 +129,6 @@ DM Sans, weights 400, 500 and 600. Headings use 500 with tight tracking (`--trac
 | `.ghost` | Small utility button ("Expand all") |
 | `.vk-btn`, `.vk-btn.dark` | Toolbar buttons in viewers |
 | `.seg`, `.vk-seg` | Segmented control: pick one of a few options |
-| `.tabs` | Research-question tabs with a sliding pill (`site.js`) |
 | `.vk-chip` | Toggle something on the canvas (checkbox inside) |
 | `.rp-layer` | Toggle a replay line, with its line swatch `.sw.old` / `.sw.new` / `.sw.ref` |
 | `.atlas-tools`, `.walk-nav` | Scene and recording pickers with previous/next |
@@ -121,7 +138,8 @@ DM Sans, weights 400, 500 and 600. Headings use 500 with tight tracking (`--trac
 | Class | Use |
 |---|---|
 | `chip(text, tone)` | `ok` / `warn` / `bad` / neutral. States the key result in a study header. |
-| `.seg-bar`, `.flow`, `.tline` | Progress. Three states: `done` (green), `now` (amber, pulsing), `next` (outline). `.later` is faded. |
+| `.today` | The four stages of a first visit. `ok`, `warn` or `open` sets the top edge. A link with `data-play` / `data-to` (seconds) plays that part of the walk. |
+| `.log`, `.log-day`, `.exp` | The timeline. Days are `done` (green), `now` (amber) or `next` (outline). `.plan` holds the open and upcoming work. |
 | `.rqfoot` | Two cards: "What we can conclude" (surface) and "Next test" (`.next`, blue) |
 | `.verdict.ok` / `.warn` / `.bad` | Qualitative outcomes, colored on the left edge |
 
@@ -144,7 +162,6 @@ Use these to explain how a method works, not to report raw numbers.
 
 | Class | Use |
 |---|---|
-| `.pipeline` | Numbered stages in a row. Each `li` takes `ok`, `warn` or `bad`; the colored top edge and the `em` line show the stage's status. |
 | `.bigstats` | Three headline numbers with a one-line meaning. `.bad` / `.warn` tint the number. |
 | `.fig3`, `.fig2`, `.figrow` | Equal-width figure rows. Put the claim in bold at the start of each `figcaption`. |
 | `.howto` | Numbered method cards. `.was` names what the step replaced. |
@@ -165,7 +182,7 @@ Use these to explain how a method works, not to report raw numbers.
 
 ### Location replay
 
-`mountReplay(root, { out, dataset, base })` from `replay.js`:
+`mountReplay(root, { out, dataset, base })` from `replay.js`. `only`, `title` and `names` trim it for the Walk section (`watch.js`), and it returns `play(from, to, seconds)`:
 
 - **Map:** greyed out and fitted to the walk.
 - **Lines:** earlier estimate (gray, dashed), revised (blue) and offline reference (green, dotted).

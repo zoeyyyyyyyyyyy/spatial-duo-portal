@@ -1,5 +1,5 @@
-import {mountReplay} from './replay.js?v=perimeter1';
-import {compare,delta,bars,stats,timeline,chip} from './viz.js?v=20261205j';
+import {mountReplay} from './replay.js?v=20261209b';
+import {compare,delta,bars,stats,timeline,chip} from './viz.js?v=20261209b';
 const $=s=>document.querySelector(s);
 const base='ll2-assets/';
 const get=async path=>{const r=await fetch(base+path);if(!r.ok)throw Error(path);return r.json()};
@@ -9,8 +9,9 @@ const studies='studies/repeat-dec04/';
 const study=(title,tag,body)=>'<details><summary><span class="sum-t">'+title+'</span>'+tag+'</summary><div class="study">'+body+'</div></details>';
 const hits=(h,n)=>({v:h/n,text:h+' / '+n,tone:h?'':'bad'});
 const m=v=>({v,text:v.toFixed(1)+' m'});
-$('#findings').innerHTML=[
-study('Sensor timing and mount calibration',chip('Side depth 18.3 s sooner, error doubled','warn'),
+// Each study fills its entry in the timeline; the title and verdict live in index.html.
+const studyBody={
+timing:(
   '<div class="table viz"><table><thead><tr><th>Replay measure</th><th>60° / 75 mm</th><th>30° / 130 mm</th></tr></thead><tbody>'
   +'<tr><th scope="row">First use of side depth<span class="dir">earlier is better</span></th><td>'+delta(17.92,17.92,{unit:'s',digits:2})+'</td><td>'+delta(26.40,8.09,{unit:'s',digits:2})+'</td></tr>'
   +'<tr><th scope="row">Side-depth updates<span class="dir">more is better</span></th><td>'+delta(10,13,{better:'high',digits:0})+'</td><td>'+delta(3,7,{better:'high',digits:0})+'</td></tr>'
@@ -18,7 +19,7 @@ study('Sensor timing and mount calibration',chip('Side depth 18.3 s sooner, erro
   +'<tr><th scope="row">Correct hall, old and new</th><td>'+chip('0 / 28','bad')+'</td><td>'+chip('0 / 15','bad')+'</td></tr>'
   +'<tr><th scope="row">Estimated camera angle</th><td>61.7° · 20 samples</td><td>27.8° · 3 samples</td></tr>'
   +'</tbody></table></div><p>The apparent 356 mm separation in the nominal 75 mm rig fell to 350 mm after motion-based clock correction. On 16 identical later frames, changing the spatial alignment alone moved the median from 398 to 283 mm. The old recordings have no independently measured rig pose.</p>'),
-study('Matching a first visit to the floor plan',chip('Best: free-space checks, 7 / 15','ok'),
+'plan-match':(
   compare([{label:'Cumulative input'},{label:'60° / 75 mm · correct hall',better:'high'},{label:'median distance',better:'low'},{label:'30° / 130 mm · correct hall',better:'high'},{label:'median distance',better:'low'}],[
     ['Primary depth, simplified projection',hits(0,28),m(28.3),hits(0,15),m(34.8)],
     ['+ Pose compensation',hits(0,28),m(42.0),hits(0,15),m(24.1)],
@@ -27,33 +28,34 @@ study('Matching a first visit to the floor plan',chip('Best: free-space checks, 
     ['+ Free-space checks',hits(3,28),m(52.8),hits(7,15),m(40.7)]
   ],{caption:'Each step adds to the one above. Distance is the median to the offline reference.'})
   +'<p>Six of seven hits on the 30° walk reused an observation. Neither walk sustained three independent hits. The reference was computed offline; positions were not surveyed.</p><p>F³Loc, UnLoc and SemRayLoc depth predictions also ran on 45 Zoe images. All three scored 0/15 and 0/28 using our shared whole-floor matcher.</p>'),
-study('Recognizing the route on a return visit',chip('6 of 7 walks recognized','ok'),
+revisit:(
   compare([{label:'Query rig'},{label:'First RGB-D confirmation',better:'low',fmt:v=>v+' s'},{label:'Difference from offline fit',better:'low',fmt:v=>v.toFixed(2)+' m'}],[
     ['60° / 90 mm',{text:'Never confirmed',tone:'bad'},null],
     ['60° / 110 mm',2,.12],['30° / 75 mm',8,.16],['30° / 90 mm',4,.16],['30° / 110 mm',2,.04],['30° / 130 mm',2,.29],['30° / 170 mm',2,.24]
   ],{naText:'—'})
   +pic('studies/revisit-matches.jpg','Corresponding features across two walks, checked against measured depth.')
   +'<p>The 60° / 75 mm walk supplied the reference gallery. On 11 independently RGB-D-verified queries, aViT retrieved the corresponding reference first in 8 cases and in the top three in 10.</p>'),
-study('Geometry, competing positions and failure cases',chip('Best: 3 m correction limit, 3.97 m','ok'),
+geometry:(
   bars([['Corridor-only search',17.15],['Walkable-area search',4.11],['Unconstrained multi-height',6.64],['3 m correction limit',3.97],['Two-branch adjustment',5.05]],{unit:'m',caption:'60° / 75 mm walk · mean distance to the nearest point of the hand-drawn route. Lower is better. The sketch has no per-frame timestamps.'})
   +pic('shape-6075-0.jpg','Measured local geometry from the 60° / 75 mm walk.')
   +'<p>The two candidates diverged by about 8.4 m at 1.92 s. At 3.92 s a near-horizontal ray hit a white door or vertical surface. Treating every drawn fixture edge as an obstacle at the observed height penalized a plausible location. Lisa later supplied evidence against candidate B.</p>'
   +bars([['Two-branch comparison',15/16,'15 / 16'],['Baseline',7/16,'7 / 16']],{better:'high',caption:'30° / 130 mm · estimates inside the reference hall. This test began with two hypotheses; the whole-floor experiment above used a much larger search space. Both used walks seen during development.'})),
-study('Building a reusable scan library',chip('Mismatch −78%','ok'),
+library:(
   stats([{label:'Visual mismatch after local alignment',a:19.0,b:4.25,unit:'cm'},{label:'Stored bytes for one new depth batch',a:554721,b:446116,unit:'bytes',digits:0,note:'Break-even after about 57 similar batches'}])
   +'<p>November 11 walking trial. The storage test excluded video.</p>'),
-study('GPS and inertial tracking outdoors',chip('12.06 → 3.46 m','ok'),
+outdoor:(
   bars([['Hold last GPS position',12.06],['+ ARKit visual-inertial motion',3.46]],{unit:'m',caption:'Median discrepancy at the next GPS fix, 34 ten-second windows on November 29. Lower is better.'})
   +'<p>The check used the next GPS fix as its reference. This recording contains fused poses; raw accelerometer and gyroscope streams were unavailable.</p>'),
-study('What the cameras recognized',chip('No model attributable','bad'),
+cameras:(
   '<div class="verdicts">'+[['VLM1','Selected the wrong hall','bad'],['Qwen','Selected the wrong hall','bad'],['YOLOE','Kept both candidates','warn'],['OneCanvas','Found the directory, but answered the same with gray images','warn']].map(([n,t,tone])=>'<div class="verdict '+tone+'"><b>'+n+'</b><span>'+t+'</span></div>').join('')+'</div>'
   +pic(studies+'vlm-six.jpg','Six source frames used for the VLM1, Qwen and YOLOE comparison at 6.2 s.')
   +'<p>This test could not attribute any answer to the camera evidence.</p>'),
-study('From the street to the entrance',chip('Door found 1.2–2.7 s after crossing','ok'),
+entrance:(
   timeline({from:447,to:452,spans:[{a:448.25,b:449.75,label:'Outer door on video',tone:'ref'}],points:[{t:450.91,label:'System selects south entrance',tone:'blue'}],caption:'November 29 · seconds of video time. Reducing repeated visual observations from 312 to 301 kept the same decision time.'})
   +'<p>The door identifier has no independent field label.</p>'+pic('studies/field-dec04/two-thresholds.jpg','Exterior and interior thresholds used to review crossing time.')
   +'<p>Both outdoor walks were free walks. The maps can show when a junction was proposed or withdrawn. Scoring a turn instruction requires a destination and a recorded intended route.</p>')
-].join('');
+};
+for(const [k,html] of Object.entries(studyBody))document.querySelector('[data-study="'+k+'"]').innerHTML=html;
 const picker=$('#run'),frame=$('#cloud'),replay=$('#replay'),params=new URLSearchParams(location.search);
 const runs=['30/75','30/90','30/110','30/130','30/170','60/75','60/90','60/110','outdoor','outdoor-20261129'];
 const name=k=>k==='outdoor'?'November 27 · Outside to FL1':k==='outdoor-20261129'?'November 29 · Building perimeter to FL1':'LL2 · '+k.replace('/','° / ')+' mm';

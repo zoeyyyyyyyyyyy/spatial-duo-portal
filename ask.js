@@ -142,7 +142,10 @@
       Object.assign(spot.style, { left: (rect.x - scrollX) + 'px', top: (rect.y - scrollY) + 'px', width: rect.w + 'px', height: rect.h + 'px' });
       spot.hidden = false; return;
     }
-    node = node.matches('section,main,.alg-block') ? (node.querySelector('.bigstats,table,p') || node) : node;
+    let folded = false;
+    for (let d = node.closest('details'); d; d = d.parentElement.closest('details')) if (!d.open) d.open = folded = true;
+    if (folded) return void setTimeout(() => spotlight(node), 500); // scroll once the experiment has unfolded
+    node = node.matches('section,main,.alg-block,.exp') ? (node.querySelector('.bigstats,table,p') || node) : node;
     node.scrollIntoView({ block: 'center', behavior: 'instant' });
     const r = node.getBoundingClientRect();
     Object.assign(spot.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' });
@@ -212,9 +215,15 @@
       else item.textContent = text;
     });
   }
+  // a folded experiment has no innerText beyond its title, so read its source text instead
+  const readText = n => {
+    if (!n) return '';
+    if (n.id === 'progress') return [...n.querySelectorAll('.finding-text')].map(readText).join(' '); // the three answers, without the chart controls
+    return (n.closest('details:not([open])') ? n.textContent : n.innerText).replace(/\s+/g, ' ').trim();
+  };
   function evidence() {
     const project = [main.querySelector('.hero'), document.getElementById('progress'),
-      document.getElementById('paired-wall-results'), document.getElementById('scene1-holdout')].map(n => n?.innerText?.trim().slice(0, 1500)).filter(Boolean);
+      document.getElementById('held-out'), document.getElementById('scene1-holdout')].map(n => readText(n).slice(0, 1500)).filter(Boolean);
     return [excerpt.slice(0, 4500), ...project,
       'LL2 held-out check, 96 local perturbation trials per method: all wall faces A 2 B 0; straight walls A 96 B 38; straight walls plus free space A 38 B 73. These are repeated starts on two walks, not 96 independent routes. Whole-floor localization remains unresolved. The plan is 0.156 m per pixel. Door candidates were 1.3–3.6 m from ARKit doors; no door term was added.'
     ].join('\n');
@@ -241,7 +250,7 @@
     const relevant = selectedNode || (/\brig\b|hardware|tmf|esp32|raspberry|\bpi\b|gyro|tof|硬件|传感器|树莓派|陀螺/i.test(question) ? document.getElementById('sensor-rig') : null) || (/phone b|wall|墙/i.test(question) ? (/tie|side wall|侧墙/i.test(question) ? document.getElementById('side-wall-gate') : document.getElementById('held-out')) : document.getElementById('progress')) || main;
     const focusRect = selectedRect;
     try {
-      const payload = { prompt: ['Answer in the question language. Give one short finding followed by at most three separate bullet lines: evidence, meaning, limitation. Use at most 100 words unless details are explicitly requested.', relevant.innerText?.slice(0, 1400), section || 'Research portal', evidence(), 'Previous exchange:', history.slice(-2).join('\n').slice(-2000), 'Question:', question].join('\n').slice(0, 13950) };
+      const payload = { prompt: ['Answer in the question language. Give one short finding followed by at most three separate bullet lines: evidence, meaning, limitation. Use at most 100 words unless details are explicitly requested.', readText(relevant).slice(0, 1400), section || 'Research portal', evidence(), 'Previous exchange:', history.slice(-2).join('\n').slice(-2000), 'Question:', question].join('\n').slice(0, 13950) };
       if (shot) payload.image = shot;
       else if (image?.naturalWidth) {
         const canvas = document.createElement('canvas');

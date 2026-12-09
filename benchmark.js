@@ -1,15 +1,6 @@
-// Live benchmark charts inside each research-question card. Re-reads the data every minute.
-const cards = [...document.querySelectorAll('#progress .question')];
+// Benchmark charts next to the finding or experiment they belong to. Re-reads the data every minute.
 const assets = ['results.json', 'outdoor-20261129/scores.json', 'studies/algorithm-results.json'];
-const status = document.createElement('small');
-status.className = 'bench-status';
-document.querySelector('#progress h2').after(status);
-const panels = cards.map(card => {
-  const el = document.createElement('div');
-  el.className = 'benchpanel';
-  card.querySelector('.rqfoot').before(el);
-  return el;
-});
+const panel = name => document.querySelector(`[data-bench="${name}"]`);
 
 const row = (label, pct, value, cls = '', tag = '') =>
   `<div class="benchrow ${cls}"><span>${label}</span><span><i style="width:${Math.max(1.5, Math.min(100, pct))}%"></i></span><strong>${value}${tag ? `<em>${tag}</em>` : ''}</strong></div>`;
@@ -64,11 +55,13 @@ async function refresh() {
       if (!response.ok) throw Error();
       return response.json();
     }));
-    panels[0].innerHTML = alignment(rig);
-    panels[1].innerHTML = entrance(scores.entrance);
-    panels[2].innerHTML = revisit(study.revisit.windows.dense);
-    status.textContent = 'Live data · checked ' + new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) + ' · refreshes every minute';
-  } catch { status.textContent = 'Live refresh unavailable · showing the last available evidence'; }
+    panel('alignment').innerHTML = alignment(rig);
+    panel('entrance').innerHTML = entrance(scores.entrance);
+    panel('revisit').innerHTML = revisit(study.revisit.windows.dense);
+  } catch {
+    // keep charts that are already drawn; the next refresh tries again
+    for (const el of document.querySelectorAll('[data-bench]')) if (!el.querySelector('h4')) el.innerHTML = '<p class="viz-cap">These results did not load. Refresh to try again.</p>';
+  }
 }
 refresh();
 setInterval(() => { if (!document.hidden) refresh(); }, 60000);

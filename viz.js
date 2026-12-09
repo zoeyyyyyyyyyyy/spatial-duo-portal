@@ -71,7 +71,7 @@ export function timeline({ from, to, spans = [], points = [], unit = 's', captio
   return `<div class="tl">
     <div class="tl-track">
       ${spans.map(s => `<div class="tl-span ${s.tone || ''}" style="left:${x(s.a)};width:calc(${x(s.b)} - ${x(s.a)})"><span>${s.label}</span></div>`).join('')}
-      ${points.map(p => `<div class="tl-pt ${p.tone || ''}" style="left:${x(p.t)}"><span>${p.label}</span></div>`).join('')}
+      ${points.map(p => `<div class="tl-pt ${p.tone || ''}${(p.t - from) / (to - from) > .7 ? ' end' : ''}" style="left:${x(p.t)}"><span>${p.label}</span></div>`).join('')}
     </div>
     <div class="tl-axis">${ticks.map(t => `<span style="left:${x(t)}">${t}${t === ticks.at(-1) ? ' ' + unit : ''}</span>`).join('')}</div>
   </div>${caption ? `<p class="viz-cap">${caption}</p>` : ''}`;

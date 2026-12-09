@@ -1,28 +1,8 @@
-// Algorithm section: earlier-method scoreboard and the entrance-prior prototype results.
-import { compare, chip } from './viz.js';
+// Floor-plan matcher results for the timeline: the entrance-prior prototype, Phone B, and both phones.
+import { compare, chip } from './viz.js?v=20261209b';
 
 const $ = s => document.querySelector(s);
 const m = v => (v == null ? null : { v, text: v.toFixed(1) + ' m' });
-const hits = (h, n) => ({ v: h / n, text: `${h} / ${n}`, tone: h ? 'warn' : 'bad' });
-
-// Earlier methods, from controlled-walk/grade.json (median distance to the offline reference).
-const earlier = [
-  ['Simplified depth', hits(0, 28), m(28.3), hits(0, 15), m(34.8)],
-  ['Pose-compensated rays', hits(0, 28), m(42.0), hits(0, 15), m(24.1)],
-  ['Motion-gated updates', hits(0, 28), m(60.2), hits(0, 15), m(24.1)],
-  ['Add side LiDAR', hits(0, 28), m(26.7), hits(0, 15), m(24.2)],
-  ['Add free-space samples', hits(3, 28), m(52.8), hits(7, 15), m(40.7)],
-];
-$('#scoreboard').innerHTML = compare([
-  { label: 'Cumulative method' },
-  { label: '60° / 75 mm · in hall', better: 'high', bar: false },
-  { label: 'Median error', better: 'low' },
-  { label: '30° / 130 mm · in hall', better: 'high', bar: false },
-  { label: 'Median error', better: 'low' },
-], earlier, {
-  caption: 'Whole-floor search on the two graded LL2 walks. Error is distance to the offline reference, which is a fitted alignment, not surveyed truth. No method kept the walker in the hall for three independent updates.',
-});
-
 const pct = (k, n) => ({ v: k / n, text: `${k} / ${n}`, tone: k / n >= 0.75 ? 'ok' : k / n >= 0.4 ? 'warn' : 'bad' });
 
 // Lock-on comparison tables, one per walk. `phone` labels the walk heading.

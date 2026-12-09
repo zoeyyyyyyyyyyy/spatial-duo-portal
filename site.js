@@ -1,5 +1,5 @@
-// Page interactions: scroll progress, section nav, research-question tabs,
-// reveal on scroll, stat count-up and the findings "expand all" toggle.
+// Page interactions: scroll progress, section nav, reveal on scroll, and the
+// timeline (links that open an experiment, filter by question, expand all).
 // Data loading stays in portal.js and benchmark.js.
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
@@ -25,95 +25,80 @@
     for (const e of entries) {
       if (!e.isIntersecting) continue;
       links.forEach(a => a.classList.remove('active'));
-      links.get(e.target.id)?.classList.add('active');
+      const link = links.get(e.target.id);
+      link?.classList.add('active');
+      // on a phone the nav scrolls sideways: keep the current section in sight
+      const strip = link?.parentElement;
+      if (strip && strip.scrollWidth > strip.clientWidth) strip.scrollTo({ left: link.offsetLeft - (strip.clientWidth - link.offsetWidth) / 2, behavior: calm ? 'auto' : 'smooth' });
     }
   }, { rootMargin: '-45% 0px -50% 0px' });
   links.forEach((_, id) => { const s = document.getElementById(id); if (s) spy.observe(s); });
 
-  /* research-question tabs with a sliding pill */
-  const tablist = $('.tabs');
-  const tabs = $$('[role=tab]', tablist);
-  const pill = document.createElement('span');
-  pill.className = 'pill';
-  pill.setAttribute('aria-hidden', 'true');
-  tablist.prepend(pill);
-  const placePill = tab => {
-    pill.style.width = tab.offsetWidth + 'px';
-    pill.style.transform = `translateX(${tab.offsetLeft}px)`;
-  };
-  const select = (tab, focus) => {
-    tabs.forEach(t => {
-      const on = t === tab;
-      t.setAttribute('aria-selected', on);
-      t.tabIndex = on ? 0 : -1;
-      const panel = document.getElementById(t.getAttribute('aria-controls'));
-      if (on && panel.hidden) { panel.hidden = false; panel.classList.remove('enter'); void panel.offsetWidth; panel.classList.add('enter'); }
-      else if (!on) panel.hidden = true;
-    });
-    placePill(tab);
-    if (focus) tab.focus();
-    const url = new URL(location.href);
-    url.searchParams.set('rq', tab.getAttribute('aria-controls').slice(2));
-    history.replaceState(null, '', url);
-  };
-  tabs.forEach((t, i) => {
-    t.addEventListener('click', () => select(t));
-    t.addEventListener('keydown', e => {
-      const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-      if (step) { e.preventDefault(); select(tabs[(i + step + tabs.length) % tabs.length], true); }
-      if (e.key === 'Home') { e.preventDefault(); select(tabs[0], true); }
-      if (e.key === 'End') { e.preventDefault(); select(tabs.at(-1), true); }
-    });
-  });
-  const startRq = new URLSearchParams(location.search).get('rq');
-  const first = tabs.find(t => t.getAttribute('aria-controls') === 'rq' + startRq) || tabs[0];
-  // wait for the web font so the pill measures the final label width
-  (document.fonts?.ready || Promise.resolve()).then(() => { select(first); pill.style.transition = 'none'; placePill(first); requestAnimationFrame(() => pill.style.transition = ''); });
-  addEventListener('resize', () => placePill(tabs.find(t => t.getAttribute('aria-selected') === 'true')));
-
-  /* bars animate the first time; later minute-by-minute refreshes stay still */
-  setTimeout(() => $$('.question').forEach(q => q.classList.add('settled')), 4000);
-
   /* reveal on scroll */
   if (!calm) {
-    const targets = $$('.section h2, .tabs, .question, .feature > *, .accordion-head, .picker, .viewer, .stats > div');
+    const targets = $$('.section h2, .finding, .ev-block > h3, .viewer, .log-day');
     targets.forEach(el => el.classList.add('reveal'));
     const io = new IntersectionObserver(entries => {
       for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
     }, { rootMargin: '0px 0px -8% 0px' });
-    targets.forEach((el, i) => { el.style.transitionDelay = (el.parentElement.classList.contains('stats') ? (i % 4) * 80 : 0) + 'ms'; io.observe(el); });
+    targets.forEach(el => io.observe(el));
   }
 
-  /* stat count-up */
-  const countUp = dd => {
-    const end = Number(dd.dataset.count);
-    if (calm || !end) { dd.textContent = end; return; }
-    const t0 = performance.now(), dur = 900;
-    const tick = now => {
-      const k = Math.min(1, (now - t0) / dur);
-      dd.textContent = Math.round(end * (1 - Math.pow(1 - k, 3)));
-      if (k < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
+  /* a link to an experiment opens it, wherever it is folded away */
+  const log = $('#log');
+  const filterTo = q => {
+    $$('[data-filter]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === q)));
+    log.classList.toggle('filtered', q !== 'all');
+    $$('[data-q]', log).forEach(el => { el.hidden = q !== 'all' && el.dataset.q !== q; });
+    $$('.log-day', log).forEach(day => {
+      day.hidden = q !== 'all' && !$$('[data-q]', day).some(el => !el.hidden);
+    });
   };
-  $$('.stats dd[data-count]').forEach(countUp);
+  const openAt = (id, smooth) => {
+    const target = id && document.getElementById(id);
+    if (!target) return;
+    if (log.contains(target) && target.closest('[hidden]')) filterTo('all');
+    for (let d = target.closest('details'); d; d = d.parentElement.closest('details')) d.open = true;
+    target.closest('.reveal')?.classList.add('in');
+    target.scrollIntoView({ behavior: smooth && !calm ? 'smooth' : 'instant', block: 'start' });
+    hold(target);
+  };
+  // charts and images load late and push the target down: keep it in place for a few seconds, until the reader moves
+  let holding;
+  const hold = target => {
+    holding?.();
+    let checks = 0;
+    const timer = setInterval(() => {
+      if (++checks < 5) return; // let a smooth scroll land first
+      target.scrollIntoView({ behavior: 'instant', block: 'start' });
+      if (checks > 20) stop();
+    }, 250);
+    const types = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
+    const stop = () => { clearInterval(timer); types.forEach(type => removeEventListener(type, stop)); holding = null; };
+    types.forEach(type => addEventListener(type, stop, { passive: true }));
+    holding = stop;
+  };
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || a.dataset.play !== undefined || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    const id = decodeURIComponent(a.getAttribute('href').slice(1));
+    if (!document.getElementById(id)?.closest('details')) return; // plain anchors keep the browser's behaviour
+    e.preventDefault();
+    history.pushState(null, '', '#' + id);
+    openAt(id, true);
+  });
+  const openHash = () => openAt(decodeURIComponent(location.hash.slice(1)), false);
+  addEventListener('hashchange', openHash);
+  addEventListener('popstate', openHash);
+  if (location.hash) openHash();
 
-  /* recordings count follows the catalog that portal.js loads */
-  const picker = $('#run'), recCount = $$('.stats dd[data-count]')[2];
-  if (picker && recCount) {
-    let done = false;
-    new MutationObserver(() => {
-      const n = picker.options.length;
-      if (!done && n > Number(recCount.dataset.count)) { done = true; recCount.dataset.count = n; countUp(recCount); }
-    }).observe(picker, { childList: true, subtree: true });
-  }
-
-  /* findings: expand / collapse all */
+  /* timeline: filter by question, expand / collapse all */
+  $$('[data-filter]').forEach(b => b.addEventListener('click', () => filterTo(b.dataset.filter)));
   const toggle = $('#toggle-all');
   toggle?.addEventListener('click', () => {
-    const all = $$('#findings > details');
+    const all = $$('.exp', log).filter(d => !d.hidden);
     const open = all.some(d => !d.open);
-    all.forEach(d => d.open = open);
+    all.forEach(d => { d.open = open; });
     toggle.textContent = open ? 'Collapse all' : 'Expand all';
   });
 })();
@@ -222,25 +207,8 @@
 
 })();
 
-// ---------- project status rail: jump to a research question ----------
+// ---------- hardware prototype: open / closed loop ----------
 (() => {
-  const items = [...document.querySelectorAll('.rail [data-rq]')];
-  const mark = n => items.forEach(b => b.closest('li').classList.toggle('current', b.dataset.rq === n));
-  items.forEach(b => b.addEventListener('click', () => {
-    const tab = document.getElementById('tab-rq' + b.dataset.rq);
-    tab?.click();
-    document.getElementById('progress').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-  }));
-  document.querySelectorAll('[role=tab]').forEach(t => t.addEventListener('click', () => mark(t.getAttribute('aria-controls').slice(2))));
-  mark(new URLSearchParams(location.search).get('rq') || '1');
-})();
-
-// ---------- status rail: jump to a section; hardware prototype: open / closed loop ----------
-(() => {
-  const smooth = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
-  document.querySelectorAll('.rail [data-go]').forEach(b => b.addEventListener('click', () => {
-    document.getElementById(b.dataset.go)?.scrollIntoView({ behavior: smooth() });
-  }));
   const fig = document.querySelector('.rig-loop');
   if (!fig) return;
   const pick = name => {
