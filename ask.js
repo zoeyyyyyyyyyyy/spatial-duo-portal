@@ -58,7 +58,7 @@
     bubbleAt(range.getBoundingClientRect());
   });
   main.addEventListener('click', event => {
-    if (!getSelection().isCollapsed) return;
+    if (!getSelection().isCollapsed || event.target.closest('button,a,input,select,label,summary')) return;
     const target = event.target.closest('figure,img,table');
     if (!target) return;
     const figure = target.closest('figure') || target;

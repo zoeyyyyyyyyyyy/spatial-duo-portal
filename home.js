@@ -1,14 +1,18 @@
 // Puts the interactive blocks from bencho.js to work on the page, and explains technical words.
-import { scan, stepPlayer, compare, liquid, stackedBars, rollNumber, wakeSlider } from './bencho.js?v=20261209e';
+import { scan, stepPlayer, compare, liquid, stackedBars, rollNumber, wakeSlider } from './bencho.js?v=20261210b';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* hero: a real scan, drawn by the walk that made it */
-scan($('#hero-scan'), 'hero-scan.bin?v=1').catch(() => {
-  const img = new Image(); img.src = 'cover-scan.png'; img.alt = 'A scan of one building floor with the walked path.'; img.style.width = '100%';
-  $('#hero-scan').replaceWith(img);
-});
+/* hero: a real scan, drawn by the first walk, then used by the next one */
+{
+  const steps = $$('#hero-steps button'), says = $$('.hero-say > span');
+  const onStep = n => { steps.forEach((b, i) => b.setAttribute('aria-pressed', String(i === n - 1))); says.forEach((s, i) => s.classList.toggle('on', i === n - 1)); };
+  scan($('#hero-scan'), 'hero-scan.bin?v=1', { onStep }).then(hero => steps.forEach((b, i) => b.addEventListener('click', () => hero.play(i + 1)))).catch(() => {
+    const img = new Image(); img.src = 'cover-scan.png'; img.alt = 'A scan of one building floor with the walked path.'; img.style.width = '100%';
+    $('#hero-scan').replaceWith(img); $('#hero-steps').remove();
+  });
+}
 
 /* the problem: the list, the picture and the step player always show the same step */
 {

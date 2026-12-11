@@ -1,7 +1,7 @@
 /* Interactive blocks, ported from Bencho (React) to plain JavaScript and tuned for this page.
    Source: https://github.com/cabralorenzo/bencho · © 2026 Lorenzo Cabra, MIT. See licenses/bencho.txt.
 
-     scan()         Particles + a walked route: the hero scan
+     scan()         Particles + two walks: the hero scan, its first courier and the next one
      stepPlayer()   Step player: the four-part problem
      compare()      Image compare: one phone against two
      wakeSlider()   Wake slider: every replay's time control
@@ -22,29 +22,49 @@ const once = (target, threshold, run) => {
 };
 
 /* ── Particles ─────────────────────────────────────────────────────────────
-   The dots are a real scan, sorted by when the walker passed them. On load the
-   walker crosses the building once and each dot flies out to its place from the
-   walker's hand. Afterwards the dots give way to the pointer and spring home. */
-export async function scan(canvas, url) {
+   The dots are a real scan, sorted by when the walker passed them.
+   Step 1, the first courier: the walker crosses the building once and each dot
+   flies out to its place from the walker's hand. Step 2, the next courier: the
+   map is already there, so they go straight to the door, along ground the first
+   one covered. At any time the dots give way to the pointer and spring home. */
+export async function scan(canvas, url, { tags = ['First courier', 'Next courier'], onStep = () => {} } = {}) {
   const data = new DataView(await (await fetch(url)).arrayBuffer());
   const n = data.getUint16(4, true), m = data.getUint16(6, true), W = data.getUint16(8, true), H = data.getUint16(10, true);
   const route = Array.from({ length: m }, (_, i) => [data.getUint16(12 + i * 4, true) / 16, data.getUint16(14 + i * 4, true) / 16]);
+  const way = shortcut(route, 21);
   const from = 12 + m * 4, small = innerWidth < 700;
   const dots = [];
   for (let i = 0; i < n; i += small ? 2 : 1) {
     const o = from + i * 6, x = data.getUint16(o, true) / 16, y = data.getUint16(o + 2, true) / 16;
     dots.push({ hx: x, hy: y, x, y, vx: 0, vy: 0, tone: data.getUint8(o + 4), at: data.getUint8(o + 5) / 255, on: calm });
   }
-  const tones = ['--scan-floor', '--scan-wall', '--blue'].map(token), ink = token('--ink'), paper = token('--paper');
+  const tones = ['--scan-floor', '--scan-wall', '--blue'].map(token), ink = token('--ink'), paper = token('--paper'), blue = token('--blue');
   const g = canvas.getContext('2d');
-  const R = small ? 2 : 1.45, reach = 74, push = 6.5, walkMs = 5200;
-  let k = 1, hand = null, raf = 0, prev = 0, t0 = 0, walk = calm ? 1 : 0;
+  const R = small ? 2 : 1.45, reach = 74, push = 6.5, walkMs = 5200, restMs = 900, fadeMs = 450, nextMs = 3800;
+  let k = 1, u = 1, hand = null, raf = 0, prev = 0, t0 = 0;
+  let step = calm ? 2 : 1, auto = !calm, walk = calm ? 1 : 0, next = calm ? 1 : 0, fade = calm ? 1 : 0; // fade: 0 shows the first walk, 1 the next
 
   const size = () => {
     const dpr = Math.min(2, devicePixelRatio || 1), w = canvas.clientWidth;
-    canvas.width = Math.round(w * dpr); canvas.height = Math.round(w * H / W * dpr); k = canvas.width / W; draw();
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(w * H / W * dpr); k = canvas.width / W; u = W / w; draw(); // u: one screen pixel
   };
-  const spot = t => { const i = t * (m - 1), a = Math.floor(i), b = Math.min(m - 1, a + 1); return [mix(route[a][0], route[b][0], i - a), mix(route[a][1], route[b][1], i - a)]; };
+  const slow = t => (t = clamp(t, 0, 1), t < .5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2);
+  const along = (line, t) => { const i = t * (line.length - 1), a = Math.floor(i), b = Math.min(line.length - 1, a + 1); return [mix(line[a][0], line[b][0], i - a), mix(line[a][1], line[b][1], i - a)]; };
+
+  function walker(line, t, color, name, alpha) {
+    if (alpha <= 0) return;
+    const end = t * (line.length - 1), [x, y] = along(line, t), wide = Math.max(2.4, 2 * u);
+    const ring = (px, py, r, fill) => { g.beginPath(); g.arc(px, py, r, 0, 6.2832); g.fillStyle = fill; g.fill(); g.lineWidth = wide; g.strokeStyle = fill === color ? paper : color; g.stroke(); };
+    g.globalAlpha = alpha; g.lineJoin = g.lineCap = 'round';
+    g.beginPath(); g.moveTo(...line[0]); for (let i = 1; i <= end; i++) g.lineTo(...line[i]); g.lineTo(x, y);
+    g.strokeStyle = paper; g.lineWidth = wide * 2.9; g.stroke(); g.strokeStyle = color; g.lineWidth = wide; g.stroke();
+    ring(...line[0], wide * 2.1, paper); if (line === way) ring(...way.at(-1), wide * 2.6, paper); ring(x, y, wide * 3.3, color);
+    // the name rides above the walker, always at the size of the text around it
+    g.font = `500 ${13 * u}px "DM Sans", sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+    const w = g.measureText(name).width + 22 * u, h = 26 * u, cx = clamp(x, w / 2 + 2, W - w / 2 - 2), cy = Math.max(h / 2 + 2, y - 30 * u);
+    g.beginPath(); g.roundRect(cx - w / 2, cy - h / 2, w, h, h / 2); g.fillStyle = color; g.fill(); g.fillStyle = paper; g.fillText(name, cx, cy + u);
+    g.globalAlpha = 1;
+  }
 
   function draw() {
     g.setTransform(k, 0, 0, k, 0, 0); g.clearRect(0, 0, W, H);
@@ -60,34 +80,39 @@ export async function scan(canvas, url) {
       }
       g.fill();
     }
-    const end = walk * (m - 1), [x, y] = spot(walk);
-    g.lineJoin = g.lineCap = 'round'; g.beginPath(); g.moveTo(...route[0]);
-    for (let i = 1; i <= end; i++) g.lineTo(...route[i]);
-    g.lineTo(x, y);
-    g.strokeStyle = paper; g.lineWidth = 7; g.stroke(); g.strokeStyle = ink; g.lineWidth = 2.4; g.stroke();
-    const ring = (px, py, r, fill) => { g.beginPath(); g.arc(px, py, r, 0, 6.2832); g.fillStyle = fill; g.fill(); g.lineWidth = 2.4; g.strokeStyle = fill === ink ? paper : ink; g.stroke(); };
-    ring(...route[0], 5, paper); ring(x, y, 8, ink);
+    walker(route, walk, ink, tags[0], 1 - clamp(fade * 2, 0, 1));
+    walker(way, next, blue, tags[1], clamp(fade * 2 - 1, 0, 1));
   }
 
   const run = () => { if (!raf) { prev = 0; raf = requestAnimationFrame(tick); } };
+  function play(which, byHand = true) {
+    step = which; auto = !byHand; t0 = 0; onStep(step);
+    if (calm) { fade = step - 1; draw(); return; }
+    if (step === 1) { walk = next = fade = 0; for (const d of dots) d.on = false; }
+    else { walk = 1; next = 0; for (const d of dots) if (!d.on) { d.on = true; d.x = d.hx; d.y = d.hy; d.vx = d.vy = 0; } }
+    run();
+  }
   function tick(now) {
-    const dt = prev ? clamp((now - prev) / 16.67, 0, 2.5) : 1; prev = now;
-    let busy = !!hand;
-    if (walk < 1) {
-      t0 ||= now;
-      const u = Math.min(1, (now - t0) / walkMs); walk = u < .5 ? 2 * u * u : 1 - (2 - 2 * u) ** 2 / 2; busy = true;
-      const [x, y] = spot(walk);
+    const dt = prev ? clamp((now - prev) / 16.67, 0, 2.5) : 1; prev = now; t0 ||= now;
+    let busy = !!hand; const t = now - t0, hands = hand ? [{ ...hand, reach, push }] : [];
+    if (step === 1 && walk < 1) {
+      walk = slow(t / walkMs); busy = true;
+      const [x, y] = along(route, walk);
       for (const d of dots) {
         if (d.on) continue;
         if (d.at > walk) break; // sorted by time
         d.on = true; d.x = x; d.y = y; d.vx = d.vy = 0;
       }
+    } else if (step === 1 && auto) { busy = true; if (t > walkMs + restMs) { play(2, false); t0 = now; } }
+    if (step === 2 && (fade < 1 || next < 1)) {
+      const s = now - t0; fade = Math.max(fade, clamp(s / fadeMs, 0, 1)); next = slow((s - fadeMs) / nextMs); busy = true;
+      if (next > 0 && next < 1) { const [x, y] = along(way, next); hands.push({ x, y, reach: 34, push: 1.5 }); } // the dots make way for the next courier too
     }
     for (const d of dots) {
       if (!d.on) continue;
-      if (hand) {
-        const dx = d.x - hand.x, dy = d.y - hand.y, r = Math.hypot(dx, dy);
-        if (r < reach && r > .01) { const f = (1 - r / reach) ** 2 * push; d.vx += dx / r * f * dt; d.vy += dy / r * f * dt; }
+      for (const h of hands) {
+        const dx = d.x - h.x, dy = d.y - h.y, r = Math.hypot(dx, dy);
+        if (r < h.reach && r > .01) { const f = (1 - r / h.reach) ** 2 * h.push; d.vx += dx / r * f * dt; d.vy += dy / r * f * dt; }
       }
       if (d.x === d.hx && d.y === d.hy && !d.vx && !d.vy) continue;
       const damp = .84 ** dt;
@@ -104,7 +129,24 @@ export async function scan(canvas, url) {
     canvas.addEventListener('pointerleave', off); canvas.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') off(); }); canvas.addEventListener('pointercancel', off);
   }
   new ResizeObserver(size).observe(canvas);
-  size(); if (!calm) run();
+  size(); onStep(step); if (!calm) run();
+  document.fonts?.load('500 13px "DM Sans"').then(draw);
+  return { play };
+}
+/* the shortest way from the start of a walk to its far end, stepping only where the walk went or came within `gap` of itself */
+function shortcut(p, gap) {
+  const goal = p.reduce((b, q, i) => q[0] + q[1] * .6 > p[b][0] + p[b][1] * .6 ? i : b, 0);
+  const far = p.map(() => Infinity), back = p.map(() => -1), done = new Set(); far[0] = 0;
+  while (!done.has(goal)) {
+    let at = -1; for (let i = 0; i < p.length; i++) if (!done.has(i) && (at < 0 || far[i] < far[at])) at = i;
+    done.add(at);
+    for (let i = 0; i < p.length; i++) { const w = Math.hypot(p[i][0] - p[at][0], p[i][1] - p[at][1]); if ((Math.abs(i - at) === 1 || w < gap) && far[at] + w < far[i]) { far[i] = far[at] + w; back[i] = at; } }
+  }
+  const way = []; for (let i = goal; i >= 0; i = back[i]) way.unshift(p[i]);
+  const soft = way.map((q, i) => { const w = way.slice(Math.max(0, i - 2), i + 3); return [0, 1].map(c => w.reduce((s, v) => s + v[c], 0) / w.length); });
+  // even steps, so the next courier walks at one pace
+  const at = [0]; for (let i = 1; i < soft.length; i++) at.push(at[i - 1] + Math.hypot(soft[i][0] - soft[i - 1][0], soft[i][1] - soft[i - 1][1]));
+  return Array.from({ length: 160 }, (_, j) => { const d = at.at(-1) * j / 159; let i = 1; while (i < at.length - 1 && at[i] < d) i++; const f = clamp((d - at[i - 1]) / (at[i] - at[i - 1] || 1), 0, 1); return [mix(soft[i - 1][0], soft[i][0], f), mix(soft[i - 1][1], soft[i][1], f)]; });
 }
 
 /* ── Step player ───────────────────────────────────────────────────────────
