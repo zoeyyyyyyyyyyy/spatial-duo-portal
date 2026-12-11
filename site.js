@@ -48,8 +48,29 @@
     if (!target) return;
     if (log.contains(target) && target.closest('[hidden]')) filterTo('all');
     for (let d = target.closest('details'); d; d = d.parentElement.closest('details')) d.open = true;
-    target.scrollIntoView({ behavior: smooth && !calm ? 'smooth' : 'instant', block: 'start' });
-    hold(target);
+    if (smooth && !calm) glide(target, () => hold(target));
+    else { glideStop?.(); target.scrollIntoView({ behavior: 'instant', block: 'start' }); hold(target); }
+  };
+  /* every move inside the page is one glide: slow start, slow landing, about a second at most.
+     The landing spot is measured again on every frame, because charts load on the way and push it down.
+     Scrolling, touching or pressing a key hands the page back at once. */
+  let glideStop;
+  const glide = (target, done) => {
+    glideStop?.(); holding?.();
+    const root = document.documentElement, from = scrollY, t0 = performance.now(), pad = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+    const goal = () => Math.max(0, Math.min(root.scrollHeight - innerHeight, typeof target === 'number' ? target : target.getBoundingClientRect().top + scrollY - pad));
+    const dur = Math.min(1100, Math.max(520, 380 + Math.abs(goal() - from) * .14));
+    const types = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
+    let frame;
+    const stop = () => { cancelAnimationFrame(frame); types.forEach(type => removeEventListener(type, stop)); root.style.scrollBehavior = ''; glideStop = null; };
+    const step = now => {
+      const u = Math.min(1, (now - t0) / dur), e = u < .5 ? 4 * u ** 3 : 1 - (-2 * u + 2) ** 3 / 2;
+      scrollTo(0, from + (goal() - from) * e);
+      if (u < 1) frame = requestAnimationFrame(step); else { stop(); done?.(); }
+    };
+    root.style.scrollBehavior = 'auto'; // the tween sets every position itself
+    types.forEach(type => addEventListener(type, stop, { passive: true }));
+    glideStop = stop; frame = requestAnimationFrame(step);
   };
   // charts and images load late and push the target down: keep it in place for a few seconds, until the reader moves
   let holding;
@@ -57,7 +78,7 @@
     holding?.();
     let checks = 0;
     const timer = setInterval(() => {
-      if (++checks < 5) return; // let a smooth scroll land first
+      if (++checks < 2) return;
       target.scrollIntoView({ behavior: 'instant', block: 'start' });
       if (checks > 20) stop();
     }, 250);
@@ -70,15 +91,30 @@
     const a = e.target.closest('a[href^="#"]');
     if (!a || a.dataset.play !== undefined || e.metaKey || e.ctrlKey || e.shiftKey) return;
     const id = decodeURIComponent(a.getAttribute('href').slice(1));
-    if (!document.getElementById(id)?.closest('details')) return; // plain anchors keep the browser's behaviour
+    if (!document.getElementById(id)) return;
     e.preventDefault();
-    history.pushState(null, '', '#' + id);
-    openAt(id, true);
+    go(id);
   });
-  const openHash = () => openAt(decodeURIComponent(location.hash.slice(1)), false);
-  addEventListener('hashchange', openHash);
-  addEventListener('popstate', openHash);
-  if (location.hash) openHash();
+  // each step in the history remembers where the reader was, so Back glides there too
+  const here = () => history.replaceState({ ...history.state, y: Math.round(scrollY) }, '');
+  const go = id => { if (location.hash !== '#' + id) { here(); history.pushState(null, '', '#' + id); } openAt(id, true); };
+  const openHash = () => openAt(decodeURIComponent(location.hash.slice(1)), true);
+  let stepped = false;
+  addEventListener('popstate', e => {
+    stepped = true; setTimeout(() => { stepped = false; });
+    const y = e.state?.y;
+    if (y == null) openHash(); else if (calm) scrollTo(0, y); else glide(y);
+  });
+  addEventListener('hashchange', () => { if (!stepped) openHash(); });
+  // the browser would jump on Back, so this page puts the reader back itself, also after a refresh
+  history.scrollRestoration = 'manual';
+  const spot = 'portal-y' + location.pathname;
+  addEventListener('pagehide', () => { try { sessionStorage.setItem(spot, Math.round(scrollY)); } catch {} });
+  if (location.hash) openAt(decodeURIComponent(location.hash.slice(1)), false); // arriving on a link: be there already
+  else if (performance.getEntriesByType('navigation')[0]?.type !== 'navigate') { try { scrollTo({ top: Number(sessionStorage.getItem(spot)) || 0, behavior: 'instant' }); } catch {} }
+  // for the other scripts: the test walk's links and the blocks of the timeline chart
+  window.portalGo = go;
+  window.portalGlide = target => calm ? target.scrollIntoView({ block: 'start' }) : glide(target);
 
   /* timeline: filter by question, expand / collapse all */
   $$('[data-filter]').forEach(b => b.addEventListener('click', () => filterTo(b.dataset.filter)));

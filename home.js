@@ -61,7 +61,7 @@ for (const host of ['#rig', '#sysmap'].map(s => $(s))) if (host) new MutationObs
   })).filter(c => c.items.length).reverse();
   const rank = { ok: 0, warn: 1, bad: 2, none: 3 };
   columns.forEach(c => c.items.sort((a, b) => rank[a.tone] - rank[b.tone]));
-  const chart = stackedBars($('#tries'), { columns, onPick: id => { location.hash = '#' + id; } });
+  const chart = stackedBars($('#tries'), { columns, onPick: id => { if (window.portalGo) window.portalGo(id); else location.hash = '#' + id; } });
   $$('[data-filter]').forEach(b => b.addEventListener('click', () => chart.filter(b.dataset.filter)));
 }
 

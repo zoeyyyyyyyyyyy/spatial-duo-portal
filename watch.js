@@ -15,9 +15,9 @@ const ready = Promise.all([get(walk + '/version-comparison.json'), get(walk + '/
 
 for (const link of document.querySelectorAll('[data-play]')) link.addEventListener('click', async event => {
   event.preventDefault();
-  history.pushState(null, '', '#watch');
+  if (location.hash !== '#watch') { history.replaceState({ ...history.state, y: Math.round(scrollY) }, ''); history.pushState(null, '', '#watch'); }
   const replay = await ready;
-  root.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+  if (window.portalGlide) window.portalGlide(root); else root.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
   if (!replay) return;
   const from = Number(link.dataset.play), to = Number(link.dataset.to) || replay.duration;
   // fast for a long stretch, slower for a single moment
