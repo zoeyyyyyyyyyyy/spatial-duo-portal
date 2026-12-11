@@ -139,7 +139,7 @@
           <li class="warn"><svg viewBox="0 0 240 132" aria-hidden="true"><path class="v a" transform="translate(120 100)" d="M0 0L-34.5-72A80 80 0 0 1 34.5-72Z"/><rect class="body" transform="translate(120 100)" x="-7" y="-3" width="14" height="23" rx="4"/></svg><b>One LiDAR</b><span>Each iPhone by itself. Starting near a known door, Phone A found the right spot in 96 of 96 tries, Phone B in 38.</span><em>Depends on which walls it faces</em><a href="#held-out">One against two</a></li>
           <li class="bad"><svg viewBox="0 0 240 132" aria-hidden="true"><path class="v a" transform="translate(98 100) rotate(-2.7) scale(1)" d="M0 0L-34.5-72A80 80 0 0 1 34.5-72Z"/><path class="v b" transform="translate(142 100) rotate(2.7) scale(1)" d="M0 0L-34.5-72A80 80 0 0 1 34.5-72Z"/><rect class="body" transform="translate(98 100) rotate(-2.7)" x="-7" y="-3" width="14" height="23" rx="4"/><rect class="body" transform="translate(142 100) rotate(2.7)" x="-7" y="-3" width="14" height="23" rx="4"/></svg><b>Two LiDARs facing forward</b><span>Two iPhones side by side. The second LiDAR added only 5–⁠16% more surface.</span><em>Too much overlap</em><a href="#second-phone-parallel">The side-by-side test</a></li>
           <li class="warn"><svg viewBox="0 0 240 132" aria-hidden="true"><path class="v a" transform="translate(90 100) rotate(-30) scale(1)" d="M0 0L-34.5-72A80 80 0 0 1 34.5-72Z"/><path class="v b" transform="translate(150 100) rotate(30) scale(1)" d="M0 0L-34.5-72A80 80 0 0 1 34.5-72Z"/><rect class="body" transform="translate(90 100) rotate(-30)" x="-7" y="-3" width="14" height="23" rx="4"/><rect class="body" transform="translate(150 100) rotate(30)" x="-7" y="-3" width="14" height="23" rx="4"/></svg><b>Two LiDARs turned apart</b><span>The same iPhones, turned 30° or 60° apart. 24–⁠153% more surface, and the right spot in 81 of 96 tries.</span><em>Too early to pick an angle</em><a href="#mount-sweep">The eight arrangements</a></li>
-          <li class="warn"><svg viewBox="0 0 240 132" aria-hidden="true"><path class="v own" transform="translate(84 102) rotate(-40) scale(1)" d="M0 0L-34.5-72A80 80 0 0 1 34.5-72Z"/><path class="v own" transform="translate(152 102) rotate(0) scale(1)" d="M0 0L-34.5-72A80 80 0 0 1 34.5-72Z"/><path class="v cam" transform="translate(118 102) rotate(0) scale(0.62)" d="M0 0L-34.5-72A80 80 0 0 1 34.5-72Z"/><rect class="body" x="66" y="104" width="108" height="12" rx="6"/><rect class="chip-a" x="-9" y="-3" width="18" height="6" rx="2" transform="translate(84 102) rotate(-40)"/><rect class="chip-a" x="143" y="98" width="18" height="6" rx="2"/><circle class="lens" cx="118" cy="102" r="5"/></svg><b>Our own sensors on one bar</b><span>Two small distance sensors, a camera and a motion sensor. The scan joined up with itself after a loop of about 33 m.</span><em>First prototype, sizes not checked</em><a href="#sensor-rig">The prototype</a></li>
+          <li class="warn"><svg viewBox="0 0 240 132" aria-hidden="true"><path class="v own" transform="translate(84 102) rotate(-40) scale(1)" d="M0 0L-34.5-72A80 80 0 0 1 34.5-72Z"/><path class="v own" transform="translate(152 102) rotate(0) scale(1)" d="M0 0L-34.5-72A80 80 0 0 1 34.5-72Z"/><path class="v cam" transform="translate(118 102) rotate(0) scale(0.62)" d="M0 0L-34.5-72A80 80 0 0 1 34.5-72Z"/><rect class="body" x="66" y="104" width="108" height="12" rx="6"/><rect class="chip-a" x="-9" y="-3" width="18" height="6" rx="2" transform="translate(84 102) rotate(-40)"/><rect class="chip-a" x="143" y="98" width="18" height="6" rx="2"/><circle class="lens" cx="118" cy="102" r="5"/></svg><b>Our own sensors on one bar</b><span>Two ToF LiDARs and an IMU reconstructed a 78-second walk. An offline return constraint gave an estimated path length of 33.3 m.</span><em>Prototype testing continues</em><a href="#sensor-rig">The prototype</a></li>
         </ol>
       </div>
     </article>
@@ -259,17 +259,17 @@
       <li class="later"><b>Later: data for delivery robots</b><span>Where a courier went, what they did and how it ended.</span></li></ul></div></li>
 <li class="log-day now"><div class="log-when"><time>Now</time></div><div class="log-what"><ul class="plan">
       <li data-q="2"><b>Guiding a first visit</b><span>The entrance works. The first turn inside is still open.</span></li>
-      <li data-q="1"><b>Our own sensors</b><span>Check the motion sensor, and measure the loop with a tape. <a href="#sensor-rig">See the prototype</a></span></li></ul></div></li>
-<li class="log-day done"><div class="log-when"><time>Dec 6</time></div><div class="log-what"><h3>Our own sensors instead of phones</h3><p>Two days of scans with two distance sensors, a motion sensor and a camera on one bar.</p><details class="exp" id="sensor-rig" data-q="1"><summary><span class="sum-t">Can our own sensors replace the phones?<small>Two distance sensors and a motion sensor on one bar</small></span><span class="q">Sensors</span><span class="chip warn">The scan closes its loop; sizes not checked</span></summary>
-<p class="plain">We put two small distance sensors, a motion sensor and a camera on one hand-held bar and scanned while walking. After about 33 m the scan joined up with its own starting point, so the idea can work without phones. Nobody has measured the real hallway yet to check the sizes.</p>
+      <li data-q="1"><b>Our own sensors</b><span>Check IMU calibration and compare the walking path with measured landmarks. <a href="#sensor-rig">See the prototype</a></span></li></ul></div></li>
+<li class="log-day done"><div class="log-when"><time>Dec 6</time></div><div class="log-what"><h3>Our own sensors instead of phones</h3><p>December 5–6 recordings with two ToF LiDARs and an IMU. Some runs also recorded colour images.</p><details class="exp" id="sensor-rig" data-q="1"><summary><span class="sum-t">Can our own sensors replace the phones?<small>Two ToF LiDARs and one IMU on a handheld rig</small></span><span class="q">Sensors</span><span class="chip warn">Interim results · testing continues</span></summary>
+<p class="plain">On December 5 we recorded a 78-second walk using two ToF LiDARs and an IMU. We estimated the path by aligning successive scans. An offline correction used the expected return near the start. The physical route length and endpoint still need independent measurement.</p>
 <h4 class="tech">Technical details</h4>
 <div class="study"><p>Earlier walks used two phones on a shared mount. This prototype tests the same idea, a second view turned away from the first, with its own sensors on one hand-held bar.</p><div class="table viz rig-compare"><table>
       <thead><tr><th scope="col"></th><th scope="col">Two-phone mount · Nov</th><th scope="col">Hardware prototype · Dec 5–6</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Depth</th><td>Each phone's LiDAR</td><td>Two time-of-flight distance boards, 32 × 32 readings each</td></tr>
+        <tr><th scope="row">Depth</th><td>Each phone's LiDAR</td><td>Two multizone ToF LiDARs, each set to 32 × 32 zones</td></tr>
         <tr><th scope="row">Second view</th><td>A second phone, 30° or 60° apart, 75–170 mm away</td><td>Board B, turned 40° outward, 13 cm away</td></tr>
         <tr><th scope="row">Tracking movement</th><td>The phone's own camera-and-motion tracking</td><td>A gyro for heading; position from the distance readings</td></tr>
-        <tr><th scope="row">Status</th><td>LL2 walks, Oct–Dec; results in this timeline</td><td>Two days of scans; first results below</td></tr>
+        <tr><th scope="row">Status</th><td>LL2 walks, Oct–Dec; results in this timeline</td><td>December 5–6 recordings. Hardware testing is ongoing.</td></tr>
       </tbody>
     </table></div>
 
@@ -279,9 +279,9 @@
         <figcaption>Exploded view, not to scale. Board and camera directions follow the Dec 5 evening calibration. Blue: what each distance board measures, a 32 × 32 grid drawn as 8 × 8.</figcaption>
       </figure>
       <ol class="parts" aria-label="Parts, numbered as in the drawing">
-        <li><b>Distance board A</b><span>TMF8829 time-of-flight sensor (MikroE LightRanger 14). A 32 × 32 grid of distances, a few metres far, every 250 ms.</span></li>
-        <li><b>Distance board B</b><span>The same board, 13 cm to the left, turned about 40° outward and upside down. Both boards share one address, so each has its own pair of wires.</span></li>
-        <li><b>Motion sensor</b><span>MPU-6500: which way the rig points. About 175 readings a second on the Pi.</span></li>
+        <li><b>ToF LiDAR A</b><span>TMF8829 time-of-flight sensor (MikroE LightRanger 14). A 32 × 32 grid of distances, a few metres far, every 250 ms.</span></li>
+        <li><b>ToF LiDAR B</b><span>The same board, 13 cm to the left, turned about 40° outward and upside down. Both boards share one address, so each has its own pair of wires.</span></li>
+        <li><b>6-axis IMU</b><span>The MPU-6500 tracks relative rotation and uses gravity to correct tilt. About 175 readings a second on the Pi.</span></li>
         <li><b>Colour camera</b><span>Arducam 12 MP wide, on USB. A 1280 × 720 photo every 0.2 s.</span></li>
         <li class="later"><b>Two black-and-white cameras</b><span>OV9281, on the Pi's ribbon sockets. Saved with each scan since Dec 6; nothing uses them yet.</span></li>
         <li><b>Raspberry Pi 5</b><span>Reads every sensor and copies each finished scan to a laptop. On Dec 5 an ESP32 (gray) read the sensors and sent them to a laptop over USB.</span></li>
@@ -291,12 +291,12 @@
     <div class="alg-block" id="rig-method">
       <span class="kicker">Algorithm</span>
       <h3>From distance readings to a map</h3>
-      <p>Unlike a phone, nothing on the prototype tracks how far it has moved. The gyro gives the heading; the position comes from the readings themselves.</p>
+      <p>The IMU tracks how the rig turns. Aligning successive LiDAR scans estimates its horizontal movement. The main walking run used depth and orientation. Colour comes from separate recordings that also include RGB images.</p>
       <ol class="rig-steps">
         <li class="ok"><img src="sensor-rig/step-read.svg?v=1" width="360" height="250" loading="lazy" alt="A person holds the rig in a room; one board's grid of readings lands as dots on two walls and the floor."><b>Read</b><span>Each board measures a 32 × 32 grid of distances. A reading no neighbour agrees with sits on an edge or is a stray, so it is dropped. Frames turned faster than 40° a second smear and are blanked.</span><em>Works on the ESP32 and the Pi</em></li>
         <li class="warn"><img src="sensor-rig/step-turn.svg?v=1" width="360" height="250" loading="lazy" alt="Turning on the spot: the gyro's counted turn (gray dashed arc) falls short of the real turn (blue arc), so a wall seen twice lands in two places until the turn is stretched."><b>Fix the turn</b><span>The gyro counts turns short, by a different share on each axis: about 6% on one, 17–22% on another. Every stretch is tried until a wall seen twice lands in one place.</span><em>Same wall: 4.7 → 2.8 cm apart · estimated, not measured</em></li>
-        <li class="ok"><img src="sensor-rig/step-slide.svg?v=1" width="360" height="250" loading="lazy" alt="A corridor: gray dots on the wall are what the last six seconds saw; the new frame's readings (hollow blue) are slid onto that wall (solid blue)."><b>Slide onto the last 6 seconds</b><span>While walking, each new frame is slid sideways and forward until its readings sit on the walls seen in the last 6 seconds. Where a bare corridor pins nothing down, the frame keeps its speed.</span><em>81% of frames matched · middle error 1.8 cm</em></li>
-        <li class="warn"><img src="sensor-rig/step-close.svg?v=1" width="360" height="250" loading="lazy" alt="A loop path: the first estimate (gray dashed) ends away from the start; the closed loop (blue) returns to the start dot."><b>Close the loop</b><span>The walk came back to where it began, so the gap between the end and the start is spread along the path in proportion to the distance walked.</span><em>Gap of 7 m → loop of about 33 m · one walk</em></li>
+        <li class="ok"><img src="sensor-rig/step-slide.svg?v=1" width="360" height="250" loading="lazy" alt="A corridor: gray dots on the wall are what the last six seconds saw; the new frame's readings (hollow blue) are slid onto that wall (solid blue)."><b>Slide onto the last 6 seconds</b><span>While walking, each new frame is slid sideways and forward until its readings sit on the walls seen in the last 6 seconds. Where a bare corridor pins nothing down, the frame keeps its speed.</span><em>81% of depth records matched · 1.8 cm local wall-fit residual</em></li>
+        <li class="warn"><img src="sensor-rig/step-close.svg?v=2" width="360" height="250" loading="lazy" alt="The return constraint shifts the estimated endpoint towards a chosen target near the starting position."><b>Apply a return constraint offline</b><span>For this walk, we set a target 1.56 m from the start. The offline reconstruction distributed the 6.43 m endpoint correction along the path in proportion to distance walked.</span><em>One recording · target chosen during analysis</em></li>
         <li class="warn"><img src="sensor-rig/step-colour.svg?v=1" width="360" height="250" loading="lazy" alt="Three photos taken as the rig turns: a door slides across the frame. A blue arc shows the gyro's turn over the same moments."><b>Colour from the photos</b><span>As the rig turns, each photo slides. Matching the slide with the gyro finds where the camera points and how late its photos arrive. Each reading then takes its colour from the photo nearest in time.</span><em>About 1 pixel left over · dense picture on turning scans only</em></li>
         <li class="rig-key" aria-label="How to read the drawings"><p><i></i>Blue: readings, the path and each fix</p><p><i class="gray"></i>Gray: an earlier estimate, or what came before</p><p><i class="dots"></i>Status line: green works, amber partly checked</p></li>
       </ol>
@@ -304,27 +304,27 @@
 
     <div class="alg-block" id="rig-results">
       <span class="kicker">What the first two days showed</span>
-      <h3>Sharp over seconds; the whole shape is not yet checked</h3>
+      <h3>How closely did successive scans fit?</h3>
       <div class="bigstats">
-        <div><strong>1.8 cm</strong><span>Middle error when a walking frame is slid onto the last 6 seconds. Lower is better.</span></div>
-        <div><strong>+21%</strong><span>More surface from board B when walking (14–30%), against +9% when turning on the spot. Higher is better.</span></div>
+        <div><strong>1.8 cm</strong><span>Local wall-fit residual on matched depth records. We averaged each record’s median point-to-plane distance, capped at 10 cm.</span></div>
+        <div><strong>+21%</strong><span>Estimated additional surface from LiDAR B on this walk (+14–30% as the overlap threshold changed). One turn-in-place scan gave +9%.</span></div>
         <div><strong>94%</strong><span>Of all directions seen with the 32 × 32 grid, against 71% with 16 × 16 at the same table, partly from turning more carefully. Higher is better.</span></div>
       </div>
 
       <figure class="rig-loop">
-        <div class="seg" role="group" aria-label="Walking map"><button type="button" data-loop="open" aria-pressed="false">Loop left open</button><button type="button" data-loop="closed" aria-pressed="true">Loop closed</button></div>
+        <div class="seg" role="group" aria-label="Walking map"><button type="button" data-loop="open" aria-pressed="false">Before correction</button><button type="button" data-loop="closed" aria-pressed="true">With return constraint</button></div>
         <div class="rig-loop-stage">
-          <img data-loop="open" src="sensor-rig/loop-open.svg?v=1" width="780" height="430" loading="lazy" alt="The 78-second walk stitched from the readings, loop left open: the path ends about 7 m from its start." hidden>
-          <img data-loop="closed" src="sensor-rig/loop-closed.svg?v=1" width="780" height="430" loading="lazy" alt="The same walk with the loop closed: the path returns to its start, a loop of about 33 m.">
+          <img data-loop="open" src="sensor-rig/loop-open.svg?v=2" width="780" height="430" loading="lazy" alt="The estimated path before offline correction. Its endpoint is 6.27 m from the start." hidden>
+          <img data-loop="closed" src="sensor-rig/loop-closed.svg?v=2" width="780" height="430" loading="lazy" alt="The corrected path ends at the assigned target 1.56 m from the start. Estimated path length is 33.3 m.">
         </div>
-        <figcaption><b>One 78-second walk, stitched from the readings alone.</b> Gray ticks: wall readings from both boards. Blue: the path. Left open, it ends 7 m from where it began; closed, it is a loop of about 33 m (12 × 6 m by the scan's own measure). Redrawn from the rig's stitching code, 17:39 scan, Dec 5.</figcaption>
+        <figcaption><b>Same walk before and after the offline return constraint.</b> Both views use the +33% heading correction selected for this recording. Before correction, the estimated endpoint lay 6.27 m from the start. Applying the chosen target gave a reconstructed path length of 33.3 m. The true endpoint and walked distance await a field survey.</figcaption>
       </figure>
 
       <div class="rig-share">
         <h4>How much of board B's surface was new</h4>
         <div class="share-row"><span>Turning on the spot</span><div class="share" role="img" aria-label="92% already seen by board A, 8% new"><i style="width:92%">A saw it too · 92%</i><b style="width:8%"></b></div><em>8% new</em></div>
         <div class="share-row"><span>Walking</span><div class="share" role="img" aria-label="67% already seen by board A, 33% new"><i style="width:67%">A saw it too · 67%</i><b style="width:33%"></b></div><em>33% new</em></div>
-        <p class="viz-cap">Share of B's surface that A also saw within 20 cm (86–95% turning and 53–75% walking at 10–30 cm). B turned 40° outward only pays off when you walk. Scans 17:20 and 17:39, Dec 5.</p>
+        <p class="viz-cap">Share of B's surface that A also saw within 20 cm (86–95% turning and 53–75% walking at 10–30 cm). The outward-facing sensor added more coverage during the walking trial than during the turning trial. December 5, 17:20 and 17:39.</p>
       </div>
 
       <figure class="rig-colour">
@@ -335,13 +335,13 @@
       <div class="verdicts">
         <div class="verdict warn"><b>No tape measure yet</b><span>Sizes such as 12 × 6 m are what the scan says.</span></div>
         <div class="verdict warn"><b>The gyro shortfall is estimated</b><span>It comes from the scans, not from one measured full turn. Its cause is unknown.</span></div>
-        <div class="verdict warn"><b>One walk</b><span>The loop's shape rests on that walk, the turn correction and closing the loop.</span></div>
+        <div class="verdict warn"><b>One walking loop</b><span>The shape depends on the heading correction and the endpoint chosen for this recording.</span></div>
         <div class="verdict warn"><b>Rewired since Dec 5</b><span>Board B's calibration has to be redone. The Pi ran at 67–69 °C with no cooler.</span></div>
       </div>
 
       <div class="rqfoot">
-        <div><h4>What we can conclude</h4><p>Two distance boards and a gyro hold a walked map together over seconds, and close a 33 m loop once the walk returns to its start. As with the two phones, a second view turned outward adds surface, but here only when walking. Whether the whole shape is right is not known yet.</p></div>
-        <div class="next"><h4>Next test</h4><p>Turn the rig exactly once on a table, about each axis, to measure the gyro's shortfall. Tape-measure the walked loop. Then let the colour camera, not only the walls, drive the path.</p></div>
+        <div><h4>What this walk shows</h4><p>The rig aligned nearby surfaces over a few seconds. In the December 11 replay, three heading settings each gave a local wall-fit residual of about 1.8 cm, while their endpoints lay 6.27–9.61 m from the start. Whole-route accuracy remains an open question.</p></div>
+        <div class="next"><h4>Next test</h4><p>Calibrate the IMU on a separate set of measured turns. On new walks, compare the estimated path against independently measured corners and endpoints before applying a return constraint.</p></div>
       </div>
     </div>
 
