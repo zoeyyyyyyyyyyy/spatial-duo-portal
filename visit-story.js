@@ -1,7 +1,7 @@
-import { mountReplay } from "./replay.js?v=20261216results3";
+import { mountReplay } from "./replay.js?v=20261216visits4";
 import { wakeSlider, liquid } from "./bencho.js?v=20261216results3";
 import { mapPair } from "./duo-depth.js?v=20261216results3";
-import { overlay } from "./plan-overlay.js?v=20261216results3";
+import { overlay } from "./plan-overlay.js?v=20261216visits4";
 import { entryPhase } from "./visit-entry.js?v=20261216results3";
 import relay from "./relay-results.js?v=20261216results3";
 import visits from "./visit-data.js?v=20261216results3";
@@ -45,7 +45,7 @@ const lead = (t, second, entry, landmark, loop) => {
   if (t < relay.arrival) return ["Turn cue withdrawn", "Support fell short. The replay stopped suggesting a left " + (relay.arrival - withdraw).toFixed(2) + " seconds before the earliest arrival at the stairs."];
   if (t < visits.first) return ["At the stairs", "This is the earliest arrival visible on video. The turn cue is off. The camera has not matched the first visit yet."];
   if (t < 484.76) return ["The camera recognises the stairs", "Without the plan, this first visual match came " + (visits.first - relay.arrival).toFixed(2) + " seconds after the earliest arrival."];
-  if (t >= 484.76 && t < 509) return ["Along the auditorium wall", "The original estimate drifts across the corridor edge. Switch between Replay and Offline fit to see how the full walk changes the alignment."];
+  if (t >= 484.76 && t < 509) return ["Along the auditorium wall", "The blue line follows the corridor. The scan shows the surfaces the phones saw along the way."];
   return ["Beyond the first walk", "The visitor takes a different corridor. Blue shows an estimated position, not a verified route to a destination."];
 };
 export function mountVisits(root, { base, first, second, arrival, selected, changed, onReady, initialTime }) {
@@ -160,7 +160,6 @@ export function mountVisits(root, { base, first, second, arrival, selected, chan
       timed: runs[i],
       video: { src, label: "Phone A" },
       initialTime: i === active ? times[i] : 0,
-      enabled: { old: false },
       names: { gps: i ? "GPS · full walk" : "Outdoor GPS" },
       shared: {
         entry: entries[i],
@@ -180,21 +179,6 @@ export function mountVisits(root, { base, first, second, arrival, selected, chan
       }
     });
     apis.push(api);
-    const card = slot.querySelector(".rp-cards");
-    const details = document.createElement("details");
-    details.className = "vs-details";
-    details.innerHTML = "<summary>Compare the position estimates</summary>";
-    if (i) {
-      const note = document.createElement("p");
-      note.className = "viz-cap";
-      note.textContent = "The logs below flag nearby junctions. The simulated left turn above uses a separate rule.";
-      details.append(note);
-    }
-    card.before(details);
-    details.append(slot.querySelector(".rp-head"), card);
-    details.ontoggle = () => {
-      if (!closed && details.open) api.refresh();
-    };
     const stage = slot.querySelector(".rp-stage");
     if (i) {
       const zoom = stage.ownerDocument.createElement("button");

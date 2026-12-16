@@ -1,6 +1,6 @@
 import { localTrial, planTrial } from "./place-replay.js?v=20261216results3";
-import { mountVisits } from "./visit-story.js?v=20261216results3";
-import { mountReplay } from "./replay.js?v=20261216results3";
+import { mountVisits } from "./visit-story.js?v=20261216visits4";
+import { mountReplay } from "./replay.js?v=20261216visits4";
 import { compare, delta, bars, stats, timeline, chip } from "./viz.js?v=20261216results3";
 const $ = (s) => document.querySelector(s);
 const base = "ll2-assets/";
@@ -279,8 +279,8 @@ async function change(keepPair = false) {
     if (keepPair) return;
     if (out) {
       const [first, second, arrival] = await Promise.all([
-        get("outdoor/version-comparison.json"),
-        get(story + "/version-comparison.json"),
+        get("outdoor/version-comparison.json?v=20261216visits4"),
+        get(story + "/version-comparison.json?v=20261216visits4"),
         get("arrival-display.json")
       ]);
       if (id !== revision) return;

@@ -41,9 +41,9 @@ export function overlay(svg, d, second, clouds, settings, onMode, redraw) {
   const estimate = d.entries.new.find((e) => e.state === "confirmed")?.t ?? 0;
   const detail = document.createElement("details");
   detail.className = "scan-gap";
-  detail.innerHTML = "<summary><span>Median gap to drawn walls <small></small></span></summary><p>A smaller gap means the scan lies closer to the walls on the plan.</p><p>Furniture and missing walls affect the result. The gap cannot tell us the walker’s true position.</p><p></p>";
+  detail.innerHTML = '<summary>How close are the scans to walls on the plan?</summary><p class="scan-readout"></p><p>We measure from each upright surface in the scan to the nearest wall on the plan. A phone facing a column can show a larger gap than one facing a wall.</p><p>The two phones share one path. These gaps cannot tell us how accurately we located the walker.</p><p></p>';
   stage.after(detail);
-  const gap = detail.querySelector("summary small"), explain = detail.lastElementChild;
+  const gap = detail.querySelector(".scan-readout"), explain = detail.lastElementChild;
   let buttons = [], layer;
   if (d.out) {
     const group = document.createElement("div");
@@ -125,8 +125,9 @@ export function overlay(svg, d, second, clouds, settings, onMode, redraw) {
       const median = value == null ? "too few returns" : value + " m";
       return "Phone " + (cloud.phone ? "B" : "A") + " " + (end === start ? "no points" : median);
     });
-    gap.textContent = readings.map((value) => value.replaceAll(" ", " ")).join(" · ");
-    explain.textContent = d.out ? fit ? "Offline fit uses the full walk to align motion, wall returns and open floor. Door and turn decisions still come from the original replay." : "Replay uses the estimates available at each capture. Phone alignment is retrospective." : "We aligned both scans offline using " + (d.trial?.bridged ? "the other hall scans." : "the reference path.") + " The estimator ran separately.";
+    const scope = settings.single ? "Latest frame per phone" : "Scans so far";
+    gap.textContent = scope + " · Median distance · " + readings.map((value) => value.replaceAll(" ", " ")).join(" · ");
+    explain.textContent = d.out ? fit ? "We used the whole walk to place the scans on the plan. This does not change when the system confirmed the entrance or suggested a turn." : "Replay uses the position available at each moment. We aligned the two phones after the walk." : "We placed the scans on the plan after the walk. The system estimated the route separately.";
   }
   function render() {
     pending = 0;

@@ -55,8 +55,6 @@
 .vs-key b:last-child::before {border-top:3px dotted var(--ink)}
 .visits[data-visit="0"] .vs-key b:nth-child(3),.visits[data-route="false"] .vs-key b:last-child,.visits.points-off .vs-key b:first-child {display:none}
 .visits .depth-tools {order:6}
-/* Give each row its own top rule and equal insets. Any of the rows above
-   the comparison may disappear when changing recordings or hiding LiDAR. */
 .visits .rp-wallbar {
   order:8;
   border-top:1px solid var(--line);
@@ -65,13 +63,11 @@
   gap:var(--space-3) var(--space-4);
 }
 .visits .rp-wall-note {line-height:1.5;text-wrap:balance}
-.vs-details {order:9;border-block:1px solid var(--line)}
-#replay :is(.vs-details,.scan-gap)>summary {
+#replay .scan-gap>summary {
   align-items:center;justify-content:space-between;flex-wrap:nowrap;
   gap:var(--space-3);padding-block:var(--space-4);font-size:var(--fs-body);
 }
-#replay :is(.vs-details,.scan-gap)[open] {padding-bottom:var(--space-4)}
-.vs-details .rp-head {margin-top:var(--space-4)}
+#replay .scan-gap[open] {padding-bottom:var(--space-4)}
 .visits .sensor-stage[data-cloud=missing]::after {content:"Map points unavailable";position:absolute;background:var(--paper);bottom:var(--space-4);left:34%;font-size:var(--fs-small)}
 #watch #setup>.wear-next {margin-top:var(--gap-block)}
 @media(max-width:860px){
@@ -180,15 +176,13 @@
 .scan-gap {order:7;border-top:1px solid var(--line);margin-bottom:var(--space-4);font-size:var(--fs-small);color:var(--muted)}
 .visits .scan-gap {margin:0;border-bottom:0}
 .scan-gap summary {color:var(--ink)}
-.scan-gap summary>span {display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--space-1) var(--space-4)}
-.scan-gap summary small {font:400 var(--fs-small)/1.5 var(--font);letter-spacing:normal;color:var(--muted);font-variant-numeric:tabular-nums}
 .scan-gap p {font-size:inherit;max-width:78ch;line-height:1.5;margin:0;text-wrap:pretty}
+.scan-gap .scan-readout {color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums}
 .scan-gap p+p {margin-top:var(--space-2)}
 @media(max-width:1100px){
  #replay .depth-tools small {flex-basis:100%;margin:0}
 }
 @media(max-width:640px){
- .scan-gap summary small {flex-basis:100%}
  .visits .rp-wallbar {align-items:flex-start}
 }
 .vs-key b:first-child::before {border-color:var(--muted)}
