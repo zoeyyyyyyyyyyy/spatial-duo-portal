@@ -1,0 +1,22 @@
+/* Apply to the architectural drawing only. Tracks, camera images, markers and
+   the local coordinate grid have their own meaning and keep their colours. */
+svg image:is([href*="/fl1.jpg"], [href*="/window-plan.jpg"]) {
+  filter: grayscale(1);
+  opacity: .5;
+}
+/* The vector plans already encode the paper, furniture and wall tones.
+   Filtering this layer can force a low-resolution raster during zoom. */
+svg image:is([href*="/fl1.svg"], [href*="/window-plan.svg"]) {
+  filter: none;
+  opacity: 1;
+}
+svg:has(> image:is([href*="/fl1."], [href*="/window-plan."])) {
+  background-color: var(--paper);
+}
+
+/* Three older prints have trajectories baked into the JPEG. The inline
+   filter keeps their red, blue, green and orange inks above the grey paper. */
+.paper-defs { position: absolute; width: 0; height: 0; pointer-events: none; }
+img:is([src*="/algorithm/side-gate-"][src$="-map.jpg"], [src$="/controlled-map.jpg"]) {
+  filter: url("#plan-with-ink");
+}

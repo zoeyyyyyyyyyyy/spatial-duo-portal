@@ -1,0 +1,52 @@
+/* Zoom and spread readouts inside the existing November 29 location replay. */
+.rp .rp-wallbar {
+  margin-top: var(--space-4);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  font-size: var(--fs-small);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.rp .rp-wall-note { flex: 1 1 20rem; }
+.rp .rp-wall-toggle {
+  cursor: pointer;
+  border: 0;
+  border-radius: var(--r-pill);
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--blue);
+  background: var(--blue-soft);
+  transition: color var(--t-fast) var(--ease), background var(--t-fast) var(--ease);
+}
+.rp .rp-wall-toggle:hover, .rp .rp-wall-toggle:focus-visible {
+  background: var(--blue);
+  color: var(--paper);
+}
+.rp .rp-outline text {
+  font-size: 2.2px;
+  font-weight: 500;
+  fill: var(--ink);
+  stroke: var(--paper);
+  stroke-width: .7;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+.rp:has(.rp-wallbar) .rp-card > p:not(.st) { margin: 0; font-size: var(--fs-small); }
+@media (max-width: 680px) {
+  .rp .rp-outline text { font-size: 3.7px; }
+  .rp:has(.rp-wallbar) .rp-layer {
+    gap: var(--space-1);
+    padding: var(--space-2);
+    font-size: var(--fs-caption);
+  }
+  .rp:has(.rp-wallbar) .rp-layer .sw { width: var(--space-4); }
+}
+
+/* Whole-walk summary on each replay card: three small numbers, not a sentence */
+.rp-sum { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); margin: var(--space-3) 0 0; padding-top: var(--space-3); border-top: 1px solid var(--line); }
+.rp-sum div { margin: 0; }
+.rp-sum dt { font-size: var(--fs-small); color: var(--muted); line-height: 1.3; }
+.rp-sum dd { margin: 2px 0 0; font-size: var(--fs-body); font-weight: 500; font-variant-numeric: tabular-nums; }

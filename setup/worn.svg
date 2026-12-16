@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560">
+<defs>
+<linearGradient id="a" x1="0" x2="1"><stop offset="0" stop-color="#f2762e" stop-opacity=".62"/><stop offset="1" stop-color="#f2762e" stop-opacity=".06"/></linearGradient>
+<linearGradient id="b" x1="1" x2="0"><stop offset="0" stop-color="#e0438f" stop-opacity=".62"/><stop offset="1" stop-color="#e0438f" stop-opacity=".06"/></linearGradient>
+</defs>
+<!-- torso, cropped at the chin: drawn from the team's own photo of the strap -->
+<path d="M276 0h88v62c0 22 18 34 48 42l62 18c44 14 62 48 68 96l34 342H64l34-342c6-48 24-82 68-96l62-18c30-8 48-20 48-42z" fill="#c9ccd4"/>
+<path d="M228 104c22 34 162 34 184 0l62 18c44 14 62 48 68 96l34 342H64l34-342c6-48 24-82 68-96z" fill="#4a4d56"/>
+<path d="M148 250c6 110 2 210-4 310M492 250c-6 110-2 210 4 310" fill="none" stroke="#3b3e46" stroke-width="5" stroke-linecap="round"/>
+<!-- strap -->
+<g fill="none" stroke="#17181c" stroke-width="24" stroke-linejoin="round"><path d="M196 110 294 300M444 110 346 300M122 330h396"/></g>
+<rect x="286" y="272" width="68" height="86" rx="12" fill="#17181c"/><rect x="300" y="300" width="40" height="30" rx="6" fill="#33363e"/>
+<rect x="206" y="322" width="228" height="16" rx="8" fill="#2a2c33"/>
+<!-- what each phone sees -->
+<path d="M236 258 0 108v430L236 400z" fill="url(#b)"/><path d="M404 258 640 108v430L404 400z" fill="url(#a)"/>
+<g transform="translate(404 330) rotate(0) skewY(-7)">
+  <rect x="-47" y="-96" width="94" height="196" rx="20" fill="#c9571a"/>
+  <rect x="-43" y="-92" width="86" height="188" rx="17" fill="#f2762e"/>
+  <rect x="-43" y="-92" width="86" height="62" rx="17" fill="#c9571a" fill-opacity=".34"/>
+  <g fill="#15161a"><circle cx="-22" cy="-74" r="12.5"/><circle cx="-22" cy="-46" r="12.5"/><circle cx="4" cy="-60" r="12.5"/></g>
+  <g fill="#3d4048"><circle cx="-22" cy="-74" r="6"/><circle cx="-22" cy="-46" r="6"/><circle cx="4" cy="-60" r="6"/></g>
+  <circle cx="28" cy="-76" r="5" fill="#fff" fill-opacity=".9"/><circle cx="28" cy="-45" r="6.5" fill="#15161a"/>
+  <text x="0" y="52" text-anchor="middle" font-family="DM Sans,system-ui,sans-serif" font-size="58" font-weight="600" letter-spacing="-2" fill="#fff">A</text></g>
+<g transform="translate(236 330) rotate(0) skewY(7)">
+  <rect x="-47" y="-96" width="94" height="196" rx="20" fill="#b52a70"/>
+  <rect x="-43" y="-92" width="86" height="188" rx="17" fill="#e0438f"/>
+  <rect x="-43" y="-92" width="86" height="62" rx="17" fill="#b52a70" fill-opacity=".34"/>
+  <g fill="#15161a"><circle cx="-22" cy="-74" r="12.5"/><circle cx="-22" cy="-46" r="12.5"/><circle cx="4" cy="-60" r="12.5"/></g>
+  <g fill="#3d4048"><circle cx="-22" cy="-74" r="6"/><circle cx="-22" cy="-46" r="6"/><circle cx="4" cy="-60" r="6"/></g>
+  <circle cx="28" cy="-76" r="5" fill="#fff" fill-opacity=".9"/><circle cx="28" cy="-45" r="6.5" fill="#15161a"/>
+  <text x="0" y="52" text-anchor="middle" font-family="DM Sans,system-ui,sans-serif" font-size="58" font-weight="600" letter-spacing="-2" fill="#fff">B</text></g>
+</svg>

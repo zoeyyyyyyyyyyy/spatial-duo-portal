@@ -1,0 +1,119 @@
+/* Lens controls sit outside the slider so they remain keyboard-accessible. */
+.cmp-frame {
+  position: relative;
+  container-type: inline-size;
+  background: var(--surface);
+  border-radius: var(--r-stage);
+}
+.cmp-frame .cmp {
+  --grip: var(--space-7);
+  --edge: calc(var(--grip) / 2 + var(--space-2));
+}
+.cmp-frame .cmp img { object-fit: contain; }
+.cmp-frame .cmp-grip {
+  width: var(--grip);
+  height: var(--grip);
+  margin: 0;
+  translate: -50% -50%;
+  left: clamp(var(--edge), var(--split, 50%), 100% - var(--edge));
+}
+.cmp-frame .cmp-before { clip-path: inset(0 50% 0 0); }
+.cmp-lenses {
+  position: absolute;
+  inset: var(--space-4) var(--space-4) auto;
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  pointer-events: none;
+}
+.cmp-lens {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--control-h);
+  padding: var(--space-1) var(--space-4) var(--space-1) var(--space-1);
+  border: 0;
+  border-radius: var(--r-pill);
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: var(--shadow-pill);
+  font: 500 var(--fs-small)/1.2 var(--font);
+  pointer-events: auto;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  transition: background var(--t-fast), color var(--t-fast), scale var(--t-fast) var(--ease);
+}
+.cmp-lens[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.cmp-lens:active { scale: .965; }
+.cmp-eye {
+  --iris: var(--zoe);
+  position: relative;
+  flex: none;
+  width: calc(var(--control-h) - var(--space-2));
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--stage-muted);
+  box-shadow: inset 0 2px 2px var(--stage-text), inset 0 -2px 2px var(--bar), var(--shadow-thumb);
+  transition: transform var(--t-fast) var(--ease);
+}
+.cmp-eye + .cmp-eye { --iris: var(--lisa); margin-left: calc(-1 * var(--space-4)); }
+.cmp-eye::before, .cmp-eye::after { content: ""; position: absolute; border-radius: inherit; }
+.cmp-eye::before {
+  inset: 8%;
+  background: var(--stage-3);
+  border: 3px solid var(--ink);
+  box-shadow: inset 0 0 0 2px var(--stage-1), inset 0 0 5px 4px var(--iris);
+}
+.cmp-eye::after {
+  width: 12%;
+  height: 12%;
+  left: 31%;
+  top: 25%;
+  background: var(--paper);
+  opacity: .87;
+  box-shadow: 0 1px 3px var(--scan-floor), 3px 4px 2px -1px var(--scan-wall);
+}
+@media (hover: hover) {
+  .cmp-lens:hover .cmp-eye { transform: scale(1.08); }
+  .cmp-frame .cmp:hover:not([data-held]) .cmp-grip { scale: 1.07; }
+}
+.cmp-lens:active .cmp-eye { transform: scale(.91); }
+.cmp-figure #cmp-caption {
+  max-width: none;
+  margin-top: var(--space-4);
+  text-wrap: pretty;
+}
+/* Give the controls their own band on small screens. Keep the whole scan visible. */
+@container (max-width: 590px) {
+  .cmp-lenses { inset: var(--space-2) var(--space-2) auto; }
+  .cmp-lens { padding-right: var(--space-3); }
+  .cmp-frame .cmp {
+    --grip: var(--control-h);
+    aspect-ratio: 1 / .82;
+  }
+  .cmp-frame .cmp img {
+    inset: calc(var(--control-h) + var(--space-3)) 0 0;
+    width: 100%;
+    height: calc(100% - var(--control-h) - var(--space-3));
+    object-fit: contain;
+  }
+}
+@container (max-width: 365px) {
+  .cmp-lens { gap: var(--space-1); padding-right: var(--space-2); }
+  .cmp-eye { width: calc(var(--space-5) + var(--space-1)); }
+  .cmp-eye + .cmp-eye { margin-left: calc(-1 * var(--space-3)); }
+  .cmp-eye::before { border-width: 2px; box-shadow: inset 0 0 0 2px var(--stage-1), inset 0 0 4px 3px var(--iris); }
+}
+@container (max-width: 310px) {
+  .cmp-lenses { gap: var(--space-1); }
+  .cmp-lens { letter-spacing: -.03em; padding-inline: var(--space-1); }
+  .cmp-eye { width: var(--space-5); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cmp-frame .cmp-grip, .cmp-frame .cmp-eye, .cmp-frame .cmp-lens { transition: none; }
+  .cmp-frame .cmp-lens:is(:active,:hover) .cmp-eye { transform: none; }
+  .cmp-frame .cmp-lens:active, .cmp-frame .cmp:is(:hover,[data-held]) .cmp-grip { scale: 1; }
+}

@@ -1,0 +1,204 @@
+/* A shared timeline for the two FL1 recordings. The controls below the
+   ruler are local to each recording but leave the ruler itself in place. */
+#stakeholders .notebook { margin-top:var(--space-5); }
+#stakeholders #sysmap { margin-top:var(--space-5); }
+#stakeholders .sm-grid { width:100%; margin-left:0; }
+#stakeholders .sm-play .ico { font-size:var(--fs-small); }
+#stakeholders .sm-panel p { text-wrap:pretty; }
+#replay .visits {position:relative;display:flex;flex-direction:column;min-width:0;isolation:isolate}
+.visit-top,.visit-tell,.visit-notes,.vs-key,.visit-jumps {display:flex;align-items:center;justify-content:space-between;gap:var(--space-4)}
+#replay .visit-top .sensor-picker { margin:0; }
+.visit-top {order:0;margin-bottom:var(--space-5)}
+.visit-tell {order:1;min-height:5.1em;margin-bottom:var(--space-4)}
+.visit-tell strong {font-size:var(--fs-body);font-weight:500;letter-spacing:var(--tracking-tight)}
+.visit-tell p,.visit-notes small {font-size:var(--fs-small);line-height:1.5;color:var(--muted);margin:var(--space-1) 0 0;max-width:78ch;text-wrap:pretty}
+.vs-layer,.vs-wide {display:flex;align-items:center;gap:var(--space-2);white-space:nowrap;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:var(--r-pill);padding:var(--space-2) var(--space-4);font:500 var(--fs-small)/1.35 var(--font);cursor:pointer}
+.vs-layer span {height:20px;width:34px;background:var(--idle);border-radius:var(--r-pill);position:relative;transition:background var(--t-fast)}
+.vs-layer span::before {content:"";position:absolute;width:16px;height:16px;top:2px;left:2px;border-radius:50%;background:var(--paper);transition:transform var(--t-fast) var(--ease)}
+.vs-layer[aria-pressed=true] span {background:var(--ink)}
+.vs-layer[aria-pressed=true] span::before {transform:translateX(14px)}
+.vs-layer:hover,.vs-wide:hover {border-color:var(--ink)}
+.visit-stage,.vs-session.current,.vs-session.current>.rp {display:contents}
+.vs-session:not(.current) {visibility:hidden;position:absolute;inset:0 0 auto;z-index:-1;pointer-events:none;overflow:hidden;max-height:100%}
+.visits .sensor-stage {order:2}
+.visit-plot {width:100%;min-width:0;position:relative;overflow:hidden;isolation:isolate;border-radius:var(--r-lg);background:var(--paper)}
+#replay .visit-plot :is(svg.rp-map,canvas) {position:absolute;inset:0;height:100%;width:100%;background:none;border-radius:0;max-height:none;display:block}
+.visits .rp-video.await-frame video {opacity:0;transition:opacity .12s .12s}
+.visits .rp-video.await-frame {background:var(--ink)}
+.visit-ink path {fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.prior-walk {stroke:var(--gray-est);stroke-width:2.5;stroke-dasharray:5 5}
+.turn-plan {stroke:var(--ink);stroke-width:2;stroke-dasharray:2 6}
+.visit-arrow {stroke:var(--ink);stroke-width:4}
+.vs-step {stroke:var(--paper);stroke-width:2;vector-effect:non-scaling-stroke;fill:var(--ink)}
+.stair-label,.vs-wide {position:absolute;z-index:1;border:0;font:500 var(--fs-small)/1.3 var(--font);border-radius:var(--r-pill);box-shadow:var(--shadow-thumb);white-space:nowrap}
+.stair-label {background:var(--ink);color:var(--paper);padding:var(--space-1) var(--space-3);transform:translate(-50%,calc(-100% - 15px));pointer-events:none}
+.visits .vs-wide {right:var(--space-5);top:var(--space-5);padding:var(--space-2) var(--space-3)}
+.visits[data-indoor="false"] .vs-wide,.visits:has(.current .rp-wall-toggle[aria-pressed=true]) .vs-wide {display:none}
+.visits .vs-clock {order:3; margin-top:var(--space-4)}
+.vs-clock .rp-track {padding-top:0;position:relative;min-width:0}
+.vs-clock .rp-track .wks {margin:0}
+.vs-clock .rp-track::after {content:"";border-left:1px solid var(--blue);box-shadow:0 0 0 2px var(--surface);position:absolute;height:var(--space-5);left:50%;bottom:3px;pointer-events:none}
+.vs-halves {display:grid;grid-template-columns:1fr 1fr;color:var(--muted);font-size:var(--fs-small);line-height:1.2}
+.vs-halves span+span {padding-left:var(--space-3)}
+.vs-clock input.rp-scrub {height:100%;touch-action:pan-y;z-index:1}
+.vs-clock .rp-time {min-width:17ch;text-align:right}
+.visits[data-visit="0"] .vs-halves span:first-child,.visits[data-visit="1"] .vs-halves span:last-child {font-weight:500;color:var(--blue)}
+.visit-jumps {order:4;flex-wrap:wrap;gap:var(--space-1) var(--space-3);justify-content:center;margin-top:var(--space-3)}
+.visit-jumps button {cursor:pointer;border:0;background:none;font:400 var(--fs-small)/1.45 var(--font);color:var(--muted);padding:var(--space-2)}
+.visit-jumps button:hover,.visit-jumps button[aria-pressed=true] {color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+.visit-notes {order:5;justify-content:start;border-top:1px solid var(--line);margin-top:var(--space-4);padding-top:var(--space-4);gap:var(--space-5)}
+.visit-notes small {margin:0}
+.vs-key {gap:var(--space-4);justify-content:start;flex:none}
+.vs-key b {display:flex;align-items:center;gap:var(--space-2);font:500 var(--fs-small)/1.3 var(--font)}
+.vs-key b::before {content:"";width:18px;border-top:3px dotted var(--zoe)}
+.vs-key b:nth-child(3)::before {border-top:3px dashed var(--gray-est)}
+.vs-key b:last-child::before {border-top:3px dotted var(--ink)}
+.visits[data-visit="0"] .vs-key b:nth-child(3),.visits[data-route="false"] .vs-key b:last-child,.visits.points-off .vs-key b:first-child {display:none}
+.visits .depth-tools {order:6}
+/* Give each row its own top rule and equal insets. Any of the rows above
+   the comparison may disappear when changing recordings or hiding LiDAR. */
+.visits .rp-wallbar {
+  order:8;
+  border-top:1px solid var(--line);
+  margin:0;
+  padding-block:var(--space-4);
+  gap:var(--space-3) var(--space-4);
+}
+.visits .rp-wall-note {line-height:1.5;text-wrap:balance}
+.vs-details {order:9;border-block:1px solid var(--line)}
+#replay :is(.vs-details,.scan-gap)>summary {
+  align-items:center;justify-content:space-between;flex-wrap:nowrap;
+  gap:var(--space-3);padding-block:var(--space-4);font-size:var(--fs-body);
+}
+#replay :is(.vs-details,.scan-gap)[open] {padding-bottom:var(--space-4)}
+.vs-details .rp-head {margin-top:var(--space-4)}
+.visits .sensor-stage[data-cloud=missing]::after {content:"Map points unavailable";position:absolute;background:var(--paper);bottom:var(--space-4);left:34%;font-size:var(--fs-small)}
+#watch #setup>.wear-next {margin-top:var(--gap-block)}
+@media(max-width:860px){
+ .visit-notes {align-items:start;flex-direction:column;gap:var(--space-2)}
+ .vs-clock .rp-time {min-width:auto}
+}
+@media(max-width:780px){
+ .visit-plot {aspect-ratio:1.6}
+ .visits .vs-wide {right:var(--space-4);top:calc(100% - 2.2em - var(--space-4));padding:var(--space-1) var(--space-2)}
+ .stair-label {padding:var(--space-1) var(--space-2);transform:translate(-50%,calc(-100% - 10px))}
+ .visit-jumps {gap:var(--space-1)}
+ .visit-jumps button {padding:var(--space-2) var(--space-1)}
+ .visit-tell {align-items:flex-start}
+ .vs-key {gap:var(--space-3);flex-wrap:wrap}
+ .vs-key b {gap:var(--space-1)}
+ .vs-key b::before {width:13px}
+ .visit-top {flex-wrap:wrap;gap:var(--space-3);margin-bottom:var(--space-4)}
+ .vs-picker {min-width:0}
+}
+@media(max-width:590px){
+ .visits .vs-picker {order:-1;flex:1 0 100%}
+ #replay .visits .vs-picker .sensor-picker label {grid-template-columns:auto minmax(0,1fr)}
+ .visit-tell {display:contents}
+ .visit-tell>div {order:1;min-height:6em}
+ .vs-layer {position:absolute;right:0;top:calc(var(--control-h) + var(--space-3));padding:0;gap:var(--space-1);min-height:var(--control-h);border:0}
+ .vs-switch button {padding-inline:var(--space-3)}
+ .vs-clock .vs-halves {white-space:nowrap}
+ .visit-tell p {margin-bottom:var(--space-3)}
+ .vs-clock .rp-track {min-width:0}
+}
+@media(max-width:365px){
+ .vs-layer {position:static;order:2;margin-bottom:var(--space-3)}
+ .visit-tell>div {min-height:auto}
+}
+@media(prefers-reduced-motion:reduce){
+ .vs-layer span,.vs-layer span::before,.visits .rp-video.await-frame video {transition:none}
+}
+
+.vs-key .vs-path::before {border-top:3px solid var(--blue)}
+.vs-key .vs-gps::before {border-color:var(--orange)}
+.visits[data-indoor="false"] .vs-key b:first-child,.vs-key b[hidden] {display:none}
+.vs-key .vs-approach::before {border-top:3px dashed var(--blue)}
+.vs-crossing {
+  position:absolute;top:var(--gate-y);transform:translate(calc(-100% - var(--space-5)),-50%);
+  pointer-events:none;background:var(--ink);color:var(--paper);
+  border-radius:var(--r-pill);padding:var(--space-1) var(--space-3);
+  font:500 var(--fs-small)/1.35 var(--font);white-space:nowrap;
+}
+.vs-door {stroke:var(--blue);fill:var(--blue);fill-opacity:.08}
+@media(max-width:590px) {
+  .vs-crossing {top:min(var(--gate-y),calc(100% - var(--space-7)));transform:translate(-50%,var(--space-4));padding-inline:var(--space-2)}
+}
+.vs-origin {font-family:var(--font);pointer-events:none}
+.visits .rp-video.await-frame::after {content:"Loading video…";position:absolute;inset:0;display:grid;place-items:center;color:var(--paper);font:400 var(--fs-small) var(--font);pointer-events:none;animation:vs-wait .35s backwards}
+@keyframes vs-wait {from,to{opacity:0}}
+#system .sm-zoom {display:none}
+@media(max-width:920px){
+ #system .sm-zoom {display:inline-flex}
+ #system .sm-canvas:not(.magnified) .sm-svg {min-width:0}
+ #system .sm-canvas.magnified {overflow:auto;max-height:56svh}
+}
+@media(min-width:781px){
+ .visits .sensor-stage {grid-template-columns:min(23%, max(170px, (100svh - 370px) / 2.36)) minmax(0,1fr)}
+}
+@media(max-width:780px){
+ .visits .vs-wide {top:auto;bottom:calc(var(--space-5) + 30px)}
+}
+@media(max-width:590px){
+ .visit-tell>div {min-height:7em}
+}
+
+#ask-bar:has(#ask-panel[hidden]) {bottom:max(16px,env(safe-area-inset-bottom),var(--replay-gap,0px))}
+.vs-clock .rp-track:has(input:focus-visible) {outline:2px solid var(--blue);outline-offset:2px;border-radius:var(--r-sm)}
+@media(max-width:590px){
+ #ask-bar.over-replay:has(#ask-panel[hidden]) {right:auto;left:var(--pad)}
+}
+@media(max-width:590px){
+ .visit-jumps {display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+ .visits[data-visit="0"] .visit-jumps {grid-template-columns:repeat(2,1fr)}
+ .visit-jumps button {min-height:var(--control-h);padding-inline:0}
+ .visit-jumps button:nth-child(3n+1):last-child {grid-column:2}
+ .visits .vs-origin text {font-size:calc(1.75 * var(--fs-caption))}
+}
+
+/* Controls belong to the recording. The same two switches drive the inset
+   and the plan, including while scrubbing across the hand-off. */
+.scan-fit,.visit-plot .vs-layer {position:absolute;inset:var(--space-3) auto auto var(--space-3);z-index:1;box-shadow:var(--shadow-thumb)}
+.visit-plot .vs-layer {padding:var(--space-2) var(--space-3);min-height:0}
+.scan-fit[hidden],.scan-gap[hidden] {display:none}
+.sensor-stage>.scan-fit {grid-column:2;grid-row:1}
+@media(max-width:780px){
+ .sensor-stage>.scan-fit {position:static;grid-column:1;grid-row:2;justify-self:center;box-shadow:none;background:var(--paper)}
+ .visits[data-visit="1"][data-indoor="false"] .stair-label {display:none}
+ .visits .vs-fixes {vector-effect:non-scaling-stroke;stroke-width:2px}
+ .visits .vs-motion {vector-effect:non-scaling-stroke;stroke-width:1.75px;stroke-dasharray:5 3}
+}
+.duo-phones {display:flex;align-items:center;gap:var(--space-2);flex-wrap:wrap}
+.duo-phones button {border:1px solid var(--line);border-radius:var(--r-pill);background:var(--paper);color:var(--muted);font:500 var(--fs-small)/1.35 var(--font);padding:var(--space-2) var(--space-3);cursor:pointer;transition:border-color var(--t-fast),color var(--t-fast)}
+.duo-phones button[aria-pressed=true],.duo-phones button:hover {border-color:var(--ink);color:var(--ink)}
+.duo-phones button:last-child[aria-pressed=true] {background:var(--ink);color:var(--paper)}
+.duo-phones button[aria-pressed=false] i {background:var(--idle)}
+.duo-phones button:disabled {opacity:.45;cursor:default}
+/* Anchor the controls while point counts and recording status change. */
+#replay .depth-tools {justify-content:flex-start;gap:var(--space-3) var(--space-5)}
+#replay .depth-tools small {margin-inline-start:auto;line-height:1.5;text-wrap:balance;font-variant-numeric:tabular-nums}
+.scan-gap {order:7;border-top:1px solid var(--line);margin-bottom:var(--space-4);font-size:var(--fs-small);color:var(--muted)}
+.visits .scan-gap {margin:0;border-bottom:0}
+.scan-gap summary {color:var(--ink)}
+.scan-gap summary>span {display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--space-1) var(--space-4)}
+.scan-gap summary small {font:400 var(--fs-small)/1.5 var(--font);letter-spacing:normal;color:var(--muted);font-variant-numeric:tabular-nums}
+.scan-gap p {font-size:inherit;max-width:78ch;line-height:1.5;margin:0;text-wrap:pretty}
+.scan-gap p+p {margin-top:var(--space-2)}
+@media(max-width:1100px){
+ #replay .depth-tools small {flex-basis:100%;margin:0}
+}
+@media(max-width:640px){
+ .scan-gap summary small {flex-basis:100%}
+ .visits .rp-wallbar {align-items:flex-start}
+}
+.vs-key b:first-child::before {border-color:var(--muted)}
+@media(max-width:780px){
+ .scan-fit,.visit-plot .vs-layer {inset:var(--space-2) auto auto var(--space-2)}
+ .duo-phones {gap:var(--space-1)}
+ .duo-phones button,.visit-plot .vs-layer,.scan-fit button {padding:var(--space-1) var(--space-2);font-size:var(--fs-caption)}
+}
+@media(max-width:360px){
+ #replay .duo-phones button {padding-inline:var(--space-1)}
+}
+#ask-bar.over-phones:has(#ask-panel[hidden]) {right:var(--pad);left:auto}
+.vc-key span:nth-child(4)::before {border-top:3px dotted var(--ink)}
